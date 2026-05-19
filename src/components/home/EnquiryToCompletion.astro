@@ -1,0 +1,24 @@
+---
+import type { EnquiryStep } from '../../types';
+
+interface Props {
+  steps: EnquiryStep[];
+}
+
+const { steps } = Astro.props;
+---
+
+<section aria-labelledby="enquiry-title">
+  <h2 id="enquiry-title">From Enquiry to Completion</h2>
+
+  <ol role="list">
+    {steps.map((step, index) => (
+      <li>
+        <img src={step.icon} alt="" aria-hidden="true" />
+        <span aria-hidden="true">{index + 1}</span>
+        <h3>{step.title}</h3>
+        <p>{step.description}</p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,20 @@
+---
+import type { HomeCertifications } from '../../types';
+
+interface Props {
+  data: HomeCertifications;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="certs-title">
+  <h2 id="certs-title">Our Certifications</h2>
+  <ul role="list">
+    {data.items.map(cert => (
+      <li>
+        <img src={cert.src} alt={cert.alt} />
+      </li>
+    ))}
+  </ul>
+</section>

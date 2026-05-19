@@ -1,0 +1,41 @@
+---
+import type { SubService } from '../../types';
+
+interface Props {
+  data: SubService;
+}
+
+const { data } = Astro.props;
+---
+
+<!--
+  id on the section enables anchor links, e.g. /services/domestic#rewiring
+  You can link to these from the nav or a jump-to menu on the service page
+-->
+<section id={data.id} aria-labelledby={`${data.id}-title`}>
+
+  <!-- Banner image -->
+  <img src={data.bannerImage.src} alt={data.bannerImage.alt} />
+
+  <!-- Title -->
+  <h2 id={`${data.id}-title`}>{data.title}</h2>
+
+  <!-- Main content -->
+  <div>
+    <p>{data.content}</p>
+  </div>
+
+  <!-- Testimonial -->
+  <blockquote>
+    <p>{data.testimonial.quote}</p>
+    <footer>
+      <cite>
+        {data.testimonial.author}
+        {data.testimonial.location && (
+          <span>, {data.testimonial.location}</span>
+        )}
+      </cite>
+    </footer>
+  </blockquote>
+
+</section>

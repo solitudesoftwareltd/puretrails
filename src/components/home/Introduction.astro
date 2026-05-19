@@ -1,0 +1,19 @@
+---
+import type { HomeIntroduction } from '../../types';
+
+interface Props {
+  data: HomeIntroduction;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="intro-title">
+  <div>
+    <img src={data.image.src} alt={data.image.alt} />
+  </div>
+  <div>
+    <!-- Add a heading to data/home.ts if your design needs one here -->
+    <p>{data.text}</p>
+  </div>
+</section>

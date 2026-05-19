@@ -1,0 +1,67 @@
+---
+import { services } from '../../data/navigation';
+---
+
+<header>
+  <nav aria-label="Main navigation">
+
+    <a href="/" aria-label="Home">
+      <!-- Replace with your logo image -->
+      <span>Company Name</span>
+    </a>
+
+    <!-- Mobile toggle — hook up visibility with your CSS -->
+    <button
+      id="nav-toggle"
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <!-- Replace with your hamburger icon -->
+      <span></span>
+    </button>
+
+    <ul id="nav-menu" role="list">
+      <li><a href="/">Home</a></li>
+
+      <!-- Services dropdown -->
+      <li>
+        <button
+          id="services-toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          Services
+        </button>
+        <ul role="list" aria-labelledby="services-toggle">
+          {services.map(service => (
+            <li>
+              <a href={`/services/${service.slug}`}>{service.title}</a>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<script>
+  // Mobile menu
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu   = document.getElementById('nav-menu');
+  navToggle?.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    navMenu?.toggleAttribute('data-open');
+  });
+
+  // Services dropdown
+  const servicesToggle = document.getElementById('services-toggle');
+  servicesToggle?.addEventListener('click', () => {
+    const isOpen = servicesToggle.getAttribute('aria-expanded') === 'true';
+    servicesToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+</script>

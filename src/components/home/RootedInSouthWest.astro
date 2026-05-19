@@ -1,0 +1,19 @@
+---
+import type { RootedInSouthWest } from '../../types';
+
+interface Props {
+  data: RootedInSouthWest;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="rooted-title">
+  <div>
+    <img src={data.image.src} alt={data.image.alt} />
+  </div>
+  <div>
+    <h2 id="rooted-title">Rooted in the South West</h2>
+    <p>{data.text}</p>
+  </div>
+</section>

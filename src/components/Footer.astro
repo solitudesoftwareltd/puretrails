@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<footer>
+  <div>
+    <!-- Brand / logo -->
+    <div>
+      <a href="/">
+        <!-- Replace with your logo -->
+        <span>Company Name</span>
+      </a>
+      <p>Expert electrical contractors. NICEIC registered. MCS certified.</p>
+      <!-- Replace with real phone number -->
+      <a href="tel:01234567890">01234 567 890</a>
+    </div>
+
+    <!-- Services links -->
+    <nav aria-label="Services">
+      <h2>Our Services</h2>
+      <ul role="list">
+        {services.map(service => (
+          <li>
+            <a href={`/services/${service.slug}`}>{service.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Company links -->
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul role="list">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/contact">Get a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div>
+    <p>&copy; {new Date().getFullYear()} Company Name Ltd. All rights reserved.</p>
+    <p>Registered in England &amp; Wales</p>
+  </div>
+</footer>

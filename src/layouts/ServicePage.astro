@@ -1,0 +1,42 @@
+---
+import Base from './Base.astro';
+import ServiceHero from '../components/service/ServiceHero.astro';
+import ServiceOverview from '../components/service/ServiceOverview.astro';
+import SubServiceItem from '../components/service/SubServiceItem.astro';
+import type { ServiceData } from '../types';
+
+interface Props {
+  data: ServiceData;
+}
+
+const { data } = Astro.props;
+---
+
+<Base title={data.hero.title} description={data.hero.description}>
+
+  <ServiceHero data={data.hero} />
+
+  <ServiceOverview text={data.overview} />
+
+  <!--
+    Optional: a jump-to nav for the sub-services.
+    Useful on long pages — link to each section's id anchor.
+  -->
+  {data.subServices.length > 0 && (
+    <nav aria-label="Jump to section">
+      <ul role="list">
+        {data.subServices.map(sub => (
+          <li>
+            <a href={`#${sub.id}`}>{sub.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  <!-- Sub-services — each renders identically via SubServiceItem -->
+  {data.subServices.map(sub => (
+    <SubServiceItem data={sub} />
+  ))}
+
+</Base>

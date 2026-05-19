@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import WhatWeBring from '../components/home/WhatWeBring.astro';
+import Introduction from '../components/home/Introduction.astro';
+import Certifications from '../components/home/Certifications.astro';
+import RootedInSouthWest from '../components/home/RootedInSouthWest.astro';
+import EnquiryToCompletion from '../components/home/EnquiryToCompletion.astro';
+import { home } from '../data/home';
+---
+
+<Base title="Home">
+  <Hero              data={home.hero} />
+  <WhatWeBring       items={home.whatWeBring} />
+  <Introduction      data={home.introduction} />
+  <Certifications    data={home.certifications} />
+  <RootedInSouthWest data={home.rootedInSouthWest} />
+  <EnquiryToCompletion steps={home.enquiryToCompletion} />
+</Base>

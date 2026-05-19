@@ -1,0 +1,14 @@
+---
+import type { HomeHero } from '../../types';
+
+interface Props {
+  data: HomeHero;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="hero-title">
+  <img src={data.image.src} alt={data.image.alt} />
+  <h1 id="hero-title">{data.title}</h1>
+</section>

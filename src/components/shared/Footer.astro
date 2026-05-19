@@ -1,0 +1,45 @@
+---
+import { services } from '../../data/navigation';
+---
+
+<footer>
+
+  <div>
+    <!-- Logo / brand -->
+    <div>
+      <a href="/">
+        <!-- Replace with your logo -->
+        <span>Company Name</span>
+      </a>
+      <p>Expert electrical contractors. NICEIC registered. MCS certified.</p>
+      <a href="tel:01234567890">01234 567 890</a>
+    </div>
+
+    <!-- Service links — driven from navigation.ts -->
+    <nav aria-label="Services footer navigation">
+      <h2>Our Services</h2>
+      <ul role="list">
+        {services.map(service => (
+          <li>
+            <a href={`/services/${service.slug}`}>{service.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Company links -->
+    <nav aria-label="Company footer navigation">
+      <h2>Company</h2>
+      <ul role="list">
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/contact">Get a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div>
+    <p>&copy; {new Date().getFullYear()} Company Name Ltd. All rights reserved.</p>
+    <p>Registered in England &amp; Wales</p>
+  </div>
+
+</footer>

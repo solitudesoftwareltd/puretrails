@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<header>
+  <nav aria-label="Main navigation">
+    <a href="/" aria-label="Home">
+      <!-- Replace with your logo image or SVG -->
+      <span>Company Name</span>
+    </a>
+
+    <!-- Mobile menu toggle — wire up visibility with your own CSS/JS -->
+    <button id="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul id="nav-menu" role="list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+
+      <!-- Services — dropdown structure, style as needed -->
+      <li>
+        <button aria-haspopup="true" aria-expanded="false" id="services-toggle">
+          Services
+        </button>
+        <ul role="list" aria-labelledby="services-toggle">
+          {services.map(service => (
+            <li>
+              <a href={`/services/${service.slug}`}>{service.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.toggleAttribute('data-open');
+  });
+
+  // Services dropdown toggle
+  const servicesToggle = document.getElementById('services-toggle');
+  servicesToggle?.addEventListener('click', () => {
+    const expanded = servicesToggle.getAttribute('aria-expanded') === 'true';
+    servicesToggle.setAttribute('aria-expanded', String(!expanded));
+  });
+</script>
