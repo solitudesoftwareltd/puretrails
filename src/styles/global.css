@@ -5,3 +5,13 @@
 @tailwind utilities;
 
 /* Add your global base styles here */
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}
+
+.container-base {
+  @apply max-w-content mx-auto px-6;
+}
