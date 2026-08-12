@@ -1,5 +1,8 @@
 ---
-import { services } from '../../data/navigation';
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('destinations'))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <footer>
@@ -11,17 +14,17 @@ import { services } from '../../data/navigation';
         <!-- Replace with your logo -->
         <span>Company Name</span>
       </a>
-      <p>Expert electrical contractors. NICEIC registered. MCS certified.</p>
+      <p>Your tagline goes here.</p>
       <a href="tel:01234567890">01234 567 890</a>
     </div>
 
-    <!-- Service links — driven from navigation.ts -->
-    <nav aria-label="Services footer navigation">
-      <h2>Our Services</h2>
+    <!-- Destination links — driven from the content collection -->
+    <nav aria-label="Destinations footer navigation">
+      <h2>Destinations</h2>
       <ul role="list">
-        {services.map(service => (
+        {destinations.map(destination => (
           <li>
-            <a href={`/services/${service.slug}`}>{service.title}</a>
+            <a href={`/destinations/${destination.id}`}>{destination.data.title}</a>
           </li>
         ))}
       </ul>
@@ -31,15 +34,14 @@ import { services } from '../../data/navigation';
     <nav aria-label="Company footer navigation">
       <h2>Company</h2>
       <ul role="list">
+        <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/contact">Get a Quote</a></li>
       </ul>
     </nav>
   </div>
 
   <div>
     <p>&copy; {new Date().getFullYear()} Company Name Ltd. All rights reserved.</p>
-    <p>Registered in England &amp; Wales</p>
   </div>
 
 </footer>

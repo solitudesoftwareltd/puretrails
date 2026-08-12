@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('destinations'))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
@@ -61,14 +65,12 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <div>
-          <label for="service">Service Required</label>
-          <select id="service" name="service">
-            <option value="">Select a service…</option>
-            <option value="listed-buildings">Listed Buildings</option>
-            <option value="agriculture">Agriculture</option>
-            <option value="renewables">Renewables</option>
-            <option value="commercial">Commercial</option>
-            <option value="domestic">Domestic</option>
+          <label for="destination">Destination of Interest</label>
+          <select id="destination" name="destination">
+            <option value="">Select a destination…</option>
+            {destinations.map(destination => (
+              <option value={destination.id}>{destination.data.title}</option>
+            ))}
             <option value="other">Other / Not Sure</option>
           </select>
         </div>

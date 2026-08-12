@@ -55,31 +55,6 @@ export interface HomeData {
   enquiryToCompletion: EnquiryStep[];  // expects exactly 5 steps
 }
 
-// ─── Service pages ────────────────────────────────────────────────────────────
-
-export interface ServiceHero {
-  image: Image;
-  title: string;
-  description: string;
-}
-
-export interface SubService {
-  id: string;          // used as the anchor, e.g. 'rewiring' → /services/domestic#rewiring
-  title: string;
-  bannerImage: Image;
-  content: string;     // can be plain text or simple HTML string
-  testimonial: Testimonial;
-}
-
-export interface ServiceData {
-  hero: ServiceHero;
-  overview: string;    // introductory copy for the service
-  subServices: SubService[];
-}
-
-// ─── Navigation ───────────────────────────────────────────────────────────────
-
-export interface NavService {
-  title: string;
-  slug: string;        // matches the page filename, e.g. 'domestic'
-}
+// Note: Destinations are managed via the content collection
+// (src/content/destinations/*.md + src/content.config.ts), not via
+// static types here. See CollectionEntry<'destinations'> for its shape.

@@ -1,0 +1,86 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const destinations = await getCollection('destinations');
+  return destinations.map(destination => ({
+    params: { destination: destination.id },
+    props: { destination },
+  }));
+}
+
+type Props = { destination: CollectionEntry<'destinations'> };
+
+const { destination } = Astro.props;
+const { Content } = await render(destination);
+const { title, tagline, summary, highlights } = destination.data;
+
+// All destinations for the sidebar nav
+const allDestinations = (await getCollection('destinations')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title={title} description={summary}>
+
+  <!-- Page header -->
+  <section>
+    <nav aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href="/">Home</a></li>
+        <li><span aria-hidden="true">›</span></li>
+        <li><a href="/destinations">Destinations</a></li>
+        <li><span aria-hidden="true">›</span></li>
+        <li><span aria-current="page">{title}</span></li>
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    <p>{tagline}</p>
+  </section>
+
+  <!-- Body -->
+  <div>
+
+    <!-- Main content rendered from markdown -->
+    <article>
+      <Content />
+    </article>
+
+    <!-- Sidebar -->
+    <aside>
+
+      <!-- Key highlights from frontmatter -->
+      <section aria-labelledby="highlights-heading">
+        <h2 id="highlights-heading">Highlights</h2>
+        <ul role="list">
+          {highlights.map(point => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- CTA -->
+      <section aria-labelledby="sidebar-cta-heading">
+        <h2 id="sidebar-cta-heading">Plan Your Trip</h2>
+        <p>Interested in this destination? Get in touch to start planning.</p>
+        <a href="/contact">Contact Us</a>
+      </section>
+
+      <!-- Other destinations nav -->
+      <nav aria-label="Other destinations">
+        <h2>Other Destinations</h2>
+        <ul role="list">
+          {allDestinations
+            .filter(d => d.id !== destination.id)
+            .map(d => (
+              <li>
+                <a href={`/destinations/${d.id}`}>{d.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+    </aside>
+  </div>
+
+</Base>

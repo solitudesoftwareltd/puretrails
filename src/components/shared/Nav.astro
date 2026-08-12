@@ -1,10 +1,13 @@
 ---
-import { services } from '../../data/navigation';
+import { getCollection } from 'astro:content';
 import logo from '../../assets/logo.svg';
 
-import Image from 'astro/components/Image.astro';
+import { Image } from 'astro:assets';
 
-import { Phone } from 'lucide-astro';
+import { Phone } from '@lucide/astro';
+
+const destinations = (await getCollection('destinations'))
+  .sort((a, b) => a.data.order - b.data.order);
 
 const linkClass = "hover:text-gray-300 transition-colors duration-200 font-normal p-2 uppercase text-[0.8125rem]";
 ---
@@ -18,16 +21,21 @@ const linkClass = "hover:text-gray-300 transition-colors duration-200 font-norma
 
     <ul id="nav-menu" role="list" class="flex items-center justify-between">
       <li><a href="/" class={linkClass}>Home</a></li>
+      <li><a href="/about" class={linkClass}>About</a></li>
 
-        {services.map(service => (
-          <li>
-            <a href={`/services/${service.slug}`} class={linkClass}>{service.title}</a>
-          </li>
-        ))}
-      
+      <li>
+        <a href="/destinations" class={linkClass}>Destinations</a>
+        <ul role="list">
+          {destinations.map(destination => (
+            <li>
+              <a href={`/destinations/${destination.id}`} class={linkClass}>{destination.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </li>
+
       <li><a href="/contact" class={`${linkClass} flex items-center`}>Contact us <Phone class="text-brand-primary w-4 h-4" /></a></li>
     </ul>
 
   </nav>
 </header>
-
