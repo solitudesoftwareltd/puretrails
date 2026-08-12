@@ -1,8 +1,15 @@
 /* Add your font imports here */
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-brand-primary: hsla(42, 95%, 59%, 1);
+  --color-brand-secondary: hsla(120, 100%, 50%, 1);
+
+  --font-sans: Outfit, sans-serif;
+  --font-outfit: Outfit, sans-serif;
+
+  --container-content: 1060px;
+}
 
 /* Add your global base styles here */
 
