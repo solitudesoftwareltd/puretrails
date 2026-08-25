@@ -1,23 +1,24 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import Base from '../../../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  const destinations = await getCollection('destinations');
+  const destinations = await getCollection('scheduledTrips');
   return destinations.map(destination => ({
     params: { destination: destination.id },
     props: { destination },
   }));
 }
 
-type Props = { destination: CollectionEntry<'destinations'> };
+type Props = { destination: CollectionEntry<'scheduledTrips'> };
 
-const { destination } = Astro.props;
+const props = Astro.props as Props;
+const { destination } = props;
 const { Content } = await render(destination);
-const { title, tagline, summary, highlights } = destination.data;
+const { title, tagline, summary, highlights, schedule } = destination.data;
 
-// All destinations for the sidebar nav
-const allDestinations = (await getCollection('destinations')).sort((a, b) => a.data.order - b.data.order);
+// All adventures for the sidebar nav
+const allDestinations = (await getCollection('scheduledTrips')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base title={title} description={summary}>
@@ -28,7 +29,7 @@ const allDestinations = (await getCollection('destinations')).sort((a, b) => a.d
       <ol role="list">
         <li><a href="/">Home</a></li>
         <li><span aria-hidden="true">›</span></li>
-        <li><a href="/destinations">Destinations</a></li>
+        <li><a href="/adventures">Adventures</a></li>
         <li><span aria-hidden="true">›</span></li>
         <li><span aria-current="page">{title}</span></li>
       </ol>
@@ -43,6 +44,34 @@ const allDestinations = (await getCollection('destinations')).sort((a, b) => a.d
     <!-- Main content rendered from markdown -->
     <article>
       <Content />
+
+      {schedule?.length ? (
+        <section aria-labelledby="schedule-heading">
+          <h2 id="schedule-heading">Day by day</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Stage</th>
+                <th scope="col">Distance</th>
+                <th scope="col">Elevation</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {schedule.map(item => (
+                <tr>
+                  <th scope="row">Day {item.day}</th>
+                  <td>{item.title}</td>
+                  <td>{item.distance}</td>
+                  <td>{item.elevation}</td>
+                  <td>{item.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
     </article>
 
     <!-- Sidebar -->
@@ -65,15 +94,15 @@ const allDestinations = (await getCollection('destinations')).sort((a, b) => a.d
         <a href="/contact">Contact Us</a>
       </section>
 
-      <!-- Other destinations nav -->
-      <nav aria-label="Other destinations">
-        <h2>Other Destinations</h2>
+      <!-- Other adventures nav -->
+      <nav aria-label="Other adventures">
+        <h2>Other Adventures</h2>
         <ul role="list">
           {allDestinations
             .filter(d => d.id !== destination.id)
             .map(d => (
               <li>
-                <a href={`/destinations/${d.id}`}>{d.data.title}</a>
+                <a href={`/adventures/scheduled-trips/${d.id}`}>{d.data.title}</a>
               </li>
             ))
           }

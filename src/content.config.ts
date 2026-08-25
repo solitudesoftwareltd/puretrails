@@ -1,8 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const destinations = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/destinations' }),
+const scheduledTrips = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/adventures/scheduled-trips' }),
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
@@ -14,7 +14,16 @@ const destinations = defineCollection({
       src: z.string(),
       alt: z.string(),
     }).optional(),
+    schedule: z.array(
+      z.object({
+        day: z.number(),
+        title: z.string(),
+        distance: z.string(),
+        elevation: z.string(),
+        detail: z.string(),
+      })
+    ).optional(),
   }),
 });
 
-export const collections = { destinations };
+export const collections = { scheduledTrips };

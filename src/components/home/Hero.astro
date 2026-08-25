@@ -1,5 +1,7 @@
 ---
 import type { HomeHero } from '../../types';
+import HeroButton from '../shared/HeroButton.astro';
+import { Star } from '@lucide/astro';
 
 interface Props {
   data: HomeHero;
@@ -8,7 +10,67 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<section aria-labelledby="hero-title">
-  <img src={data.image.src} alt={data.image.alt} />
-  <h1 id="hero-title">{data.title}</h1>
+<section aria-labelledby="hero-title" class="hero-media fixed z-0 w-full h-screen translate-y-0 will-change-transform">
+  <div class="hero-content absolute z-10 flex h-full w-full items-end justify-center">
+    <div class="w-full max-w-content p-10">
+      <h1 class="text-[5.5rem] mb-6">Arrive Solo, <br /><span class="text-[#ffffffa3]">Leave As Friends.</span></h1>
+      <h4 class="text-xl text-white">Unforgettable small-group trail running adventures<br />on the world's most spectacular trails.</h4>
+      
+      <div class="py-7 flex justify-start gap-9">
+        <HeroButton href="/adventures" label="View 2026 & 2027 Adventures" bgColor="bg-white" textColor="text-black" textHoverColor="text-white"/> 
+        <HeroButton href="/contact" label="Download Adventure Guide" bgColor="bg-white" textColor="text-black" textHoverColor="text-white"/>
+      </div>
+
+      <div class="flex items-center gap-2 pt-4 pb-8">
+        <div class="flex gap-1">
+          <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+          <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+          <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+          <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+          <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+        </div>
+        <span class="text-sm text-white">5.0 with over 100 verified reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full h-full p-4 top-0 flex items-center justify-center">
+    <div class="w-full h-full box-border max-w-content relative rounded-2xl overflow-hidden">
+      <video class="hero-video relative h-full w-full object-cover" src={data.video.src} alt={data.video.alt}  autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  
 </section>
+<div class="w-full h-screen"></div>
+
+<script>
+  const heroMedia = document.querySelector<HTMLElement>('.hero-media');
+  const heroVideo = document.querySelector<HTMLVideoElement>('.hero-video');
+  const heroContent = document.querySelector<HTMLElement>('.hero-content');
+
+  const updateHeroEffects = () => {
+    const scrollY = window.scrollY;
+    const mediaOffset = Math.min(scrollY * 0.12, 120);
+    const videoBlur = Math.min(scrollY * 0.02, 5);
+    const brightness = Math.max(1 - scrollY * 0.00035, 0.72);
+    const contentBlur = Math.min(scrollY * 0.025, 4);
+    const contentShift = Math.min(scrollY * 0.18, 80);
+
+    if (heroMedia) {
+      heroMedia.style.transform = `translateY(-${mediaOffset}px)`;
+    }
+
+    if (heroVideo) {
+      heroVideo.style.filter = `blur(${videoBlur}px) brightness(${brightness})`;
+    }
+
+    if (heroContent) {
+      heroContent.style.filter = `blur(${contentBlur}px)`;
+      heroContent.style.transform = `translateY(${contentShift}px)`;
+    }
+  };
+
+  window.addEventListener('scroll', updateHeroEffects, { passive: true });
+  updateHeroEffects();
+</script>

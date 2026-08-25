@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const destinations = (await getCollection('scheduledTrips'))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Scheduled trips"
+  description="Explore our scheduled trips."
+>
+
+  <section aria-labelledby="scheduled-trips-heading">
+    <h1 id="scheduled-trips-heading">Scheduled trips</h1>
+  </section>
+
+  <ul role="list">
+    {destinations.map(destination => (
+      <li>
+        <a href={`/adventures/scheduled-trips/${destination.id}`}>
+          <h2>{destination.data.title}</h2>
+          <p>{destination.data.tagline}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+</Base>

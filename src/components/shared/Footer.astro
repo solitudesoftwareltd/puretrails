@@ -1,8 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-
-const destinations = (await getCollection('destinations'))
-  .sort((a, b) => a.data.order - b.data.order);
+// Footer uses static links for Adventures.
 ---
 
 <footer>
@@ -19,14 +16,13 @@ const destinations = (await getCollection('destinations'))
     </div>
 
     <!-- Destination links — driven from the content collection -->
-    <nav aria-label="Destinations footer navigation">
-      <h2>Destinations</h2>
+    <nav aria-label="Scheduled trips footer navigation">
+      <h2>Adventures</h2>
       <ul role="list">
-        {destinations.map(destination => (
-          <li>
-            <a href={`/destinations/${destination.id}`}>{destination.data.title}</a>
-          </li>
-        ))}
+          <li><a href="/adventures/scheduled-trips">Scheduled trips</a></li>
+          <li><a href="/adventures/base-camp-weekend-exmoor">Base Camp Weekend: Exmoor</a></li>
+          <li><a href="/adventures/group-adventure">Group Adventure</a></li>
+          <li><a href="/adventures/cotswolds-guided-tours">Cotswolds: Guided Tours</a></li>
       </ul>
     </nav>
 

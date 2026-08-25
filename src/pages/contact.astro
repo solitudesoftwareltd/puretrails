@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
-const destinations = (await getCollection('destinations'))
+const destinations = (await getCollection('scheduledTrips'))
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -38,7 +38,6 @@ const destinations = (await getCollection('destinations'))
     </div>
 
     <!-- Quote request form -->
-    <!-- data-netlify="true" if deploying to Netlify, otherwise remove -->
     <div>
       <h2>Request a Quote</h2>
       <form name="contact" method="POST" data-netlify="true">
@@ -65,9 +64,9 @@ const destinations = (await getCollection('destinations'))
         </div>
 
         <div>
-          <label for="destination">Destination of Interest</label>
+          <label for="destination">Adventure of Interest</label>
           <select id="destination" name="destination">
-            <option value="">Select a destination…</option>
+            <option value="">Select an adventure…</option>
             {destinations.map(destination => (
               <option value={destination.id}>{destination.data.title}</option>
             ))}

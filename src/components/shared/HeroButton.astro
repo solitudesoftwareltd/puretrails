@@ -1,0 +1,48 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  bgColor?: string;
+  bgHoverColor?: string;
+  textColor?: string;
+  textHoverColor?: string;
+  size?: 'sm' | 'lg';
+}
+
+const { 
+  href, 
+  label,
+  bgColor = 'bg-black',
+  bgHoverColor = 'bg-brand-primary',
+  textColor = 'text-white',
+  textHoverColor = 'text-black',
+  size = 'lg'
+} = Astro.props;
+
+const sizeClasses = {
+  sm: {
+    padding: 'px-4 py-2',
+    text: 'text-sm',
+    span: 'h-96 w-96',
+    margin : 'mb-16 ml-16',
+    hoverMargin: 'group-hover:mb-30 group-hover:-ml-20'
+  },
+  lg: {
+    padding: 'px-6 py-3',
+    text: 'text-base',
+    span: 'h-96 w-96',
+    margin : 'mb-16 ml-16',
+    hoverMargin: 'group-hover:mb-50 group-hover:ml-0'
+  }
+};
+
+const sizeConfig = sizeClasses[size];
+---
+
+<a
+  href={href}
+  class={`group relative inline-flex items-center justify-start overflow-hidden rounded ${bgColor} ${sizeConfig.padding} font-medium transition-all duration-300 hover:${bgColor}`}
+>
+  <span class={`absolute bottom-0 left-0 ${sizeConfig.margin} ${sizeConfig.span} rotate-[-40deg] ${bgHoverColor} translate-y-full -translate-x-full transition-all duration-500 ease-out ${sizeConfig.hoverMargin} group-hover:translate-x-0`}></span>
+  <span class={`relative w-full text-left ${sizeConfig.text} ${textColor} transition-colors duration-300 ease-in-out group-hover:${textHoverColor}`}>{label}</span>
+</a>
