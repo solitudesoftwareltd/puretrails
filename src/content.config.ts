@@ -26,4 +26,50 @@ const scheduledTrips = defineCollection({
   }),
 });
 
-export const collections = { scheduledTrips };
+const home = defineCollection({
+  loader: glob({ pattern: '{introduction,highlighted-adventure}.md', base: './src/content/home' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    shortIntro: z.string(),
+    boxes: z.array(
+      z.object({
+        mediaType: z.enum(['image', 'video']).optional(),
+        mediaUrl: z.string().url().optional(),
+        title: z.string(),
+        description: z.string(),
+        icon: z.string().optional(),
+      })
+    ).length(5).optional(),
+  }),
+});
+
+const adventureCards = defineCollection({
+  loader: glob({ pattern: 'adventure-cards.md', base: './src/content/home' }),
+  schema: z.object({
+    boxes: z.array(
+      z.object({
+        title: z.string(),
+        subtitle: z.string(),
+        description: z.string(),
+        image: z.string(),
+        link: z.string(),
+      })
+    ).length(4),
+  }),
+});
+
+const homeListing = defineCollection({
+  loader: glob({ pattern: 'listing.md', base: './src/content/home' }),
+  schema: z.object({
+    rows: z.array(
+      z.object({
+        image: z.string(),
+        title: z.string(),
+        description: z.string(),
+      })
+    ),
+  }),
+});
+
+export const collections = { adventureCards, home, homeListing, scheduledTrips };

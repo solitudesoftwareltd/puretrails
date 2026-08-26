@@ -1,0 +1,23 @@
+---
+boxes:
+  - title: "Fifteen Destinations"
+    subtitle: "Starting from £195"
+    description: "Every Pure Trails adventure is built around the belief that the best way to know a place is to run through it. From the glacial trails of the Himalayas to the rice terraces of Vietnam — these are journeys, not races."
+    image: "https://cdn.pixabay.com/photo/2017/10/28/07/43/lake-2896379_1280.jpg"
+    link: "/adventures/scheduled-trips/amalfi-path-of-the-gods"
+  - title: "Base Camp Weekend"
+    subtitle: "Starting from £195"
+    description: "This is the Pure Trails experience — distilled into one weekend. Coastal ridges, hidden valleys, open moorland, home-cooked food by the fire, and conversations that go on too long in the best possible way."
+    image: "https://cdn.pixabay.com/photo/2022/05/06/17/47/bridge-7178826_1280.jpg"
+    link: "/adventures/base-camp-weekend-exmoor"
+  - title: "Group Adventure"
+    subtitle: "Starting from £1,200"
+    description: "Whether you're a running club looking for your next big challenge, a company wanting to do something genuinely memorable for your team, or a group of friends ready to take on something extraordinary together"
+    image: "https://cdn.pixabay.com/photo/2020/03/24/20/42/namibia-4965457_1280.jpg"
+    link: "/adventures/cotswolds-guided-tours"
+  - title: "Guided Tour: Cotswolds"
+    subtitle: "Starting from £895"
+    description: "Based in the heart of the Cotswolds, our guided trail runs are available as private half-day or full-day bookings for individuals, friends, families and groups."
+    image: "https://cdn.pixabay.com/photo/2019/06/01/09/16/ocean-4243709_1280.jpg"
+    link: "/adventures/group-adventure"
+---

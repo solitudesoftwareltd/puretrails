@@ -1,6 +1,6 @@
 ---
 import type { HomeHero } from '../../types';
-import HeroButton from '../shared/HeroButton.astro';
+import HeroButton from '../shared/Button.astro';
 import { Star } from '@lucide/astro';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<section aria-labelledby="hero-title" class="hero-media fixed z-0 w-full h-screen translate-y-0 will-change-transform">
+<section aria-labelledby="hero-title" class="hero-media fixed z-0 w-full h-screen max-h-300 translate-y-0 will-change-transform">
   <div class="hero-content absolute z-10 flex h-full w-full items-end justify-center">
     <div class="w-full max-w-content p-10">
       <h1 class="text-[5.5rem] mb-6">Arrive Solo, <br /><span class="text-[#ffffffa3]">Leave As Friends.</span></h1>
@@ -29,7 +29,7 @@ const { data } = Astro.props;
           <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
           <Star class="h-5 w-5 fill-yellow-400 text-yellow-400" />
         </div>
-        <span class="text-sm text-white">5.0 with over 100 verified reviews</span>
+        <span class="text-sm text-white">5.0 with a <u>100+ verified reviews</u></span>
       </div>
     </div>
   </div>

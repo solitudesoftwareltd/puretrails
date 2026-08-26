@@ -124,7 +124,34 @@ declare module 'astro:content' {
 		: any;
 
 	type DataEntryMap = {
-		"scheduledTrips": Record<string, {
+		"adventureCards": Record<string, {
+  id: string;
+  body?: string;
+  collection: "adventureCards";
+  data: InferEntrySchema<"adventureCards">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"home": Record<string, {
+  id: string;
+  body?: string;
+  collection: "home";
+  data: InferEntrySchema<"home">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"homeListing": Record<string, {
+  id: string;
+  body?: string;
+  collection: "homeListing";
+  data: InferEntrySchema<"homeListing">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"scheduledTrips": Record<string, {
   id: string;
   body?: string;
   collection: "scheduledTrips";

@@ -1,19 +1,21 @@
 ---
-import type { HomeIntroduction } from '../../types';
+import { render, type CollectionEntry } from 'astro:content';
 
 interface Props {
-  data: HomeIntroduction;
+  data: CollectionEntry<'home'>;
 }
 
 const { data } = Astro.props;
+const { Content } = await render(data);
 ---
-
-<section aria-labelledby="intro-title" class="bg-white h-[2000px] z-10 relative">
-  <div>
-    <img src={data.image.src} alt={data.image.alt} />
+<!-- 
+<section aria-labelledby="intro-title" class="relative z-10 min-h-screen bg-white px-10 py-24">
+  <div class="mx-auto flex w-full max-w-content flex-col justify-center">
+    <div id="intro-title" class="max-w-3xl">
+      <h2 class="text-5xl font-normal text-brand-heading">{data.data.title}</h2>
+      <p class="mt-4 text-2xl text-brand-heading">{data.data.subtitle}</p>
+      <p class="mt-8 text-lg leading-8 text-brand-heading">{data.data.shortIntro}</p>
+      <Content />
+    </div>
   </div>
-  <div>
-    <!-- Add a heading to data/home.ts if your design needs one here -->
-    <p>{data.text}</p>
-  </div>
-</section>
+</section> -->

@@ -23,14 +23,8 @@ export interface HomeHero {
   title: string;
 }
 
-export interface HomeIntroduction {
-  image: Image;
-  text: string;
-}
-
 export interface HomeData {
   hero: HomeHero;
-  introduction: HomeIntroduction;
 }
 
 // Note: Scheduled trips are managed via the content collection

@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'homeListing'>;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="listing-title" class="relative z-10 bg-white px-10 py-24">
+  <div class="mx-auto w-full max-w-content">
+    
+   
+
+    <div class="flex justify-between align-top">
+        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+            <span class="capsule">WHAT TO EXPECT</span>
+            <h2>The Pure Trails <span class="text-brand-sub-heading">Experience</span></h2>
+        </div>
+        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+            <p class="">For those who love meeting like-minded people, running amazing trails at their own pace and exploring show-stopping places — Pure Trails was made for you. Here's how we put it all together.</p>
+            
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-12">
+      {data.data.rows.map((row, index) => (
+        <article class="grid gap-8 grid-cols-3 items-start">
+          
+          
+            <h3 class="text-brand-heading">{row.title}</h3>
+            <p class="mt-4 max-w-xl text-brand-prose-light">{row.description}</p>
+          
+
+          <img class="aspect-4/3 w-full rounded-xl object-cover" src={row.image} alt={row.title} />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

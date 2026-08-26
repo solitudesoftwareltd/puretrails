@@ -2,10 +2,22 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Introduction from '../components/home/Introduction.astro';
+import HighlightedAdventure from '../components/home/HighlightedAdventure.astro';
+import AdventureCards from '../components/home/AdventureCards.astro';
+import Listing from '../components/home/Listing.astro';
 import { home } from '../data/home';
+import { getCollection } from 'astro:content';
+
+const introduction = await getCollection('home', ({ id }) => id === 'introduction');
+const highlightedAdventure = await getCollection('home', ({ id }) => id === 'highlighted-adventure');
+const adventureCards = await getCollection('adventureCards');
+const listing = await getCollection('homeListing');
 ---
 
 <Base title="Home">
-  <Hero              data={home.hero} />
-  <Introduction      data={home.introduction} />
+  <Hero data={home.hero} />
+  {introduction[0] && <Introduction data={introduction[0]} />}
+  {highlightedAdventure[0] && <HighlightedAdventure data={highlightedAdventure[0]} />}
+  {adventureCards[0] && <AdventureCards data={adventureCards[0]} />}
+  {listing[0] && <Listing data={listing[0]} />}
 </Base>

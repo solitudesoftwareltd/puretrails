@@ -4,10 +4,15 @@
 @theme {
   --color-brand-primary: hsla(181.91, 96.32%, 31.96%,1);
   --color-brand-secondary: hsla(120, 100%, 50%, 1);
-  --color-brand-heading: hsla(104, 22%, 12%, 1);
+  --color-brand-heading: hsla(210, 64.52%, 12.16%,1); 
+  --color-brand-sub-heading: hsla(210, 10.26%, 45.88%, 1);
+  --color-brand-prose-dark: hsla(210, 64%, 12%, 0.64);
+  --color-brand-prose-light:hsla(210, 64%, 12%, 0.64);
+  --color-brand-background-light:hsla(0, 0%, 96.86%,1);
 
-  --font-sans: Inter, sans-serif;
-  --font-inter: Inter, sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 
   --container-content: 112.5rem ;
   --container-small:57rem;
@@ -16,6 +21,10 @@
 /* Add your global base styles here */
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply font-sans;
   }
@@ -27,9 +36,26 @@
   h2,h3,h4,a{
     @apply text-brand-heading;
   }
+
+  h2{
+    @apply text-5xl font-normal tracking-tighter capitalize leading-14;
+  }
+
+  h3{
+    @apply text-xl font-normal tracking-tighter capitalize leading-10;
+  }
+
+  p{
+    @apply text-brand-prose-dark font-normal text-base leading-6;
+  }
 }
 
 .container-base {
   @apply max-w-content mx-auto px-6;
 }
+
+.capsule {
+  @apply  text-[10px] text-brand-prose-dark font-mono uppercase tracking-[0.2em] mb-4 bg-brand-background-light block py-2 px-3 rounded-2xl;
+}
+
 

@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'adventureCards'>;
+}
+
+const { data } = Astro.props;
+---
+
+<section aria-labelledby="adventure-cards-title" class="relative z-10 bg-white px-10 py-24">
+  <div class="mx-auto w-full max-w-content flex flex-col justify-start items-center">
+    <span class="capsule">ONE WORLD OF TRAILS</span>
+    <h2>Pure Trails <span class="text-brand-sub-heading">Adventures</span></h2>
+
+    <div class="group flex gap-5 pt-9 min-h-225 w-full">
+      {data.data.boxes.map((box) => (
+        <a href={box.link} class="group/box relative min-w-0 flex-1 overflow-hidden rounded-xl bg-black flex flex-col items-center justify-end transition-[flex] duration-500 ease-out hover:flex-2 ">
+            <img class="absolute h-full w-full object-cover opacity-100 transition-opacity duration-500 ease-out group-hover:opacity-50 hover:opacity-100" src={box.image} alt={box.title} />
+          
+            <div class="absolute z-10 bottom-2.5 left-2.5 max-w-96 rounded-2xl transition-all border-transparent border duration-1000 flex flex-col items-start justify-start w-full p-5 group-hover/box:backdrop-blur-sm group-hover/box:bg-[#0B1F3329] group-hover/box:border group-hover/box:border-white">
+                <h3 class="text-white text-3xl">{box.title}</h3>
+                
+                <div class="max-h-0 overflow-hidden p-0 opacity-0 transition-[max-height,padding,opacity] duration-1000 group-hover/box:pt-5 group-hover/box:max-h-45 group-hover/box:opacity-100">
+                    
+                    <p class=" text-white text-sm pb-3 inline-block">{box.description}</p>
+                    <p class=" text-white">{box.subtitle}</p>
+                    
+                </div>
+            </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
