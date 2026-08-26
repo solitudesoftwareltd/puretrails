@@ -8,7 +8,7 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<section aria-labelledby="listing-title" class="relative z-10 bg-white px-10 py-24">
+<section aria-labelledby="listing-title" class="relative z-10 bg-brand-body px-10 py-24">
   <div class="mx-auto w-full max-w-content">
     
    
@@ -24,18 +24,57 @@ const { data } = Astro.props;
         </div>
     </div>
 
-    <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-12 pt-24">
       {data.data.rows.map((row, index) => (
-        <article class="grid gap-8 grid-cols-3 items-start">
-          
-          
-            <h3 class="text-brand-heading">{row.title}</h3>
-            <p class="mt-4 max-w-xl text-brand-prose-light">{row.description}</p>
-          
+        <article class="border-t border-[#0B1F3329] overflow-hidden">
+            <div class="listing-item origin-top-left grid gap-8 grid-cols-3 items-start py-6 will-change-transform">
+                <div class="flex gap-8 max-w-80">
+                    <span class="font-mono text-brand-prose-light">{String(index + 1).padStart(2, '0')}</span>
+                    <h3 class="text-brand-heading text-3xl">{row.title}</h3>
+                </div>
 
-          <img class="aspect-4/3 w-full rounded-xl object-cover" src={row.image} alt={row.title} />
+                <div class="max-w-80">
+                    <p class="max-w-xl text-brand-prose-light">{row.description}</p>
+                </div>
+
+                <img class="aspect-4/3 w-full rounded-xl object-cover" src={row.image} alt={row.title} />  
+            </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  const listItems = document.querySelectorAll<HTMLElement>('.listing-item');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    let ticking = false;
+
+    const updateListItemRotation = () => {
+      const viewportMiddle = window.innerHeight / 2;
+
+      listItems.forEach((listItem) => {
+        const top = listItem.getBoundingClientRect().top;
+        const progress = (window.innerHeight - top) / (window.innerHeight - viewportMiddle);
+        const rotation = Math.min(0, Math.max(-16, (progress - 1) * 16));
+
+        listItem.style.transform = `rotate(${rotation}deg)`;
+      });
+
+      ticking = false;
+    };
+
+    const requestListItemUpdate = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateListItemRotation);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', requestListItemUpdate, { passive: true });
+    window.addEventListener('resize', requestListItemUpdate);
+    updateListItemRotation();
+  }
+</script>
