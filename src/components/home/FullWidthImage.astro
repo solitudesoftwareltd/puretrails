@@ -1,0 +1,56 @@
+---
+import type { Image } from '../../types';
+
+interface Props {
+  image: Image;
+}
+
+const { image } = Astro.props;
+---
+
+<section aria-label="Featured trail landscape" class="relative z-10 w-full bg-brand-body">
+  <div class="full-width-image relative mx-auto w-full max-w-content overflow-hidden rounded-2xl">
+        <img class="h-180 w-full object-cover rounded-2xl" src={image.src} alt={image.alt} />
+
+    <div class="absolute inset-0 flex flex-col justify-center gap-2 overflow-hidden pointer-events-none">
+      <div class="ribbon ribbon-top flex w-max whitespace-nowrap  px-4 py-2 text-9xl text-white">
+        {Array.from({ length: 8 }, () => 'Adventures of a Lifetime').map((text) => <span class="mx-4">{text}</span>)}
+        {Array.from({ length: 8 }, () => 'Adventures of a Lifetime').map((text) => <span class="mx-4">{text}</span>)}
+      </div>
+      <div class="ribbon ribbon-bottom flex w-max whitespace-nowrap  px-4 py-2 text-9xl text-white">
+        {Array.from({ length: 8 }, () => 'Adventures of a Lifetime').map((text) => <span class="mx-4">{text}</span>)}
+        {Array.from({ length: 8 }, () => 'Adventures of a Lifetime').map((text) => <span class="mx-4">{text}</span>)}
+      </div>
+    </div>
+    </div>
+</section>
+
+<script>
+  const topRibbon = document.querySelector<HTMLElement>('.ribbon-top');
+  const bottomRibbon = document.querySelector<HTMLElement>('.ribbon-bottom');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (topRibbon && bottomRibbon && !prefersReducedMotion) {
+    let ticking = false;
+
+    const updateRibbons = () => {
+      const cycleWidth = topRibbon.scrollWidth / 2;
+      const offset = cycleWidth ? (window.scrollY * 0.35) % cycleWidth : 0;
+
+      topRibbon.style.transform = `translateX(calc(-50% + ${offset}px))`;
+      bottomRibbon.style.transform = `translateX(calc(0% - ${offset}px))`;
+      ticking = false;
+    };
+
+    const requestRibbonUpdate = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateRibbons);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', requestRibbonUpdate, { passive: true });
+    window.addEventListener('resize', requestRibbonUpdate);
+    updateRibbons();
+  }
+</script>

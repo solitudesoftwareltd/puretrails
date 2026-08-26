@@ -160,6 +160,15 @@ declare module 'astro:content' {
   filePath?: string;
   digest?: string | number;
 }>;
+"testimonials": Record<string, {
+  id: string;
+  body?: string;
+  collection: "testimonials";
+  data: InferEntrySchema<"testimonials">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
 
 	};
 

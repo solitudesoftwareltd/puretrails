@@ -5,6 +5,8 @@ import Introduction from '../components/home/Introduction.astro';
 import HighlightedAdventure from '../components/home/HighlightedAdventure.astro';
 import AdventureCards from '../components/home/AdventureCards.astro';
 import Listing from '../components/home/Listing.astro';
+import FullWidthImage from '../components/home/FullWidthImage.astro';
+import Testimonials from '../components/home/Testimonials.astro';
 import { home } from '../data/home';
 import { getCollection } from 'astro:content';
 
@@ -12,6 +14,7 @@ const introduction = await getCollection('home', ({ id }) => id === 'introductio
 const highlightedAdventure = await getCollection('home', ({ id }) => id === 'highlighted-adventure');
 const adventureCards = await getCollection('adventureCards');
 const listing = await getCollection('homeListing');
+const testimonials = await getCollection('testimonials');
 ---
 
 <Base title="Home">
@@ -20,4 +23,6 @@ const listing = await getCollection('homeListing');
   {highlightedAdventure[0] && <HighlightedAdventure data={highlightedAdventure[0]} />}
   {adventureCards[0] && <AdventureCards data={adventureCards[0]} />}
   {listing[0] && <Listing data={listing[0]} />}
+  <FullWidthImage image={home.fullWidthImage} />
+  {testimonials.length > 0 && <Testimonials data={testimonials} />}
 </Base>
