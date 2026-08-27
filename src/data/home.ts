@@ -1,5 +1,6 @@
 import type { HomeData } from '../types';
 import kinkate from '../assets/kinkate.jpg';
+import newsletterBackground from '../assets/newsletter.jpg';
 
 export const home: HomeData = {
 
@@ -11,6 +12,11 @@ export const home: HomeData = {
   fullWidthImage: {
     src: kinkate.src,
     alt: 'Kinkate landscape',
+  },
+
+  newsletterBackground: {
+    src: newsletterBackground.src,
+    alt: 'Mountain landscape viewed from a trail',
   },
 
 };

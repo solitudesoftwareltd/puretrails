@@ -1,28 +1,45 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Introduction from '../components/home/Introduction.astro';
-import HighlightedAdventure from '../components/home/HighlightedAdventure.astro';
-import AdventureCards from '../components/home/AdventureCards.astro';
-import Listing from '../components/home/Listing.astro';
-import FullWidthImage from '../components/home/FullWidthImage.astro';
-import Testimonials from '../components/home/Testimonials.astro';
-import { home } from '../data/home';
-import { getCollection } from 'astro:content';
+import Base from "../layouts/Base.astro";
+import Hero from "../components/home/Hero.astro";
+import Introduction from "../components/home/Introduction.astro";
+import HighlightedAdventure from "../components/home/HighlightedAdventure.astro";
+import AdventureCards from "../components/home/AdventureCards.astro";
+import Listing from "../components/home/Listing.astro";
+import FullWidthImage from "../components/home/FullWidthImage.astro";
+import Testimonials from "../components/home/Testimonials.astro";
+import NewsletterSignup from "../components/home/NewsletterSignup.astro";
+import InstagramFeed from "../components/home/InstagramFeed.astro";
+import Stories from "../components/home/Stories.astro";
+import { home } from "../data/home";
+import { getCollection } from "astro:content";
 
-const introduction = await getCollection('home', ({ id }) => id === 'introduction');
-const highlightedAdventure = await getCollection('home', ({ id }) => id === 'highlighted-adventure');
-const adventureCards = await getCollection('adventureCards');
-const listing = await getCollection('homeListing');
-const testimonials = await getCollection('testimonials');
+const introduction = await getCollection(
+  "home",
+  ({ id }) => id === "introduction",
+);
+const highlightedAdventure = await getCollection(
+  "home",
+  ({ id }) => id === "highlighted-adventure",
+);
+const adventureCards = await getCollection("adventureCards");
+const listing = await getCollection("homeListing");
+const testimonials = await getCollection("testimonials");
+const stories = await getCollection("stories");
 ---
 
 <Base title="Home">
   <Hero data={home.hero} />
   {introduction[0] && <Introduction data={introduction[0]} />}
-  {highlightedAdventure[0] && <HighlightedAdventure data={highlightedAdventure[0]} />}
+  {
+    highlightedAdventure[0] && (
+      <HighlightedAdventure data={highlightedAdventure[0]} />
+    )
+  }
   {adventureCards[0] && <AdventureCards data={adventureCards[0]} />}
   {listing[0] && <Listing data={listing[0]} />}
   <FullWidthImage image={home.fullWidthImage} />
   {testimonials.length > 0 && <Testimonials data={testimonials} />}
+  <NewsletterSignup backgroundImage={home.newsletterBackground} />
+  <InstagramFeed />
+  {stories.length > 0 && <Stories data={stories} />}
 </Base>

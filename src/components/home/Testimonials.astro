@@ -1,9 +1,9 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-import { ArrowLeft, ArrowRight, Quote } from '@lucide/astro';
+import { render, type CollectionEntry } from "astro:content";
+import { ArrowLeft, ArrowRight, Quote } from "@lucide/astro";
 
 interface Props {
-  data: CollectionEntry<'testimonials'>[];
+  data: CollectionEntry<"testimonials">[];
 }
 
 const { data } = Astro.props;
@@ -11,71 +11,116 @@ const testimonials = await Promise.all(
   data.map(async (testimonial) => ({
     ...testimonial,
     Content: (await render(testimonial)).Content,
-  }))
+  })),
 );
 ---
 
-<section aria-labelledby="testimonials-title" class="relative z-10 overflow-hidden bg-brand-body px-10 py-24">
+<section
+  aria-labelledby="testimonials-title"
+  class="relative z-10 overflow-hidden bg-brand-body px-10 py-24"
+>
   <div class="mx-auto w-full max-w-content">
-      <div class="flex justify-between align-top">
-        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
-            <span class="capsule">TESTIMONIALS</span>
-            <h2>Stories of<br /><span class="text-brand-sub-heading">Adventure</span></h2>
-        </div>
-        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
-            <p class="">Rated 5.0★ on Google. Here's what happens when you join a Pure Trails adventure.</p>
-        </div>
+    <div class="flex justify-between align-top">
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <span class="capsule">TESTIMONIALS</span>
+        <h2>
+          Stories of<br /><span class="text-brand-sub-heading">Adventure</span>
+        </h2>
+      </div>
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <p class="">
+          Rated 5.0★ on Google. Here's what happens when you join a Pure Trails
+          adventure.
+        </p>
+      </div>
     </div>
 
-    <div class="testimonial-carousel relative mt-12 w-full overflow-hidden bg-[#F7F7F7] rounded-xl py-12">
+    <div
+      class="testimonial-carousel relative mt-12 w-full overflow-hidden bg-[#F7F7F7] rounded-xl py-12"
+    >
+      <Quote
+        class="top-12 left-12 text-brand-primary absolute"
+        size={132}
+        stroke-width={1.5}
+        aria-hidden="true"
+      />
 
-        <Quote class="top-12 left-12 text-brand-primary absolute" size={132} stroke-width={1.5} aria-hidden="true" />
-
-        <div class="testimonial-track flex w-full transition-transform duration-500 ease-out">
-            {testimonials.map((testimonial) => (
+      <div
+        class="testimonial-track flex w-full transition-transform duration-500 ease-out"
+      >
+        {
+          testimonials.map((testimonial) => (
             <article class="testimonial-slide flex justify-between items-end min-w-full gap-10 px-12">
-                
-                <div class="max-w-xl">
-                    <blockquote class="[&_p]:text-3xl [&_p]:leading-10 [&_p]:text-brand-heading">
-                        <testimonial.Content />
-                    </blockquote>
-                </div>
+              <div class="max-w-xl">
+                <blockquote class="[&_p]:text-3xl [&_p]:leading-10 [&_p]:text-brand-heading">
+                  <testimonial.Content />
+                </blockquote>
+              </div>
 
-                <div class="relative">
-                    <img class="aspect-4/3 w-full rounded-xl object-cover max-w-125" src={testimonial.data.image} alt={testimonial.data.name} />
-                    <div class="absolute bottom-2.5 left-2.5">
-                        <p class="font-medium text-white">{testimonial.data.name}</p>
-                        <p class="mt-1 text-white">{testimonial.data.adventure}</p>
-                    </div>
+              <div class="relative">
+                <img
+                  class="aspect-4/3 w-full rounded-xl object-cover max-w-125"
+                  src={testimonial.data.image}
+                  alt={testimonial.data.name}
+                />
+                <div class="absolute bottom-2.5 left-2.5">
+                  <p class="font-medium text-white">{testimonial.data.name}</p>
+                  <p class="mt-1 text-white">{testimonial.data.adventure}</p>
                 </div>
-            
+              </div>
             </article>
-         ))}
-        </div>      
+          ))
+        }
+      </div>
     </div>
 
-    {testimonials.length > 1 && (
+    {
+      testimonials.length > 1 && (
         <div class="mt-8 flex gap-3 absolute">
-          <button class="testimonial-previous rounded-full border border-brand-primary p-3" type="button" aria-label="Previous testimonial">
-            <ArrowLeft class="text-brand-primary cursor-pointer" size={20} stroke-width={1.5} aria-hidden="true" />
+          <button
+            class="testimonial-previous rounded-full border border-brand-primary p-3"
+            type="button"
+            aria-label="Previous testimonial"
+          >
+            <ArrowLeft
+              class="text-brand-primary cursor-pointer"
+              size={20}
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
           </button>
-          <button class="testimonial-next rounded-full border border-brand-primary p-3" type="button" aria-label="Next testimonial">
-            <ArrowRight class="text-brand-primary cursor-pointer" size={20} stroke-width={1.5} aria-hidden="true" />
+          <button
+            class="testimonial-next rounded-full border border-brand-primary p-3"
+            type="button"
+            aria-label="Next testimonial"
+          >
+            <ArrowRight
+              class="text-brand-primary cursor-pointer"
+              size={20}
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
           </button>
         </div>
-      )}
+      )
+    }
   </div>
 </section>
 
 <script>
-  const carousels = document.querySelectorAll<HTMLElement>('.testimonial-carousel');
+  const carousels = document.querySelectorAll<HTMLElement>(
+    ".testimonial-carousel",
+  );
 
   carousels.forEach((carousel) => {
     const carouselContainer = carousel.parentElement;
-    const track = carousel.querySelector<HTMLElement>('.testimonial-track');
-    const slides = carousel.querySelectorAll<HTMLElement>('.testimonial-slide');
-    const previous = carouselContainer?.querySelector<HTMLButtonElement>('.testimonial-previous');
-    const next = carouselContainer?.querySelector<HTMLButtonElement>('.testimonial-next');
+    const track = carousel.querySelector<HTMLElement>(".testimonial-track");
+    const slides = carousel.querySelectorAll<HTMLElement>(".testimonial-slide");
+    const previous = carouselContainer?.querySelector<HTMLButtonElement>(
+      ".testimonial-previous",
+    );
+    const next =
+      carouselContainer?.querySelector<HTMLButtonElement>(".testimonial-next");
 
     if (!track || !previous || !next || slides.length < 2) return;
 
@@ -85,12 +130,12 @@ const testimonials = await Promise.all(
       track.style.transform = `translateX(-${currentIndex * 100}%)`;
     };
 
-    previous.addEventListener('click', () => {
+    previous.addEventListener("click", () => {
       currentIndex = (currentIndex - 1 + slides.length) % slides.length;
       updateCarousel();
     });
 
-    next.addEventListener('click', () => {
+    next.addEventListener("click", () => {
       currentIndex = (currentIndex + 1) % slides.length;
       updateCarousel();
     });

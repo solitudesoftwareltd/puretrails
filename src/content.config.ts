@@ -81,4 +81,15 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { adventureCards, home, homeListing, scheduledTrips, testimonials };
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
+  schema: z.object({
+    title: z.string(),
+    publishedAt: z.coerce.date(),
+    image: z.string(),
+    excerpt: z.string(),
+    link: z.string(),
+  }),
+});
+
+export const collections = { adventureCards, home, homeListing, scheduledTrips, stories, testimonials };

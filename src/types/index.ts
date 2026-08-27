@@ -26,6 +26,7 @@ export interface HomeHero {
 export interface HomeData {
   hero: HomeHero;
   fullWidthImage: Image;
+  newsletterBackground: Image;
 }
 
 // Note: Scheduled trips are managed via the content collection

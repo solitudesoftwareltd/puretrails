@@ -1,36 +1,66 @@
 ---
-import logo from '../../assets/small-logo.webp';
-import HeroButton from './Button.astro';
-import { Image } from 'astro:assets';
-import { ChevronDown } from '@lucide/astro';
+import logo from "../../assets/small-logo.webp";
+import HeroButton from "./Button.astro";
+import { Image } from "astro:assets";
+import { ChevronDown } from "@lucide/astro";
 
-const linkClass = "hover:text-gray-300 transition-colors duration-200 font-medium p-2 text-sm";
+const linkClass =
+  "hover:text-gray-300 transition-colors duration-200 font-medium p-2 text-sm";
 ---
 
-<header class="fixed left-0 right-0 z-50 flex flex-col items-center justify-start">
-  <div class="w-full h-4 bg-white shadow-[0_20px_20px_0_rgba(11,31,51,0.02)]"></div>
-  <div class="w-full max-w-220 relative bg-white rounded-b-2xl grid grid-cols-[1fr_auto_1fr] items-center justify-between px-5 py-5 shadow-[0_20px_20px_0_rgba(11,31,51,0.04)]">
-
+<header
+  class="fixed left-0 right-0 z-50 flex flex-col items-center justify-start"
+>
+  <div class="w-full h-4 bg-white shadow-[0_20px_20px_0_rgba(11,31,51,0.02)]">
+  </div>
+  <div
+    class="w-full max-w-220 relative bg-white rounded-b-2xl grid grid-cols-[1fr_auto_1fr] items-center justify-between px-5 py-5 shadow-[0_20px_20px_0_rgba(11,31,51,0.04)]"
+  >
     <div class="w-10 h-10 absolute top-0 left-0 -ml-10">
-      <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M48.1 0V1.9C75.7 1.9 98.1 24.3 98.1 51.9H100V0H48.1Z" fill="white"></path>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 100 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M48.1 0V1.9C75.7 1.9 98.1 24.3 98.1 51.9H100V0H48.1Z"
+          fill="white"></path>
       </svg>
     </div>
 
-
     <nav aria-label="Main navigation" class="relative">
-
       <ul id="nav-menu" role="list" class="flex items-center justify-start">
         <li>
-          <a href="/adventures" class={`${linkClass} inline-flex items-center gap-1`}>
+          <a
+            href="/adventures"
+            class={`${linkClass} inline-flex items-center gap-1`}
+          >
             Adventures
             <ChevronDown class="h-4 w-4" stroke-width="2.5" />
           </a>
           <ul role="list" class="hidden">
-            <li><a href="/adventures/scheduled-trips" class={linkClass}>Scheduled trips</a></li>
-            <li><a href="/adventures/base-camp-weekend-exmoor" class={linkClass}>Base Camp Weekend: Exmoor</a></li>
-            <li><a href="/adventures/group-adventure" class={linkClass}>Group Adventure</a></li>
-            <li><a href="/adventures/cotswolds-guided-tours" class={linkClass}>Cotswolds: Guided Tours</a></li>
+            <li>
+              <a href="/adventures/scheduled-trips" class={linkClass}
+                >Scheduled trips</a
+              >
+            </li>
+            <li>
+              <a href="/adventures/base-camp-weekend-exmoor" class={linkClass}
+                >Base Camp Weekend: Exmoor</a
+              >
+            </li>
+            <li>
+              <a href="/adventures/group-adventure" class={linkClass}
+                >Group Adventure</a
+              >
+            </li>
+            <li>
+              <a href="/adventures/cotswolds-guided-tours" class={linkClass}
+                >Cotswolds: Guided Tours</a
+              >
+            </li>
           </ul>
         </li>
         <li><a href="/about" class={linkClass}>About</a></li>
@@ -39,17 +69,31 @@ const linkClass = "hover:text-gray-300 transition-colors duration-200 font-mediu
     </nav>
 
     <a href="/" aria-label="Home">
-      <Image src={logo} alt="Company Logo" width={57} height={50}  />
+      <Image src={logo} alt="Company Logo" width={57} height={50} />
     </a>
 
     <div class="flex items-center justify-end gap-4">
       <a href="#" class={`${linkClass} underline`}>The Experience</a>
-      <HeroButton href="/contact" label="Book Now" size="sm" bgColor="bg-[#B8D9D9]" textColor="text-black" textHoverColor="text-white" />
+      <HeroButton
+        href="/contact"
+        label="Book Now"
+        size="sm"
+        bgColor="bg-brand-secondary"
+        textColor="text-white"
+        textHoverColor="text-white"
+      />
     </div>
 
     <div class="w-10 h-10 absolute top-0 right-0 -mr-10">
-      <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M51.9 0V1.9C24.3 1.9 1.9 24.3 1.9 51.9H0V0H51.9Z" fill="white"></path>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 100 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M51.9 0V1.9C24.3 1.9 1.9 24.3 1.9 51.9H0V0H51.9Z" fill="white"
+        ></path>
       </svg>
     </div>
   </div>

@@ -1,10 +1,10 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import * as LucideIcons from '@lucide/astro';
-import Button from '../shared/Button.astro';
+import type { CollectionEntry } from "astro:content";
+import * as LucideIcons from "@lucide/astro";
+import Button from "../shared/Button.astro";
 
 interface Props {
-  data: CollectionEntry<'home'>;
+  data: CollectionEntry<"home">;
 }
 
 const { data } = Astro.props;
@@ -13,72 +13,124 @@ const toPascalCase = (value: string) =>
   value.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase());
 ---
 
-<section aria-labelledby="highlighted-adventure-title" class="relative z-10 min-h-screen bg-brand-body px-10 py-24">
+<section
+  aria-labelledby="highlighted-adventure-title"
+  class="relative z-10 min-h-screen bg-brand-body px-10 py-24"
+>
   <div class="mx-auto w-full max-w-content">
-    
     <div class="flex justify-between align-top">
-        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
-            <span class="capsule">HIGHLIGHTED ADVENTURE</span>
-            <h2>{data.data.title}<br /><span class="text-brand-sub-heading">{data.data.subtitle}</span></h2>
-        </div>
-        <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
-            <p class="">{data.data.shortIntro}</p>
-            <Button href="/contact" label="View Trip" bgColor="bg-[#B8D9D9]" textColor="text-black" textHoverColor="text-white" />
-        </div>
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <span class="capsule">HIGHLIGHTED ADVENTURE</span>
+        <h2>
+          {data.data.title}<br /><span class="text-brand-sub-heading"
+            >{data.data.subtitle}</span
+          >
+        </h2>
+      </div>
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <p class="">{data.data.shortIntro}</p>
+        <Button
+          href="/contact"
+          label="View Trip"
+          bgColor="bg-brand-secondary"
+          textColor="text-white"
+          textHoverColor="text-white"
+        />
+      </div>
     </div>
 
-    {data.data.boxes && (
-      <div class="mt-20 grid gap-5 md:grid-cols-6">
-        {data.data.boxes.map((box, index) => {
-          const iconName = box.icon ? toPascalCase(box.icon) : null;
-          const Icon = iconName
-            ? LucideIcons[iconName as keyof typeof LucideIcons] as typeof LucideIcons.Icon
-            : null;
-          const hasMedia = Boolean(box.mediaUrl);
+    {
+      data.data.boxes && (
+        <div class="mt-20 grid gap-5 md:grid-cols-6">
+          {data.data.boxes.map((box, index) => {
+            const iconName = box.icon ? toPascalCase(box.icon) : null;
+            const Icon = iconName
+              ? (LucideIcons[
+                  iconName as keyof typeof LucideIcons
+                ] as typeof LucideIcons.Icon)
+              : null;
+            const hasMedia = Boolean(box.mediaUrl);
 
-          return (
-          <article class={`relative overflow-hidden rounded-xl ${index < 2 ? 'md:col-span-3 md:h-125' : 'md:col-span-2'} ${hasMedia ? 'bg-brand-heading text-white' : 'bg-brand-background-light text-brand-heading'}`}>
-            {hasMedia && (box.mediaType === 'video' ? (
-              <video class="w-full object-cover" src={box.mediaUrl} autoplay muted loop playsinline />
-            ) : (
-              <img class="highlighted-adventure-image w-full object-cover" src={box.mediaUrl} alt={box.title} />
-            ))}
-            
-            {Icon &&
-                <div class="bg-[#EFEFEF] rounded-xl absolute w-14 h-14 top-8 left-8 flex items-center justify-center">
+            return (
+              <article
+                class={`relative overflow-hidden rounded-xl ${index < 2 ? "md:col-span-3 md:h-125" : "md:col-span-2"} ${hasMedia ? "bg-brand-heading text-white" : "bg-brand-background-light text-brand-heading"}`}
+              >
+                {hasMedia &&
+                  (box.mediaType === "video" ? (
+                    <video
+                      class="w-full object-cover"
+                      src={box.mediaUrl}
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                    />
+                  ) : (
+                    <img
+                      class="highlighted-adventure-image w-full object-cover"
+                      src={box.mediaUrl}
+                      alt={box.title}
+                    />
+                  ))}
+
+                {Icon && (
+                  <div class="bg-[#EFEFEF] rounded-xl absolute w-14 h-14 top-8 left-8 flex items-center justify-center">
                     <Icon size={24} stroke-width={1.5} aria-hidden="true" />
+                  </div>
+                )}
+                <div
+                  class={`p-4 absolute bottom-0 ${hasMedia ? "bg-[#0B1F3329] border-[FFFFFF52] border rounded-md left-4 bottom-4 backdrop-blur-sm" : "p-8"}`}
+                >
+                  <h3
+                    class={
+                      hasMedia
+                        ? "text-white text-base font-medium leading-6"
+                        : "text-brand-heading"
+                    }
+                  >
+                    {box.title}
+                  </h3>
+                  <p
+                    class={
+                      hasMedia
+                        ? "text-white/80 text-sm"
+                        : "text-brand-prose-light"
+                    }
+                  >
+                    {box.description}
+                  </p>
                 </div>
-            }
-            <div class={`p-4 absolute bottom-0 ${hasMedia ? 'bg-[#0B1F3329] border-[FFFFFF52] border rounded-md left-4 bottom-4 backdrop-blur-sm' : 'p-8'}`}>
-              <h3 class={hasMedia ? 'text-white text-base font-medium leading-6' : 'text-brand-heading'}>{box.title}</h3>
-              <p class={hasMedia ? 'text-white/80 text-sm' : 'text-brand-prose-light'}>{box.description}</p>
-            </div>
-          </article>
-          );
-        })}
-      </div>
-    )}
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
   </div>
 </section>
 
 <script>
-  const images = document.querySelectorAll<HTMLElement>('.highlighted-adventure-image');
+  const images = document.querySelectorAll<HTMLElement>(
+    ".highlighted-adventure-image",
+  );
 
   const updateParallax = () => {
     images.forEach((image) => {
-      const article = image.closest('article');
+      const article = image.closest("article");
 
       if (!article) return;
 
       const bounds = article.getBoundingClientRect();
-      const progress = (window.innerHeight / 2 - (bounds.top + bounds.height / 2)) / window.innerHeight;
+      const progress =
+        (window.innerHeight / 2 - (bounds.top + bounds.height / 2)) /
+        window.innerHeight;
       const offset = Math.max(-1, Math.min(1, progress)) * 68;
 
       image.style.transform = `translateY(${offset}px) scale(1.08)`;
     });
   };
 
-  window.addEventListener('scroll', updateParallax, { passive: true });
-  window.addEventListener('resize', updateParallax);
+  window.addEventListener("scroll", updateParallax, { passive: true });
+  window.addEventListener("resize", updateParallax);
   updateParallax();
 </script>

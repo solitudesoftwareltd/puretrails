@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Button from "../shared/Button.astro";
+
+interface Props {
+  data: CollectionEntry<"stories">[];
+}
+
+const { data } = Astro.props;
+const latestStories = [...data]
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 3);
+---
+
+<section
+  aria-labelledby="stories-title"
+  class="relative z-10 bg-brand-body px-10 py-24"
+>
+  <div class="mx-auto w-full max-w-content">
+    <div class="flex items-end justify-between gap-8">
+      <div>
+        <span class="capsule">STORIES, JOURNALS &amp; INSPIRATION</span>
+        <h2 id="stories-title">
+          From the <span class="text-brand-sub-heading">journal</span>
+        </h2>
+      </div>
+      <Button
+        href="/contact"
+        label="View All Stories"
+        bgColor="bg-brand-secondary"
+        textColor="text-white"
+        textHoverColor="text-white"
+      />
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        latestStories.map((story) => (
+          <a
+            href={story.data.link}
+            class="group overflow-hidden rounded-xl bg-white"
+          >
+            <img
+              class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              src={story.data.image}
+              alt={story.data.title}
+            />
+            <div class="p-6">
+              <time
+                class="font-mono text-sm text-brand-sub-heading"
+                datetime={story.data.publishedAt.toISOString()}
+              >
+                {story.data.publishedAt.toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </time>
+              <h3 class="mt-3 text-brand-heading">{story.data.title}</h3>
+              <p class="mt-4 text-brand-prose-light">{story.data.excerpt}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

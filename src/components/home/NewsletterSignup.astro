@@ -1,0 +1,156 @@
+---
+import type { Image } from "../../types";
+import Button from "../shared/Button.astro";
+
+interface Props {
+  backgroundImage: Image;
+}
+
+const { backgroundImage } = Astro.props;
+---
+
+<section
+  aria-labelledby="newsletter-title"
+  class="relative z-10 overflow-hidden bg-brand-body px-10 py-24"
+>
+  <div class="relative mx-auto w-full max-w-content">
+    <div class="flex justify-between align-top">
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <span class="capsule">JOIN THE CREW</span>
+        <h2>
+          Our <span class="text-brand-sub-heading">newsletter</span>
+        </h2>
+      </div>
+      <div class="max-w-96 flex flex-col gap-4 justify-end items-start">
+        <p class="">
+          Stay in the loop with new adventures, trip updates and a welcome treat
+          for first time bookers.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="relative mx-auto w-full max-w-content mt-12 rounded-xl overflow-hidden"
+  >
+    <img
+      class="newsletter-background-image absolute inset-0 h-full w-full object-cover will-change-transform"
+      src={backgroundImage.src}
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="absolute inset-0 bg-brand-heading/30"></div>
+
+    <div
+      class="relative z-10 flex flex-col gap-4 justify-center items-start max-w-3xl pb-14 pt-62 px-8"
+    >
+      <h3 class="text-white text-5xl leading-snug">
+        Get <strong>5% off</strong><br />your first booking
+      </h3>
+
+      <form
+        name="newsletter"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="flex w-full flex-col items-stretch gap-4 sm:flex-row sm:items-end"
+      >
+        <input type="hidden" name="form-name" value="newsletter" />
+
+        <p hidden>
+          <label>
+            Don't fill this out if you're human: <input name="bot-field" />
+          </label>
+        </p>
+
+        <label
+          for="newsletter-name"
+          class="flex flex-1 flex-col gap-2 text-sm font-medium text-white"
+        >
+          Name
+          <input
+            id="newsletter-name"
+            type="text"
+            name="name"
+            placeholder="E.g. John Doe"
+            required
+            class="h-12 rounded-lg border border-white/30 bg-white px-4 text-brand-heading outline-none transition-shadow placeholder:text-brand-sub-heading focus:border-white focus:ring-2 focus:ring-white/40"
+          />
+        </label>
+
+        <label
+          for="newsletter-email"
+          class="flex flex-1 flex-col gap-2 text-sm font-medium text-white"
+        >
+          Email address
+          <input
+            id="newsletter-email"
+            type="email"
+            name="email"
+            placeholder="E.g. john.doe@example.com"
+            required
+            class="h-12 rounded-lg border border-white/30 bg-white px-4 text-brand-heading outline-none transition-shadow placeholder:text-brand-sub-heading focus:border-white focus:ring-2 focus:ring-white/40"
+          />
+        </label>
+
+        <Button
+          label="Subscribe"
+          type="submit"
+          bgColor="bg-[#1F363D]"
+          bgHoverColor="bg-brand-primary"
+          textColor="text-white"
+          textHoverColor="text-white"
+        />
+      </form>
+
+      <p class="text-sm">
+        By signing up you agree to receive emails from Pure Trails. Unsubscribe
+        any time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const backgroundImages = document.querySelectorAll<HTMLElement>(
+    ".newsletter-background-image",
+  );
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!prefersReducedMotion) {
+    let ticking = false;
+
+    const updateBackgroundParallax = () => {
+      backgroundImages.forEach((image) => {
+        const container = image.parentElement;
+
+        if (!container) return;
+
+        const bounds = container.getBoundingClientRect();
+        const progress =
+          (window.innerHeight / 2 - (bounds.top + bounds.height / 2)) /
+          window.innerHeight;
+        const offset = Math.max(-18, Math.min(68, progress * 68));
+
+        image.style.transform = `translateY(${offset}px) scale(1.08)`;
+      });
+
+      ticking = false;
+    };
+
+    const requestBackgroundUpdate = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateBackgroundParallax);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", requestBackgroundUpdate, {
+      passive: true,
+    });
+    window.addEventListener("resize", requestBackgroundUpdate);
+    updateBackgroundParallax();
+  }
+</script>
