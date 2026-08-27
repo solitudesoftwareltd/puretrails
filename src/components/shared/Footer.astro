@@ -1,43 +1,94 @@
 ---
 // Footer uses static links for Adventures.
+import { Image } from "astro:assets";
+import logo from "../../assets/logo.webp";
+import footerBackground from "../../assets/footer-logo.svg";
 ---
 
-<footer class="bg-brand-body relative z-10">
+<footer
+  class="relative z-10 bg-brand-heading px-10 py-16 text-white overflow-hidden"
+>
+  <Image
+    src={footerBackground}
+    alt="Company Logo"
+    width={846}
+    height={744}
+    class="absolute -right-20 -top-34 opacity-5 rotate-20"
+  />
 
-  <div>
+  <div
+    class="mx-auto grid w-full max-w-content gap-12 md:grid-cols-[1.5fr_1fr_1fr] relative overflow-hidden"
+  >
     <!-- Logo / brand -->
-    <div>
+    <div class="max-w-xs">
       <a href="/">
-        <!-- Replace with your logo -->
-        <span>Company Name</span>
+        <a href="/" aria-label="Home">
+          <Image src={logo} alt="Company Logo" width={200} height={74} />
+        </a>
       </a>
-      <p>Your tagline goes here.</p>
-      <a href="tel:01234567890">01234 567 890</a>
+      <p class="mt-4 text-white/70">
+        Small-group trail running adventures in extraordinary places.
+      </p>
+      <a class="mt-6 inline-block text-white" href="tel:01234567890"
+        >01234 567 890</a
+      >
     </div>
 
     <!-- Destination links — driven from the content collection -->
     <nav aria-label="Scheduled trips footer navigation">
-      <h2>Adventures</h2>
-      <ul role="list">
-          <li><a href="/adventures/scheduled-trips">Scheduled trips</a></li>
-          <li><a href="/adventures/base-camp-weekend-exmoor">Base Camp Weekend: Exmoor</a></li>
-          <li><a href="/adventures/group-adventure">Group Adventure</a></li>
-          <li><a href="/adventures/cotswolds-guided-tours">Cotswolds: Guided Tours</a></li>
+      <h2 class="text-xl text-white">Adventures</h2>
+      <ul class="mt-5 space-y-3" role="list">
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/adventures/scheduled-trips">Scheduled trips</a
+          >
+        </li>
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/adventures/base-camp-weekend-exmoor"
+            >Base Camp Weekend: Exmoor</a
+          >
+        </li>
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/adventures/group-adventure">Group Adventure</a
+          >
+        </li>
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/adventures/cotswolds-guided-tours">Cotswolds: Guided Tours</a
+          >
+        </li>
       </ul>
     </nav>
 
     <!-- Company links -->
     <nav aria-label="Company footer navigation">
-      <h2>Company</h2>
-      <ul role="list">
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+      <h2 class="text-xl text-white">Company</h2>
+      <ul class="mt-5 space-y-3" role="list">
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/about">About</a
+          >
+        </li>
+        <li>
+          <a
+            class="text-white/70 transition-colors hover:text-white"
+            href="/contact">Contact</a
+          >
+        </li>
       </ul>
     </nav>
   </div>
 
-  <div>
-    <p>&copy; {new Date().getFullYear()} Company Name Ltd. All rights reserved.</p>
+  <div class="mx-auto mt-16 w-full max-w-content border-t border-white/20 pt-6">
+    <p class="text-sm text-white/60">
+      &copy; {new Date().getFullYear()} Pure Trails Ltd. All rights reserved.
+    </p>
   </div>
-
 </footer>

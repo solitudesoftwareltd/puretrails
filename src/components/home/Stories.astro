@@ -33,12 +33,13 @@ const latestStories = [...data]
       />
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
+    <div class="stories-grid mt-12 grid gap-6 md:grid-cols-3">
       {
-        latestStories.map((story) => (
+        latestStories.map((story, index) => (
           <a
             href={story.data.link}
-            class="group overflow-hidden rounded-xl bg-white"
+            class="story-card group overflow-hidden rounded-xl bg-white"
+            data-story-index={index}
           >
             <img
               class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -65,3 +66,60 @@ const latestStories = [...data]
     </div>
   </div>
 </section>
+
+<style>
+  .story-card {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-card {
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  const storyCards = document.querySelectorAll<HTMLElement>(".story-card");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!prefersReducedMotion) {
+    let ticking = false;
+
+    const updateStoryPositions = () => {
+      const viewportMiddle = window.innerHeight / 2;
+      const storiesGrid = document.querySelector<HTMLElement>(".stories-grid");
+
+      if (!storiesGrid) return;
+
+      const gridTop = storiesGrid.getBoundingClientRect().top + window.scrollY;
+
+      storyCards.forEach((card) => {
+        const cardMiddle = gridTop + card.offsetTop + card.offsetHeight / 2;
+        const distanceFromMiddle = Math.max(
+          0,
+          cardMiddle - (window.scrollY + viewportMiddle),
+        );
+        const offset = Math.min(40, distanceFromMiddle * 0.12);
+        const direction = card.dataset.storyIndex === "1" ? -1 : 1;
+
+        card.style.transform = `translateY(${offset * direction}px)`;
+      });
+
+      ticking = false;
+    };
+
+    const requestStoryUpdate = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateStoryPositions);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", requestStoryUpdate, { passive: true });
+    window.addEventListener("resize", requestStoryUpdate);
+    updateStoryPositions();
+  }
+</script>

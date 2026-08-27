@@ -40,6 +40,6 @@ const stories = await getCollection("stories");
   <FullWidthImage image={home.fullWidthImage} />
   {testimonials.length > 0 && <Testimonials data={testimonials} />}
   <NewsletterSignup backgroundImage={home.newsletterBackground} />
-  <InstagramFeed />
   {stories.length > 0 && <Stories data={stories} />}
+  <InstagramFeed />
 </Base>
