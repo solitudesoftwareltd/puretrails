@@ -1,19 +1,48 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const scheduledTripsPage = defineCollection({
+  loader: glob({ pattern: 'page.md', base: './src/content/adventures/scheduled-trips-page' }),
+  schema: z.object({
+    title: z.string(),
+    intro: z.string().optional(),
+    highlightedTrip: z.string(),
+  }),
+});
+
 const scheduledTrips = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/adventures/scheduled-trips' }),
   schema: z.object({
     title: z.string(),
-    tagline: z.string(),
+    shortTitle: z.string(),
+    region: z.enum(['UK', 'Europe', 'Caucasus', 'Asia']),
     order: z.number(),
-    summary: z.string(),             // Short blurb for cards / meta description
-    highlights: z.array(z.string()), // Key bullet points for destination page sidebar
+    season: z.number(),
+    soldOut: z.boolean().default(false),
+    isNew: z.boolean().default(false),
+    isEarlyBird: z.boolean().default(false),
+    badge: z.string().optional(),
+    spacesLeft: z.number().optional(),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date(),
+    durationDays: z.number(),
+    difficulty: z.enum(['Easy', 'Moderate', 'Adventurous', 'Challenging', 'Extreme']),
+    summary: z.string(),
+    note: z.string().optional(),
+    priceNote: z.string().optional(),
+    included: z.array(z.string()),
+    price: z.number(),
+    priceAfter: z.number().optional(),
+    priceDeadline: z.coerce.date().optional(),
+    priceLabel: z.string(),
+    maxGuests: z.number(),
+    ctaLabel: z.string(),
     featured: z.boolean().default(false),
     image: z.object({
       src: z.string(),
       alt: z.string(),
     }).optional(),
+    highlights: z.array(z.string()).optional(),
     schedule: z.array(
       z.object({
         day: z.number(),
@@ -92,4 +121,4 @@ const stories = defineCollection({
   }),
 });
 
-export const collections = { adventureCards, home, homeListing, scheduledTrips, stories, testimonials };
+export const collections = { adventureCards, home, homeListing, scheduledTrips, scheduledTripsPage, stories, testimonials };

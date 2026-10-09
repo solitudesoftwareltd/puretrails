@@ -1,29 +1,472 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import Base from "../../../layouts/Base.astro";
+import { getCollection } from "astro:content";
 
-const destinations = (await getCollection('scheduledTrips'))
-  .sort((a, b) => a.data.order - b.data.order);
+const modules = import.meta.glob(
+  "../../../content/adventures/scheduled-trips/*.md",
+  { eager: true },
+) as Record<
+  string,
+  {
+    frontmatter: {
+      title: string;
+      shortTitle: string;
+      region: "UK" | "Europe" | "Caucasus" | "Asia";
+      order: number;
+      season: number;
+      soldOut?: boolean;
+      isNew?: boolean;
+      isEarlyBird?: boolean;
+      badge?: string;
+      spacesLeft?: number;
+      startDate: string | Date;
+      endDate: string | Date;
+      durationDays: number;
+      difficulty: string;
+      summary: string;
+      note?: string;
+      priceNote?: string;
+      included: string[];
+      price: number;
+      priceAfter?: number;
+      priceDeadline?: string | Date;
+      priceLabel: string;
+      maxGuests: number;
+      ctaLabel: string;
+      image?: {
+        src: string;
+        alt: string;
+      };
+    };
+  }
+>;
+
+const fromGlob = Object.entries(modules).map(([file, mod]) => {
+  const trip = mod.frontmatter;
+  const id = file.split("/").pop()?.replace(/\.md$/, "") ?? file;
+
+  return {
+    id,
+    data: {
+      ...trip,
+      soldOut: trip.soldOut ?? false,
+      isNew: trip.isNew ?? false,
+      isEarlyBird: trip.isEarlyBird ?? false,
+      startDate: new Date(trip.startDate),
+      endDate: new Date(trip.endDate),
+      priceDeadline: trip.priceDeadline
+        ? new Date(trip.priceDeadline)
+        : undefined,
+    },
+  };
+});
+
+const fromCollection = await getCollection("scheduledTrips");
+const destinations = (
+  fromCollection.length > 0 ? fromCollection : fromGlob
+).sort((a, b) => a.data.order - b.data.order);
+
+const pageModules = import.meta.glob(
+  "../../../content/adventures/scheduled-trips-page/*.md",
+  { eager: true },
+) as Record<
+  string,
+  {
+    frontmatter: {
+      title: string;
+      intro?: string;
+      highlightedTrip: string;
+    };
+  }
+>;
+
+const pageFromGlob = Object.values(pageModules)[0]?.frontmatter;
+const pageEntries = await getCollection("scheduledTripsPage");
+const page = pageEntries[0]?.data ?? pageFromGlob;
+const highlightedTrip = destinations.find((destination) => {
+  const slug = destination.id.split("/").pop();
+  return (
+    destination.id === page?.highlightedTrip ||
+    slug === page?.highlightedTrip
+  );
+});
+
+const regions = ["UK", "Europe", "Caucasus", "Asia"] as const;
+const difficulties = [
+  "Easy",
+  "Moderate",
+  "Adventurous",
+  "Challenging",
+  "Extreme",
+] as const;
+
+const difficultyMeta = {
+  Easy: { level: 1, color: "#3cb371" },
+  Moderate: { level: 2, color: "#c4d431" },
+  Adventurous: { level: 3, color: "#e6b325" },
+  Challenging: { level: 4, color: "#e07a2f" },
+  Extreme: { level: 5, color: "#d4453a" },
+} as const;
+
+const getDifficulty = (name: string) =>
+  difficultyMeta[name as keyof typeof difficultyMeta] ??
+  difficultyMeta.Moderate;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+const formatPrice = (value: number) =>
+  new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    maximumFractionDigits: 0,
+  }).format(value);
+
+const buttonClasses =
+  "text-brand-prose-light block py-1 px-5 rounded-md cursor-pointer flex-1 text-center";
+const buttonActiveClasses = "text-white bg-brand-primary";
 ---
 
-<Base
-  title="Scheduled trips"
-  description="Explore our scheduled trips."
->
+<Base title="Scheduled trips" description="Explore our scheduled trips.">
+  <section
+    class="px-10 pt-40 pb-24 text-brand-heading max-w-content mx-auto"
+    aria-labelledby="scheduled-trips-heading "
+  >
+    <h1 id="scheduled-trips-heading" class="text-brand-heading">
+      {page?.title ?? "Scheduled trips"}
+    </h1>
+    {page?.intro && <p class="max-w-2xl">{page.intro}</p>}
 
-  <section aria-labelledby="scheduled-trips-heading">
-    <h1 id="scheduled-trips-heading">Scheduled trips</h1>
+    {
+      highlightedTrip && (
+        <section aria-labelledby="highlighted-trip-heading">
+          {highlightedTrip.data.image && (
+            <img
+              src={highlightedTrip.data.image.src}
+              alt={highlightedTrip.data.image.alt}
+            />
+          )}
+          <p>{highlightedTrip.data.shortTitle}</p>
+          {highlightedTrip.data.badge && <p>{highlightedTrip.data.badge}</p>}
+          <p>{highlightedTrip.data.region}</p>
+          <p>{highlightedTrip.data.difficulty}</p>
+          <h2 id="highlighted-trip-heading">{highlightedTrip.data.title}</h2>
+          <p>{highlightedTrip.data.summary}</p>
+          {highlightedTrip.data.note && <p>{highlightedTrip.data.note}</p>}
+          {highlightedTrip.data.priceNote && (
+            <p>{highlightedTrip.data.priceNote}</p>
+          )}
+          <p>
+            {formatDate(highlightedTrip.data.startDate)}–
+            {formatDate(highlightedTrip.data.endDate)}
+            {" · "}
+            {highlightedTrip.data.durationDays} Days
+          </p>
+          <p>Included: {highlightedTrip.data.included.join(" · ")}</p>
+          <p>
+            {formatPrice(highlightedTrip.data.price)}
+            {highlightedTrip.data.priceAfter &&
+              ` (then ${formatPrice(highlightedTrip.data.priceAfter)})`}
+          </p>
+          <p>{highlightedTrip.data.priceLabel}</p>
+          {highlightedTrip.data.priceDeadline && (
+            <p>Price deadline: {formatDate(highlightedTrip.data.priceDeadline)}</p>
+          )}
+          <p>{highlightedTrip.data.maxGuests} max guests</p>
+          {highlightedTrip.data.spacesLeft != null && (
+            <p>{highlightedTrip.data.spacesLeft} spaces left</p>
+          )}
+          <p>Season {highlightedTrip.data.season}</p>
+          {highlightedTrip.data.soldOut && <p>Sold out</p>}
+          {highlightedTrip.data.isNew && <p>New</p>}
+          {highlightedTrip.data.isEarlyBird && <p>Early bird</p>}
+          <p>
+            <a href={`/adventures/scheduled-trips/${highlightedTrip.id}`}>
+              {highlightedTrip.data.ctaLabel} →
+            </a>
+          </p>
+        </section>
+      )
+    }
+
+    <div class="flex gap-4 my-6">
+      <nav
+        aria-label="Filter trips by region"
+        class="bg-[#F6F6F7] border-[#0b1f3318] border p-1 rounded flex gap-1"
+      >
+        <button
+          type="button"
+          data-region-filter="all"
+          class={`${buttonClasses} ${buttonActiveClasses}`}
+          aria-pressed="true">All</button
+        >
+        {
+          regions.map((region) => (
+            <button
+              type="button"
+              data-region-filter={region}
+              class={buttonClasses}
+              aria-pressed="false"
+            >
+              {region}
+            </button>
+          ))
+        }
+      </nav>
+
+      <nav
+        aria-label="Filter trips by difficulty"
+        class="bg-[#F6F6F7] border-[#0b1f3318] border p-1 rounded flex gap-1"
+      >
+        <button
+          type="button"
+          data-difficulty-filter="all"
+          class={`${buttonClasses} ${buttonActiveClasses}`}
+          aria-pressed="true">All</button
+        >
+        {
+          difficulties.map((difficulty) => (
+            <button
+              type="button"
+              data-difficulty-filter={difficulty}
+              class={buttonClasses}
+              aria-pressed="false"
+            >
+              {difficulty}
+            </button>
+          ))
+        }
+      </nav>
+    </div>
+    <div id="trip-results">
+      <ul id="trip-list" role="list" class="trip-list grid grid-cols-3 gap-10">
+        {
+          destinations.map((destination) => (
+            <li
+              class="trip-item overflow-hidden relative "
+              data-region={destination.data.region}
+              data-difficulty={destination.data.difficulty}
+            >
+              <article class="group relative w-full rounded-xl overflow-hidden cursor-pointer">
+                <div class="h-120 relative rounded-xl overflow-hidden bg-black">
+                  {destination.data.image && (
+                    <img
+                      src={destination.data.image.src}
+                      alt={destination.data.image.alt}
+                      class="mb-6 w-full h-full object-cover absolute opacity-70 transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  )}
+
+                  <div class="absolute top-0 left-0 w-full h-full p-6 flex flex-col justify-between">
+                    <div>
+                      <div
+                        class="difficulty-meter"
+                        style={`--difficulty-color: ${getDifficulty(destination.data.difficulty).color}; --difficulty-fill: ${getDifficulty(destination.data.difficulty).level / 5};`}
+                      >
+                        <p class="difficulty-label">
+                          <strong class="text-white">
+                            {destination.data.difficulty}
+                          </strong>
+                        </p>
+                        <div
+                          class="difficulty-track"
+                          role="meter"
+                          aria-label={`${destination.data.difficulty} difficulty`}
+                          aria-valuemin={1}
+                          aria-valuemax={5}
+                          aria-valuenow={
+                            getDifficulty(destination.data.difficulty).level
+                          }
+                          aria-valuetext={destination.data.difficulty}
+                        >
+                          <span class="difficulty-fill" />
+                        </div>
+                      </div>
+
+                      <h3 class="text-white text-3xl leading-8 my-3.5">
+                        {destination.data.title}
+                      </h3>
+
+                      <p class="text-white">
+                        {formatDate(destination.data.startDate)}–
+                        {formatDate(destination.data.endDate)}
+                        {" · "}
+                        {destination.data.durationDays} Days
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="text-white">
+                        {destination.data.badge && (
+                          <span> {destination.data.badge}</span>
+                        )}
+                        <br />
+
+                        <span class="text-white text-2xl">
+                          {formatPrice(destination.data.price)}
+                          {destination.data.priceAfter &&
+                            ` (then ${formatPrice(destination.data.priceAfter)})`}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+      <p
+        id="no-results"
+        class="max-w-content mx-auto mt-12 text-brand-heading"
+        style="display: none;"
+      >
+        No trips match that combination. Try another region or difficulty.
+      </p>
+    </div>
   </section>
 
-  <ul role="list">
-    {destinations.map(destination => (
-      <li>
-        <a href={`/adventures/scheduled-trips/${destination.id}`}>
-          <h2>{destination.data.title}</h2>
-          <p>{destination.data.tagline}</p>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <style>
+    #trip-results {
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
 
+    .difficulty-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-width: 11rem;
+    }
+
+    .difficulty-label {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--difficulty-color);
+    }
+
+    .difficulty-track {
+      position: relative;
+      height: 0.45rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .difficulty-fill {
+      display: block;
+      height: 100%;
+      width: calc(var(--difficulty-fill) * 100%);
+      border-radius: inherit;
+      background: var(--difficulty-color);
+    }
+  </style>
+
+  <script>
+    const regionButtons = document.querySelectorAll("[data-region-filter]");
+    const difficultyButtons = document.querySelectorAll(
+      "[data-difficulty-filter]",
+    );
+    const items = document.querySelectorAll("#trip-list .trip-item");
+    const list = document.getElementById("trip-results");
+    const noResults = document.getElementById("no-results");
+
+    if (list && noResults) {
+      let isAnimating = false;
+      let pendingUpdate = false;
+      let selectedRegion = "all";
+      let selectedDifficulty = "all";
+
+      const applyFilter = () => {
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const regionMatch =
+            selectedRegion === "all" ||
+            item.getAttribute("data-region") === selectedRegion;
+          const difficultyMatch =
+            selectedDifficulty === "all" ||
+            item.getAttribute("data-difficulty") === selectedDifficulty;
+          const match = regionMatch && difficultyMatch;
+
+          item.style.display = match ? "block" : "none";
+          if (match) visibleCount += 1;
+        });
+
+        const tripList = document.getElementById("trip-list");
+        if (tripList) {
+          tripList.style.display = visibleCount === 0 ? "none" : "grid";
+        }
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+      };
+
+      const waitForOpacity = () =>
+        new Promise((resolve) => {
+          const onEnd = (event) => {
+            if (event.propertyName !== "opacity") return;
+            list.removeEventListener("transitionend", onEnd);
+            resolve();
+          };
+
+          list.addEventListener("transitionend", onEnd);
+        });
+
+      const filterList = async () => {
+        if (isAnimating) {
+          pendingUpdate = true;
+          return;
+        }
+
+        isAnimating = true;
+        list.style.opacity = "0";
+        await waitForOpacity();
+
+        applyFilter();
+
+        list.style.opacity = "1";
+        await waitForOpacity();
+
+        isAnimating = false;
+
+        if (pendingUpdate) {
+          pendingUpdate = false;
+          filterList();
+        }
+      };
+
+      const activeClasses = ["text-white", "bg-brand-primary"];
+
+      const setActiveButton = (buttons, activeButton) => {
+        buttons.forEach((button) => {
+          button.classList.remove(...activeClasses);
+          button.setAttribute("aria-pressed", "false");
+        });
+        activeButton.classList.add(...activeClasses);
+        activeButton.setAttribute("aria-pressed", "true");
+      };
+
+      regionButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedRegion = button.getAttribute("data-region-filter") ?? "all";
+          setActiveButton(regionButtons, button);
+          filterList();
+        });
+      });
+
+      difficultyButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedDifficulty =
+            button.getAttribute("data-difficulty-filter") ?? "all";
+          setActiveButton(difficultyButtons, button);
+          filterList();
+        });
+      });
+    }
+  </script>
 </Base>

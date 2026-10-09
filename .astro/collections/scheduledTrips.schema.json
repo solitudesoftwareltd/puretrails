@@ -5,20 +5,96 @@
     "title": {
       "type": "string"
     },
-    "tagline": {
+    "shortTitle": {
       "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "UK",
+        "Europe",
+        "Caucasus",
+        "Asia"
+      ]
     },
     "order": {
       "type": "number"
     },
+    "season": {
+      "type": "number"
+    },
+    "soldOut": {
+      "default": false,
+      "type": "boolean"
+    },
+    "isNew": {
+      "default": false,
+      "type": "boolean"
+    },
+    "isEarlyBird": {
+      "default": false,
+      "type": "boolean"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "spacesLeft": {
+      "type": "number"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "durationDays": {
+      "type": "number"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Moderate",
+        "Adventurous",
+        "Challenging",
+        "Extreme"
+      ]
+    },
     "summary": {
       "type": "string"
     },
-    "highlights": {
+    "note": {
+      "type": "string"
+    },
+    "priceNote": {
+      "type": "string"
+    },
+    "included": {
       "type": "array",
       "items": {
         "type": "string"
       }
+    },
+    "price": {
+      "type": "number"
+    },
+    "priceAfter": {
+      "type": "number"
+    },
+    "priceDeadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "priceLabel": {
+      "type": "string"
+    },
+    "maxGuests": {
+      "type": "number"
+    },
+    "ctaLabel": {
+      "type": "string"
     },
     "featured": {
       "default": false,
@@ -38,6 +114,12 @@
         "src",
         "alt"
       ]
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "schedule": {
       "type": "array",
@@ -75,9 +157,19 @@
   },
   "required": [
     "title",
-    "tagline",
+    "shortTitle",
+    "region",
     "order",
+    "season",
+    "startDate",
+    "endDate",
+    "durationDays",
+    "difficulty",
     "summary",
-    "highlights"
+    "included",
+    "price",
+    "priceLabel",
+    "maxGuests",
+    "ctaLabel"
   ]
 }

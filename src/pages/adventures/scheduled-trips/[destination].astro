@@ -15,7 +15,8 @@ type Props = { destination: CollectionEntry<'scheduledTrips'> };
 const props = Astro.props as Props;
 const { destination } = props;
 const { Content } = await render(destination);
-const { title, tagline, summary, highlights, schedule } = destination.data;
+const { title, summary, included, highlights, schedule, difficulty, durationDays } = destination.data;
+const sidebarPoints = highlights ?? included;
 
 // All adventures for the sidebar nav
 const allDestinations = (await getCollection('scheduledTrips')).sort((a, b) => a.data.order - b.data.order);
@@ -35,7 +36,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort((a, b) => a
       </ol>
     </nav>
     <h1>{title}</h1>
-    <p>{tagline}</p>
+    <p>{difficulty} · {durationDays} Days</p>
   </section>
 
   <!-- Body -->
@@ -81,7 +82,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort((a, b) => a
       <section aria-labelledby="highlights-heading">
         <h2 id="highlights-heading">Highlights</h2>
         <ul role="list">
-          {highlights.map(point => (
+          {sidebarPoints.map(point => (
             <li>{point}</li>
           ))}
         </ul>

@@ -68,7 +68,9 @@ const destinations = (await getCollection('scheduledTrips'))
           <select id="destination" name="destination">
             <option value="">Select an adventure…</option>
             {destinations.map(destination => (
-              <option value={destination.id}>{destination.data.title}</option>
+              <option value={destination.id}>
+                {destination.data.shortTitle} · {destination.data.startDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+              </option>
             ))}
             <option value="other">Other / Not Sure</option>
           </select>
