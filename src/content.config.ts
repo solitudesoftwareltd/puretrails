@@ -18,7 +18,8 @@ const departureSchema = z.object({
   isNew: z.boolean().default(false),
   isEarlyBird: z.boolean().default(false),
   badge: z.string().optional(),
-  spacesLeft: z.number().optional(),
+  spacesLeft: z.coerce.string().optional(),
+  bookingUrl: z.string().optional(),
   note: z.string().optional(),
   priceNote: z.string().optional(),
   price: z.number(),
@@ -44,6 +45,27 @@ const scheduledTrips = defineCollection({
       src: z.string(),
       alt: z.string(),
     }).optional(),
+    longDescription: z.string().optional(),
+    base: z.object({
+      title: z.string(),
+      location: z.string(),
+      description: z.string(),
+      image: z.object({
+        src: z.string(),
+        alt: z.string(),
+      }).optional(),
+    }).optional(),
+    download: z.object({
+      title: z.string(),
+      description: z.string(),
+      file: z.string(),
+    }).optional(),
+    importantNotes: z.array(
+      z.object({
+        title: z.string(),
+        body: z.string(),
+      })
+    ).optional(),
     highlights: z.array(z.string()).optional(),
     schedule: z.array(
       z.object({

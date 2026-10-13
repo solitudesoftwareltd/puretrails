@@ -15,6 +15,13 @@ media:
     output: /uploads/videos
     categories: [video]
     rename: safe
+  - name: documents
+    label: Documents
+    input: public/uploads/documents
+    output: /uploads/documents
+    categories: [document]
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: adventures
@@ -74,6 +81,10 @@ content:
             label: Summary
             type: text
             required: true
+          - name: longDescription
+            label: Long description
+            type: text
+            description: Main body copy about the trip.
           - name: featured
             label: Featured
             type: boolean
@@ -144,7 +155,12 @@ content:
                 description: e.g. Sold Out, New · 2027, Last 5 spaces
               - name: spacesLeft
                 label: Spaces left
-                type: number
+                type: string
+                description: e.g. Last 5 spaces
+              - name: bookingUrl
+                label: Booking URL
+                type: string
+                description: External booking link for this date
               - name: note
                 label: Note
                 type: text
@@ -179,6 +195,71 @@ content:
                 required: true
                 options:
                   min: 1
+          - name: base
+            label: Your base
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: location
+                label: Location
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: image
+                label: Image
+                type: object
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                    options:
+                      media: images
+                  - name: alt
+                    label: Alt text
+                    type: string
+                    required: true
+          - name: download
+            label: PDF download
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Short description
+                type: text
+                required: true
+              - name: file
+                label: PDF
+                type: file
+                required: true
+                options:
+                  media: documents
+                  extensions: [pdf]
+          - name: importantNotes
+            label: Important notes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: body
+                label: Body
+                type: text
+                required: true
           - name: schedule
             label: Day by day
             type: object
@@ -222,9 +303,9 @@ content:
                     type: string
                     required: true
           - name: body
-            label: Page copy
+            label: Extra markdown
             type: text
-            description: Markdown is fine. This is the text below the title fields.
+            description: Optional extra copy stored below the frontmatter. Use Long description for the main trip write-up.
 
       - name: scheduledTripsPage
         label: Scheduled trips listing

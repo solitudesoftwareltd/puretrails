@@ -61,6 +61,80 @@
         "alt"
       ]
     },
+    "longDescription": {
+      "type": "string"
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "src",
+            "alt"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "location",
+        "description"
+      ]
+    },
+    "download": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "file"
+      ]
+    },
+    "importantNotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      }
+    },
     "highlights": {
       "type": "array",
       "items": {
@@ -145,7 +219,10 @@
             "type": "string"
           },
           "spacesLeft": {
-            "type": "number"
+            "type": "string"
+          },
+          "bookingUrl": {
+            "type": "string"
           },
           "note": {
             "type": "string"

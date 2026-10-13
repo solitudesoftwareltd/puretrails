@@ -1,7 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import HeroButton from '../../../components/shared/Button.astro';
 
 export async function getStaticPaths() {
   const destinations = await getCollection('scheduledTrips');
@@ -76,31 +75,57 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
               <p>Price deadline: {formatDate(departure.priceDeadline)}</p>
             )}
             <p>{departure.maxGuests} max guests</p>
-            {departure.spacesLeft != null && (
-              <p>{departure.spacesLeft} spaces left</p>
-            )}
+            {departure.spacesLeft && <p>{departure.spacesLeft}</p>}
             {departure.soldOut && <p>Sold out</p>}
             {departure.isNew && <p>New</p>}
             {departure.isEarlyBird && <p>Early bird</p>}
             {departure.note && <p>{departure.note}</p>}
+            {departure.bookingUrl && (
+              <p>
+                <a href={departure.bookingUrl} target="_blank" rel="noopener noreferrer">
+                  Book this date
+                </a>
+              </p>
+            )}
           </li>
         ))}
       </ul>
     </section>
 
-    <HeroButton
-      href="/contact"
-      label="Book Now"
-      size="sm"
-      bgColor="bg-brand-primary"
-      bgHoverColor="bg-brand-secondary"
-      textColor="text-white"
-      textHoverColor="text-white"
-    />
+    {trip.longDescription && (
+      <section>
+        <h2 class="text-brand-heading">About this trip</h2>
+        <p class="whitespace-pre-wrap">{trip.longDescription}</p>
+      </section>
+    )}
 
     <div>
       <Content />
     </div>
+
+    {trip.base && (
+      <section>
+        <h2 class="text-brand-heading">Your base</h2>
+        {trip.base.image && (
+          <img src={trip.base.image.src} alt={trip.base.image.alt} />
+        )}
+        <h3 class="text-brand-heading">{trip.base.title}</h3>
+        <p>{trip.base.location}</p>
+        <p class="whitespace-pre-wrap">{trip.base.description}</p>
+      </section>
+    )}
+
+    {trip.download && (
+      <section>
+        <h2 class="text-brand-heading">{trip.download.title}</h2>
+        <p>{trip.download.description}</p>
+        <p>
+          <a href={trip.download.file} download>
+            Download PDF
+          </a>
+        </p>
+      </section>
+    )}
 
     {trip.schedule?.length ? (
       <section>
@@ -127,6 +152,18 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
             <li>{point}</li>
           ))}
         </ul>
+      </section>
+    ) : null}
+
+    {trip.importantNotes?.length ? (
+      <section>
+        <h2 class="text-brand-heading">Important notes</h2>
+        {trip.importantNotes.map((note) => (
+          <details>
+            <summary>{note.title}</summary>
+            <p class="whitespace-pre-wrap">{note.body}</p>
+          </details>
+        ))}
       </section>
     ) : null}
 
