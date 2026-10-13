@@ -1,116 +1,145 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import HeroButton from '../../../components/shared/Button.astro';
 
 export async function getStaticPaths() {
   const destinations = await getCollection('scheduledTrips');
-  return destinations.map(destination => ({
-    params: { destination: destination.id },
+  return destinations.map((destination) => ({
+    params: { destination: destination.id.split('/').pop() },
     props: { destination },
   }));
 }
 
 type Props = { destination: CollectionEntry<'scheduledTrips'> };
 
-const props = Astro.props as Props;
-const { destination } = props;
+const { destination } = Astro.props as Props;
 const { Content } = await render(destination);
-const { title, summary, included, highlights, schedule, difficulty, durationDays } = destination.data;
-const sidebarPoints = highlights ?? included;
+const trip = destination.data;
 
-// All adventures for the sidebar nav
-const allDestinations = (await getCollection('scheduledTrips')).sort((a, b) => a.data.order - b.data.order);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+const formatPrice = (value: number) =>
+  new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+    maximumFractionDigits: 0,
+  }).format(value);
+
+const allDestinations = (await getCollection('scheduledTrips')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
-<Base title={title} description={summary}>
+<Base title={trip.title} description={trip.summary}>
+  <article class="px-10 pt-40 pb-24 max-w-content mx-auto text-brand-heading">
+    <p>
+      <a href="/adventures/scheduled-trips">← Scheduled trips</a>
+    </p>
 
-  <!-- Page header -->
-  <section>
-    <nav aria-label="Breadcrumb">
-      <ol role="list">
-        <li><a href="/">Home</a></li>
-        <li><span aria-hidden="true">›</span></li>
-        <li><a href="/adventures">Adventures</a></li>
-        <li><span aria-hidden="true">›</span></li>
-        <li><span aria-current="page">{title}</span></li>
-      </ol>
-    </nav>
-    <h1>{title}</h1>
-    <p>{difficulty} · {durationDays} Days</p>
-  </section>
+    {trip.image && (
+      <img src={trip.image.src} alt={trip.image.alt} />
+    )}
 
-  <!-- Body -->
-  <div>
+    <p>{trip.shortTitle}</p>
+    <p>{trip.region}</p>
+    <p>{trip.difficulty}</p>
+    <p>{trip.durationDays} Days</p>
 
-    <!-- Main content rendered from markdown -->
-    <article>
+    <h1 class="text-brand-heading">{trip.title}</h1>
+    <p>{trip.summary}</p>
+    <p>Included: {trip.included.join(' · ')}</p>
+
+    <section>
+      <h2 class="text-brand-heading">Dates</h2>
+      <ul>
+        {trip.departures.map((departure) => (
+          <li>
+            <p>
+              {formatDate(departure.startDate)}–{formatDate(departure.endDate)}
+              {' · '}
+              Season {departure.season}
+            </p>
+            {departure.badge && <p>{departure.badge}</p>}
+            <p>
+              {formatPrice(departure.price)}
+              {departure.priceAfter && ` (then ${formatPrice(departure.priceAfter)})`}
+            </p>
+            <p>{departure.priceLabel}</p>
+            {departure.priceNote && <p>{departure.priceNote}</p>}
+            {departure.priceDeadline && (
+              <p>Price deadline: {formatDate(departure.priceDeadline)}</p>
+            )}
+            <p>{departure.maxGuests} max guests</p>
+            {departure.spacesLeft != null && (
+              <p>{departure.spacesLeft} spaces left</p>
+            )}
+            {departure.soldOut && <p>Sold out</p>}
+            {departure.isNew && <p>New</p>}
+            {departure.isEarlyBird && <p>Early bird</p>}
+            {departure.note && <p>{departure.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <HeroButton
+      href="/contact"
+      label="Book Now"
+      size="sm"
+      bgColor="bg-brand-primary"
+      bgHoverColor="bg-brand-secondary"
+      textColor="text-white"
+      textHoverColor="text-white"
+    />
+
+    <div>
       <Content />
+    </div>
 
-      {schedule?.length ? (
-        <section aria-labelledby="schedule-heading">
-          <h2 id="schedule-heading">Day by day</h2>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">Stage</th>
-                <th scope="col">Distance</th>
-                <th scope="col">Elevation</th>
-                <th scope="col">Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              {schedule.map(item => (
-                <tr>
-                  <th scope="row">Day {item.day}</th>
-                  <td>{item.title}</td>
-                  <td>{item.distance}</td>
-                  <td>{item.elevation}</td>
-                  <td>{item.detail}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
-    </article>
+    {trip.schedule?.length ? (
+      <section>
+        <h2 class="text-brand-heading">Day by day</h2>
+        <ul>
+          {trip.schedule.map((item) => (
+            <li>
+              Day {item.day}: {item.title} · {item.distance} · {item.elevation}
+              <p>{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null}
 
-    <!-- Sidebar -->
-    <aside>
-
-      <!-- Key highlights from frontmatter -->
-      <section aria-labelledby="highlights-heading">
-        <h2 id="highlights-heading">Highlights</h2>
-        <ul role="list">
-          {sidebarPoints.map(point => (
+    {trip.highlights?.length ? (
+      <section>
+        <h2 class="text-brand-heading">Highlights</h2>
+        <ul>
+          {trip.highlights.map((point) => (
             <li>{point}</li>
           ))}
         </ul>
       </section>
+    ) : null}
 
-      <!-- CTA -->
-      <section aria-labelledby="sidebar-cta-heading">
-        <h2 id="sidebar-cta-heading">Plan Your Trip</h2>
-        <p>Interested in this destination? Get in touch to start planning.</p>
-        <a href="/contact">Contact Us</a>
-      </section>
-
-      <!-- Other adventures nav -->
-      <nav aria-label="Other adventures">
-        <h2>Other Adventures</h2>
-        <ul role="list">
-          {allDestinations
-            .filter(d => d.id !== destination.id)
-            .map(d => (
-              <li>
-                <a href={`/adventures/scheduled-trips/${d.id}`}>{d.data.title}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-    </aside>
-  </div>
-
+    <nav>
+      <h2 class="text-brand-heading">Other trips</h2>
+      <ul>
+        {allDestinations
+          .filter((item) => item.id !== destination.id)
+          .map((item) => (
+            <li>
+              <a href={`/adventures/scheduled-trips/${item.id.split('/').pop()}`}>
+                {item.data.title}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </nav>
+  </article>
 </Base>

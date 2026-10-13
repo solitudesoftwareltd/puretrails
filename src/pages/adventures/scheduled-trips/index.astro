@@ -1,93 +1,19 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import HeroButton from "../../../components/shared/Button.astro";
+import bodyBackground from "../../../assets/body-logo.svg";
+import { Image } from "astro:assets";
+import { Calendar } from "@lucide/astro";
 
-const modules = import.meta.glob(
-  "../../../content/adventures/scheduled-trips/*.md",
-  { eager: true },
-) as Record<
-  string,
-  {
-    frontmatter: {
-      title: string;
-      shortTitle: string;
-      region: "UK" | "Europe" | "Caucasus" | "Asia";
-      order: number;
-      season: number;
-      soldOut?: boolean;
-      isNew?: boolean;
-      isEarlyBird?: boolean;
-      badge?: string;
-      spacesLeft?: number;
-      startDate: string | Date;
-      endDate: string | Date;
-      durationDays: number;
-      difficulty: string;
-      summary: string;
-      note?: string;
-      priceNote?: string;
-      included: string[];
-      price: number;
-      priceAfter?: number;
-      priceDeadline?: string | Date;
-      priceLabel: string;
-      maxGuests: number;
-      ctaLabel: string;
-      image?: {
-        src: string;
-        alt: string;
-      };
-    };
-  }
->;
-
-const fromGlob = Object.entries(modules).map(([file, mod]) => {
-  const trip = mod.frontmatter;
-  const id = file.split("/").pop()?.replace(/\.md$/, "") ?? file;
-
-  return {
-    id,
-    data: {
-      ...trip,
-      soldOut: trip.soldOut ?? false,
-      isNew: trip.isNew ?? false,
-      isEarlyBird: trip.isEarlyBird ?? false,
-      startDate: new Date(trip.startDate),
-      endDate: new Date(trip.endDate),
-      priceDeadline: trip.priceDeadline
-        ? new Date(trip.priceDeadline)
-        : undefined,
-    },
-  };
-});
-
-const fromCollection = await getCollection("scheduledTrips");
-const destinations = (
-  fromCollection.length > 0 ? fromCollection : fromGlob
-).sort((a, b) => a.data.order - b.data.order);
-
-const pageModules = import.meta.glob(
-  "../../../content/adventures/scheduled-trips-page/*.md",
-  { eager: true },
-) as Record<
-  string,
-  {
-    frontmatter: {
-      title: string;
-      intro?: string;
-      highlightedTrip: string;
-    };
-  }
->;
-
-const pageFromGlob = Object.values(pageModules)[0]?.frontmatter;
-const pageEntries = await getCollection("scheduledTripsPage");
-const page = pageEntries[0]?.data ?? pageFromGlob;
+const destinations = (await getCollection("scheduledTrips")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const page = (await getCollection("scheduledTripsPage"))[0]?.data;
 const highlightedTrip = destinations.find((destination) => {
   const slug = destination.id.split("/").pop();
   return (
-    destination.id === page?.highlightedTrip ||
-    slug === page?.highlightedTrip
+    destination.id === page?.highlightedTrip || slug === page?.highlightedTrip
   );
 });
 
@@ -126,74 +52,130 @@ const formatPrice = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
+const nextDeparture = <T extends { startDate: Date; soldOut?: boolean }>(
+  departures: T[],
+) => {
+  const sorted = [...departures].sort(
+    (a, b) => +new Date(a.startDate) - +new Date(b.startDate),
+  );
+  return sorted.find((departure) => !departure.soldOut) ?? sorted[0];
+};
+
+const highlightedDeparture = highlightedTrip
+  ? nextDeparture(highlightedTrip.data.departures)
+  : undefined;
+
 const buttonClasses =
   "text-brand-prose-light block py-1 px-5 rounded-md cursor-pointer flex-1 text-center";
 const buttonActiveClasses = "text-white bg-brand-primary";
+
+const tripHref = (id: string) =>
+  `/adventures/scheduled-trips/${id.split("/").pop()}`;
 ---
 
 <Base title="Scheduled trips" description="Explore our scheduled trips.">
   <section
-    class="px-10 pt-40 pb-24 text-brand-heading max-w-content mx-auto"
+    class="px-10 pt-40 pb-24 text-brand-heading max-w-content mx-auto relative z-10"
     aria-labelledby="scheduled-trips-heading "
   >
-    <h1 id="scheduled-trips-heading" class="text-brand-heading">
-      {page?.title ?? "Scheduled trips"}
-    </h1>
-    {page?.intro && <p class="max-w-2xl">{page.intro}</p>}
-
     {
       highlightedTrip && (
-        <section aria-labelledby="highlighted-trip-heading">
+        <section
+          aria-labelledby="highlighted-trip-heading"
+          class="relative rounded-xl overflow-hidden h-140 w-full bg-black z-10"
+        >
           {highlightedTrip.data.image && (
             <img
               src={highlightedTrip.data.image.src}
               alt={highlightedTrip.data.image.alt}
+              class="w-full h-full object-cover absolute transition-transform duration-500 ease-out group-hover:scale-110 opacity-70"
             />
           )}
-          <p>{highlightedTrip.data.shortTitle}</p>
-          {highlightedTrip.data.badge && <p>{highlightedTrip.data.badge}</p>}
-          <p>{highlightedTrip.data.region}</p>
-          <p>{highlightedTrip.data.difficulty}</p>
-          <h2 id="highlighted-trip-heading">{highlightedTrip.data.title}</h2>
-          <p>{highlightedTrip.data.summary}</p>
-          {highlightedTrip.data.note && <p>{highlightedTrip.data.note}</p>}
-          {highlightedTrip.data.priceNote && (
-            <p>{highlightedTrip.data.priceNote}</p>
-          )}
-          <p>
-            {formatDate(highlightedTrip.data.startDate)}–
-            {formatDate(highlightedTrip.data.endDate)}
-            {" · "}
-            {highlightedTrip.data.durationDays} Days
-          </p>
-          <p>Included: {highlightedTrip.data.included.join(" · ")}</p>
-          <p>
-            {formatPrice(highlightedTrip.data.price)}
-            {highlightedTrip.data.priceAfter &&
-              ` (then ${formatPrice(highlightedTrip.data.priceAfter)})`}
-          </p>
-          <p>{highlightedTrip.data.priceLabel}</p>
-          {highlightedTrip.data.priceDeadline && (
-            <p>Price deadline: {formatDate(highlightedTrip.data.priceDeadline)}</p>
-          )}
-          <p>{highlightedTrip.data.maxGuests} max guests</p>
-          {highlightedTrip.data.spacesLeft != null && (
-            <p>{highlightedTrip.data.spacesLeft} spaces left</p>
-          )}
-          <p>Season {highlightedTrip.data.season}</p>
-          {highlightedTrip.data.soldOut && <p>Sold out</p>}
-          {highlightedTrip.data.isNew && <p>New</p>}
-          {highlightedTrip.data.isEarlyBird && <p>Early bird</p>}
-          <p>
-            <a href={`/adventures/scheduled-trips/${highlightedTrip.id}`}>
-              {highlightedTrip.data.ctaLabel} →
-            </a>
-          </p>
+
+          <div class="absolute top-0 left-0 w-full h-full p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="difficulty-meter"
+                style={`--difficulty-color: ${getDifficulty(highlightedTrip.data.difficulty).color}; --difficulty-fill: ${getDifficulty(highlightedTrip.data.difficulty).level / 5};`}
+              >
+                <p class="difficulty-label">
+                  <strong class="text-white">
+                    {highlightedTrip.data.difficulty}
+                  </strong>
+                </p>
+                <div
+                  class="difficulty-track"
+                  role="meter"
+                  aria-label={`${highlightedTrip.data.difficulty} difficulty`}
+                  aria-valuemin={1}
+                  aria-valuemax={5}
+                  aria-valuenow={
+                    getDifficulty(highlightedTrip.data.difficulty).level
+                  }
+                  aria-valuetext={highlightedTrip.data.difficulty}
+                >
+                  <span class="difficulty-fill" />
+                </div>
+              </div>
+
+              <h3 class="text-white text-3xl leading-8 my-3.5">
+                {highlightedTrip.data.title}
+              </h3>
+
+              <p class="text-white">
+                {highlightedDeparture && (
+                  <>
+                    {formatDate(highlightedDeparture.startDate)}–
+                    {formatDate(highlightedDeparture.endDate)}
+                    {" · "}
+                  </>
+                )}
+                {highlightedTrip.data.durationDays} Days
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between relative">
+              <p class="text-white">
+                <span class="text-white text-2xl">
+                  {highlightedDeparture &&
+                    formatPrice(highlightedDeparture.price)}
+                  {highlightedDeparture?.priceAfter &&
+                    ` (then ${formatPrice(highlightedDeparture.priceAfter)})`}
+                </span>
+              </p>
+
+              <HeroButton
+                href={tripHref(highlightedTrip.id)}
+                label="View Trip"
+                size="sm"
+                bgColor="bg-brand-primary"
+                bgHoverColor="bg-brand-secondary"
+                textColor="text-white"
+                textHoverColor="text-white"
+              />
+            </div>
+          </div>
         </section>
       )
     }
 
-    <div class="flex gap-4 my-6">
+    <div class="my-24 relative z-0">
+      <Image
+        src={bodyBackground}
+        alt="Company Logo"
+        width={846}
+        height={744}
+        class="absolute -top-72.5 -right-55 rotate-20 z-0 opacity-10"
+      />
+
+      <h1 id="scheduled-trips-heading" class="text-brand-heading mb-6">
+        {page?.title ?? "Scheduled trips"}
+      </h1>
+
+      {page?.intro && <p class="max-w-2xl">{page.intro}</p>}
+    </div>
+
+    <div class="flex gap-4 mb-12 relative z-10">
       <nav
         aria-label="Filter trips by region"
         class="bg-[#F6F6F7] border-[#0b1f3318] border p-1 rounded flex gap-1"
@@ -292,26 +274,42 @@ const buttonActiveClasses = "text-white bg-brand-primary";
                       </h3>
 
                       <p class="text-white">
-                        {formatDate(destination.data.startDate)}–
-                        {formatDate(destination.data.endDate)}
-                        {" · "}
-                        {destination.data.durationDays} Days
+                        {destination.data.departures.map((departure) => (
+                          <span class="flex items-center gap-1.5">
+                            <Calendar
+                              class="size-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                            {formatDate(departure.startDate)}–
+                            {formatDate(departure.endDate)}
+                            {departure.soldOut ? " (Sold out)" : ""}
+                          </span>
+                        ))}
                       </p>
                     </div>
 
-                    <div>
+                    <div class="flex items-center justify-between">
                       <p class="text-white">
-                        {destination.data.badge && (
-                          <span> {destination.data.badge}</span>
-                        )}
-                        <br />
-
                         <span class="text-white text-2xl">
-                          {formatPrice(destination.data.price)}
-                          {destination.data.priceAfter &&
-                            ` (then ${formatPrice(destination.data.priceAfter)})`}
+                          {formatPrice(
+                            Math.min(
+                              ...destination.data.departures.map(
+                                (departure) => departure.price,
+                              ),
+                            ),
+                          )}
                         </span>
                       </p>
+
+                      <HeroButton
+                        href={tripHref(destination.id)}
+                        label="View Trip"
+                        size="sm"
+                        bgColor="bg-brand-primary"
+                        bgHoverColor="bg-brand-secondary"
+                        textColor="text-white"
+                        textHoverColor="text-white"
+                      />
                     </div>
                   </div>
                 </div>

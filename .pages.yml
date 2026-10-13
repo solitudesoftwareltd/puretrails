@@ -1,0 +1,431 @@
+# Pages CMS config. Connect the GitHub repo at https://app.pagescms.org
+# New .md files in a collection folder below are picked up automatically.
+# A brand-new content type still needs an entry in this file.
+
+media:
+  input: public/uploads
+  output: /uploads
+  categories: [image]
+  rename: safe
+
+content:
+  - name: adventures
+    label: Adventures
+    type: group
+    items:
+      - name: scheduledTrips
+        label: Scheduled trips
+        type: collection
+        path: src/content/adventures/scheduled-trips
+        format: yaml-frontmatter
+        filename:
+          template: "{fields.shortTitle}.md"
+          field: create
+        view:
+          fields: [title, shortTitle, region, difficulty]
+          primary: title
+          sort: [order, title]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: shortTitle
+            label: Short title
+            type: string
+            required: true
+            description: Used in filters, the contact form, and the filename (e.g. Amalfi).
+          - name: region
+            label: Region
+            type: select
+            required: true
+            options:
+              values: [UK, Europe, Caucasus, Asia]
+          - name: order
+            label: Display order
+            type: number
+            required: true
+            options:
+              min: 1
+          - name: durationDays
+            label: Duration (days)
+            type: number
+            required: true
+            options:
+              min: 1
+          - name: difficulty
+            label: Difficulty
+            type: select
+            required: true
+            options:
+              values: [Easy, Moderate, Adventurous, Challenging, Extreme]
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+          - name: featured
+            label: Featured
+            type: boolean
+            default: false
+          - name: image
+            label: Image
+            type: object
+            fields:
+              - name: src
+                label: Image URL or path
+                type: string
+                required: true
+                description: Full URL, or an uploaded path like /uploads/amalfi.jpg
+              - name: alt
+                label: Alt text
+                type: string
+                required: true
+          - name: included
+            label: Included
+            type: string
+            list: true
+            required: true
+          - name: highlights
+            label: Highlights
+            type: string
+            list: true
+          - name: departures
+            label: Dates
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{startDate} · £{price}"
+            fields:
+              - name: startDate
+                label: Start date
+                type: date
+                required: true
+                options:
+                  format: yyyy-MM-dd
+              - name: endDate
+                label: End date
+                type: date
+                required: true
+                options:
+                  format: yyyy-MM-dd
+              - name: season
+                label: Season
+                type: number
+                required: true
+              - name: soldOut
+                label: Sold out
+                type: boolean
+                default: false
+              - name: isNew
+                label: New
+                type: boolean
+                default: false
+              - name: isEarlyBird
+                label: Early bird
+                type: boolean
+                default: false
+              - name: badge
+                label: Badge
+                type: string
+                description: e.g. Sold Out, New · 2027, Last 5 spaces
+              - name: spacesLeft
+                label: Spaces left
+                type: number
+              - name: note
+                label: Note
+                type: text
+              - name: price
+                label: Price (£)
+                type: number
+                required: true
+                options:
+                  min: 0
+              - name: priceAfter
+                label: Price after deadline (£)
+                type: number
+                options:
+                  min: 0
+              - name: priceDeadline
+                label: Price deadline
+                type: date
+                default: ""
+                options:
+                  format: yyyy-MM-dd
+              - name: priceNote
+                label: Price note
+                type: text
+              - name: priceLabel
+                label: Price label
+                type: string
+                required: true
+                description: e.g. per person
+              - name: maxGuests
+                label: Max guests
+                type: number
+                required: true
+                options:
+                  min: 1
+          - name: schedule
+            label: Day by day
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "Day {day}: {title}"
+            fields:
+              - name: day
+                label: Day
+                type: number
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: distance
+                label: Distance
+                type: string
+                required: true
+              - name: elevation
+                label: Elevation
+                type: string
+                required: true
+              - name: detail
+                label: Detail
+                type: text
+                required: true
+          - name: body
+            label: Page copy
+            type: text
+            description: Markdown is fine. This is the text below the title fields.
+
+      - name: scheduledTripsPage
+        label: Scheduled trips listing
+        type: file
+        path: src/content/adventures/scheduled-trips-page/page.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: intro
+            label: Intro
+            type: text
+          - name: highlightedTrip
+            label: Highlighted trip
+            type: string
+            required: true
+            description: Destination filename without .md (e.g. amalfi, mallorca, vietnam)
+          - name: body
+            label: Notes
+            type: text
+
+  - name: home
+    label: Home
+    type: group
+    items:
+      - name: homeIntroduction
+        label: Introduction
+        type: file
+        path: src/content/home/introduction.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle
+            type: string
+            required: true
+          - name: shortIntro
+            label: Short intro
+            type: string
+            required: true
+          - name: body
+            label: Body
+            type: text
+
+      - name: homeHighlightedAdventure
+        label: Highlighted adventure
+        type: file
+        path: src/content/home/highlighted-adventure.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle
+            type: string
+            required: true
+          - name: shortIntro
+            label: Short intro
+            type: text
+            required: true
+          - name: boxes
+            label: Boxes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: mediaType
+                label: Media type
+                type: select
+                options:
+                  values: [image, video]
+              - name: mediaUrl
+                label: Media URL
+                type: string
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: icon
+                label: Icon
+                type: string
+                description: Lucide icon name, e.g. mountain, users, compass
+
+      - name: homeAdventureCards
+        label: Adventure cards
+        type: file
+        path: src/content/home/adventure-cards.md
+        format: yaml-frontmatter
+        fields:
+          - name: boxes
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: subtitle
+                label: Subtitle
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: image
+                label: Image URL
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                required: true
+
+      - name: homeListing
+        label: Listing
+        type: file
+        path: src/content/home/listing.md
+        format: yaml-frontmatter
+        fields:
+          - name: rows
+            label: Rows
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: image
+                label: Image URL
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+
+      - name: testimonials
+        label: Testimonials
+        type: collection
+        path: src/content/home/testimonials
+        format: yaml-frontmatter
+        filename:
+          template: "{fields.name}.md"
+          field: create
+        view:
+          fields: [name, adventure]
+          primary: name
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: adventure
+            label: Adventure
+            type: string
+            required: true
+          - name: image
+            label: Image URL
+            type: string
+            required: true
+          - name: body
+            label: Quote
+            type: text
+
+  - name: stories
+    label: Stories
+    type: collection
+    path: src/content/stories
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, publishedAt]
+      primary: title
+      sort: [publishedAt, title]
+      default:
+        sort: publishedAt
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: publishedAt
+        label: Published
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Image URL
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
+        required: true
+      - name: link
+        label: Link
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text

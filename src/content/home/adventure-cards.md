@@ -4,7 +4,7 @@ boxes:
     subtitle: "Starting from £195"
     description: "Every Pure Trails adventure is built around the belief that the best way to know a place is to run through it. From the glacial trails of the Himalayas to the rice terraces of Vietnam — these are journeys, not races."
     image: "https://cdn.pixabay.com/photo/2017/10/28/07/43/lake-2896379_1280.jpg"
-    link: "/adventures/scheduled-trips/amalfi-path-of-the-gods"
+    link: "/adventures/scheduled-trips/amalfi"
   - title: "Base Camp Weekend"
     subtitle: "Starting from £195"
     description: "This is the Pure Trails experience — distilled into one weekend. Coastal ridges, hidden valleys, open moorland, home-cooked food by the fire, and conversations that go on too long in the best possible way."

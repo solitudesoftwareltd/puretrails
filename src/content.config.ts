@@ -10,33 +10,35 @@ const scheduledTripsPage = defineCollection({
   }),
 });
 
+const departureSchema = z.object({
+  startDate: z.coerce.date(),
+  endDate: z.coerce.date(),
+  season: z.number(),
+  soldOut: z.boolean().default(false),
+  isNew: z.boolean().default(false),
+  isEarlyBird: z.boolean().default(false),
+  badge: z.string().optional(),
+  spacesLeft: z.number().optional(),
+  note: z.string().optional(),
+  priceNote: z.string().optional(),
+  price: z.number(),
+  priceAfter: z.number().optional(),
+  priceDeadline: z.coerce.date().optional(),
+  priceLabel: z.string(),
+  maxGuests: z.number(),
+});
+
 const scheduledTrips = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/adventures/scheduled-trips' }),
+  loader: glob({ pattern: '*.md', base: './src/content/adventures/scheduled-trips' }),
   schema: z.object({
     title: z.string(),
     shortTitle: z.string(),
     region: z.enum(['UK', 'Europe', 'Caucasus', 'Asia']),
     order: z.number(),
-    season: z.number(),
-    soldOut: z.boolean().default(false),
-    isNew: z.boolean().default(false),
-    isEarlyBird: z.boolean().default(false),
-    badge: z.string().optional(),
-    spacesLeft: z.number().optional(),
-    startDate: z.coerce.date(),
-    endDate: z.coerce.date(),
     durationDays: z.number(),
     difficulty: z.enum(['Easy', 'Moderate', 'Adventurous', 'Challenging', 'Extreme']),
     summary: z.string(),
-    note: z.string().optional(),
-    priceNote: z.string().optional(),
     included: z.array(z.string()),
-    price: z.number(),
-    priceAfter: z.number().optional(),
-    priceDeadline: z.coerce.date().optional(),
-    priceLabel: z.string(),
-    maxGuests: z.number(),
-    ctaLabel: z.string(),
     featured: z.boolean().default(false),
     image: z.object({
       src: z.string(),
@@ -52,6 +54,7 @@ const scheduledTrips = defineCollection({
         detail: z.string(),
       })
     ).optional(),
+    departures: z.array(departureSchema).min(1),
   }),
 });
 
