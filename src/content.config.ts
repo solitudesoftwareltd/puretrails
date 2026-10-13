@@ -75,8 +75,8 @@ const scheduledTrips = defineCollection({
       z.object({
         activity: z.string(),
         title: z.string(),
-        distance: z.string(),
-        elevation: z.string(),
+        distance: z.string().optional(),
+        elevation: z.string().optional(),
         detail: z.string(),
         image: z.object({
           src: z.string(),

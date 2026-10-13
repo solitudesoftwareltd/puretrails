@@ -286,11 +286,9 @@ content:
               - name: distance
                 label: Distance
                 type: string
-                required: true
               - name: elevation
                 label: Elevation
                 type: string
-                required: true
               - name: detail
                 label: Detail
                 type: rich-text
