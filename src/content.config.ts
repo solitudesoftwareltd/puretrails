@@ -52,6 +52,10 @@ const scheduledTrips = defineCollection({
         distance: z.string(),
         elevation: z.string(),
         detail: z.string(),
+        image: z.object({
+          src: z.string(),
+          alt: z.string(),
+        }).optional(),
       })
     ).optional(),
     departures: z.array(departureSchema).min(1),

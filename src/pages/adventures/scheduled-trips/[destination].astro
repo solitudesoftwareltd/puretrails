@@ -110,6 +110,9 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
             <li>
               Day {item.day}: {item.title} · {item.distance} · {item.elevation}
               <p>{item.detail}</p>
+              {item.image && (
+                <img src={item.image.src} alt={item.image.alt} />
+              )}
             </li>
           ))}
         </ul>
