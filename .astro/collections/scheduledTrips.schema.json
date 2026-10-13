@@ -17,9 +17,6 @@
         "Asia"
       ]
     },
-    "order": {
-      "type": "number"
-    },
     "durationDays": {
       "type": "number"
     },
@@ -265,7 +262,6 @@
     "title",
     "shortTitle",
     "region",
-    "order",
     "durationDays",
     "difficulty",
     "summary",

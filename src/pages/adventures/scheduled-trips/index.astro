@@ -5,9 +5,10 @@ import HeroButton from "../../../components/shared/Button.astro";
 import bodyBackground from "../../../assets/body-logo.svg";
 import { Image } from "astro:assets";
 import { Calendar } from "@lucide/astro";
+import { byFirstDeparture } from "../../../data/scheduledTrips";
 
 const destinations = (await getCollection("scheduledTrips")).sort(
-  (a, b) => a.data.order - b.data.order,
+  byFirstDeparture,
 );
 const page = (await getCollection("scheduledTripsPage"))[0]?.data;
 const highlightedTrip = destinations.find((destination) => {

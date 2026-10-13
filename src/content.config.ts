@@ -35,7 +35,6 @@ const scheduledTrips = defineCollection({
     title: z.string(),
     shortTitle: z.string(),
     region: z.enum(['UK', 'Europe', 'Caucasus', 'Asia']),
-    order: z.number(),
     durationDays: z.number(),
     difficulty: z.enum(['Easy', 'Moderate', 'Adventurous', 'Challenging', 'Extreme']),
     summary: z.string(),

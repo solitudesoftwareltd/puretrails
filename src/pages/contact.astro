@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { byFirstDeparture } from '../data/scheduledTrips';
 
-const destinations = (await getCollection('scheduledTrips'))
-  .sort((a, b) => a.data.order - b.data.order);
+const destinations = (await getCollection('scheduledTrips')).sort(
+  byFirstDeparture,
+);
 ---
 
 <Base

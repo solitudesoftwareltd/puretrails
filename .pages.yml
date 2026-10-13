@@ -39,9 +39,9 @@ content:
         view:
           fields: [title, shortTitle, region, difficulty]
           primary: title
-          sort: [order, title]
+          sort: [title]
           default:
-            sort: order
+            sort: title
             order: asc
         fields:
           - name: title
@@ -59,12 +59,6 @@ content:
             required: true
             options:
               values: [UK, Europe, Caucasus, Asia]
-          - name: order
-            label: Display order
-            type: number
-            required: true
-            options:
-              min: 1
           - name: durationDays
             label: Duration (days)
             type: number
