@@ -1,19 +1,20 @@
 ---
 title: "Run Amalfi: Path of the Gods"
-shortTitle: "Amalfi"
-region: "Europe"
-order: 2
+shortTitle: Amalfi
+region: Europe
 durationDays: 5
-difficulty: "Adventurous"
-summary: "Trail running wonder as we journey along some of the most beautiful coastal paths in the world. The Amalfi Coast is unlike anything else we visit."
-included:
-  - "All accommodation"
-  - "Professionally guided"
-  - "All transfers"
-  - "Breakfast & lunches"
+difficulty: Adventurous
+summary: Trail running wonder as we journey along some of the most beautiful
+  coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
+featured: false
 image:
-  src: "https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=1600&q=80"
-  alt: "Amalfi Coast cliffs and sea"
+  src: /uploads/images/cinqueterretrekking.webp
+  alt: Amalfi Coast cliffs and sea
+included:
+  - All accommodation
+  - Professionally guided
+  - All transfers
+  - Breakfast & lunches
 departures:
   - startDate: 2026-10-17
     endDate: 2026-10-21
@@ -21,9 +22,9 @@ departures:
     soldOut: true
     isNew: false
     isEarlyBird: false
-    badge: "Sold Out"
+    badge: Sold Out
     price: 1395
-    priceLabel: "per person"
+    priceLabel: per person
     maxGuests: 10
   - startDate: 2027-05-22
     endDate: 2027-05-26
@@ -31,10 +32,12 @@ departures:
     soldOut: false
     isNew: true
     isEarlyBird: false
-    badge: "New · 2027"
-    note: "2027 date just released — book now to secure your place. Same iconic route, same expert guides, same unforgettable finish on the beach at Amalfi."
+    badge: New · 2027
+    note: 2027 date just released — book now to secure your place. Same iconic
+      route, same expert guides, same unforgettable finish on the beach at
+      Amalfi.
     price: 1395
-    priceLabel: "per person"
+    priceLabel: per person
     maxGuests: 10
   - startDate: 2027-10-16
     endDate: 2027-10-20
@@ -42,11 +45,12 @@ departures:
     soldOut: false
     isNew: true
     isEarlyBird: false
-    badge: "New · 2027"
-    note: "2027 autumn date just released. October on the Amalfi Coast is magical — quieter towns, perfect trail temperatures, unforgettable light over the Tyrrhenian Sea."
+    badge: New · 2027
+    note: 2027 autumn date just released. October on the Amalfi Coast is magical —
+      quieter towns, perfect trail temperatures, unforgettable light over the
+      Tyrrhenian Sea.
     price: 1395
-    priceLabel: "per person"
+    priceLabel: per person
     maxGuests: 10
 ---
-
 Trail running wonder as we journey along some of the most beautiful coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
