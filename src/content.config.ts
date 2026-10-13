@@ -67,7 +67,7 @@ const home = defineCollection({
     boxes: z.array(
       z.object({
         mediaType: z.enum(['image', 'video']).optional(),
-        mediaUrl: z.string().url().optional(),
+        mediaUrl: z.string().optional(),
         title: z.string(),
         description: z.string(),
         icon: z.string().optional(),

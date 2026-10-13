@@ -3,10 +3,18 @@
 # A brand-new content type still needs an entry in this file.
 
 media:
-  input: public/uploads
-  output: /uploads
-  categories: [image]
-  rename: safe
+  - name: images
+    label: Images
+    input: public/uploads/images
+    output: /uploads/images
+    categories: [image]
+    rename: safe
+  - name: videos
+    label: Videos
+    input: public/uploads/videos
+    output: /uploads/videos
+    categories: [video]
+    rename: safe
 
 content:
   - name: adventures
@@ -75,10 +83,11 @@ content:
             type: object
             fields:
               - name: src
-                label: Image URL or path
-                type: string
+                label: Image
+                type: image
                 required: true
-                description: Full URL, or an uploaded path like /uploads/amalfi.jpg
+                options:
+                  media: images
               - name: alt
                 label: Alt text
                 type: string
@@ -283,8 +292,11 @@ content:
                 options:
                   values: [image, video]
               - name: mediaUrl
-                label: Media URL
-                type: string
+                label: Image or video
+                type: file
+                description: Upload an image or video. Set Media type to match.
+                options:
+                  categories: [image, video]
               - name: title
                 label: Title
                 type: string
@@ -325,9 +337,11 @@ content:
                 type: text
                 required: true
               - name: image
-                label: Image URL
-                type: string
+                label: Image
+                type: image
                 required: true
+                options:
+                  media: images
               - name: link
                 label: Link
                 type: string
@@ -348,9 +362,11 @@ content:
                 summary: "{title}"
             fields:
               - name: image
-                label: Image URL
-                type: string
+                label: Image
+                type: image
                 required: true
+                options:
+                  media: images
               - name: title
                 label: Title
                 type: string
@@ -381,9 +397,11 @@ content:
             type: string
             required: true
           - name: image
-            label: Image URL
-            type: string
+            label: Image
+            type: image
             required: true
+            options:
+              media: images
           - name: body
             label: Quote
             type: text
@@ -415,9 +433,11 @@ content:
         options:
           format: yyyy-MM-dd
       - name: image
-        label: Image URL
-        type: string
+        label: Image
+        type: image
         required: true
+        options:
+          media: images
       - name: excerpt
         label: Excerpt
         type: text
