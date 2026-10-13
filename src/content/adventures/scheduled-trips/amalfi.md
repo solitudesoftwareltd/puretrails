@@ -272,5 +272,19 @@ importantNotes:
     body: British, European, Australian and US citizens can enter and remain in
       Italy for a maximum of 90 days without a visa. We recommend checking the
       latest entry requirements for your nationality before booking.
+schedule:
+  - day: 1
+    title: Arrive into Naples. Transfer to Sorrento.
+    distance: ~8km Easy shake-out
+    elevation: test
+    detail: Welcome to Naples! Please aim to arrive late morning or early afternoon
+      — a member of our team will be waiting in arrivals. We drive to
+      picture-perfect Sorrento (approx. 1.5 hours), check in and relax before
+      meeting the group for introductions and briefing. In the afternoon we head
+      out for a scenic shake-out run on the trails above Sorrento before dinner
+      together.
+    image:
+      src: /uploads/images/image-asset.webp
+      alt: Arrive into Naples. Transfer to Sorrento.
 ---
 Trail running wonder as we journey along some of the most beautiful coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
