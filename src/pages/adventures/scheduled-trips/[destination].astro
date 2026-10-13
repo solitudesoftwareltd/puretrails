@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import MarkdownBody from '../../../components/shared/MarkdownBody.astro';
 
 export async function getStaticPaths() {
   const destinations = await getCollection('scheduledTrips');
@@ -95,7 +96,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
     {trip.longDescription && (
       <section>
         <h2 class="text-brand-heading">About this trip</h2>
-        <p class="whitespace-pre-wrap">{trip.longDescription}</p>
+        <MarkdownBody content={trip.longDescription} />
       </section>
     )}
 
@@ -111,7 +112,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
         )}
         <h3 class="text-brand-heading">{trip.base.title}</h3>
         <p>{trip.base.location}</p>
-        <p class="whitespace-pre-wrap">{trip.base.description}</p>
+        <MarkdownBody content={trip.base.description} />
       </section>
     )}
 
@@ -134,7 +135,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
           {trip.schedule.map((item) => (
             <li>
               Day {item.day}: {item.title} · {item.distance} · {item.elevation}
-              <p>{item.detail}</p>
+              <MarkdownBody content={item.detail} />
               {item.image && (
                 <img src={item.image.src} alt={item.image.alt} />
               )}
@@ -161,7 +162,7 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
         {trip.importantNotes.map((note) => (
           <details>
             <summary>{note.title}</summary>
-            <p class="whitespace-pre-wrap">{note.body}</p>
+            <MarkdownBody content={note.body} />
           </details>
         ))}
       </section>

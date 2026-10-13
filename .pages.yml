@@ -83,8 +83,12 @@ content:
             required: true
           - name: longDescription
             label: Long description
-            type: text
-            description: Main body copy about the trip.
+            type: rich-text
+            description: Main body copy about the trip. Use headings, lists and links in the editor.
+            options:
+              format: markdown
+              media: images
+              switcher: true
           - name: featured
             label: Featured
             type: boolean
@@ -209,8 +213,12 @@ content:
                 required: true
               - name: description
                 label: Description
-                type: text
+                type: rich-text
                 required: true
+                options:
+                  format: markdown
+                  media: false
+                  switcher: true
               - name: image
                 label: Image
                 type: object
@@ -258,8 +266,12 @@ content:
                 required: true
               - name: body
                 label: Body
-                type: text
+                type: rich-text
                 required: true
+                options:
+                  format: markdown
+                  media: false
+                  switcher: true
           - name: schedule
             label: Day by day
             type: object
@@ -286,8 +298,12 @@ content:
                 required: true
               - name: detail
                 label: Detail
-                type: text
+                type: rich-text
                 required: true
+                options:
+                  format: markdown
+                  media: false
+                  switcher: true
               - name: image
                 label: Image
                 type: object
@@ -304,8 +320,12 @@ content:
                     required: true
           - name: body
             label: Extra markdown
-            type: text
+            type: rich-text
             description: Optional extra copy stored below the frontmatter. Use Long description for the main trip write-up.
+            options:
+              format: markdown
+              media: images
+              switcher: true
 
       - name: scheduledTripsPage
         label: Scheduled trips listing
