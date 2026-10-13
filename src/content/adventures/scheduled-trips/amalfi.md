@@ -159,6 +159,118 @@ importantNotes:
       paths can be uneven and occasionally narrow with significant drop-offs, so
       a head for heights is useful, though nothing is technically exposed to the
       point of requiring any specialist equipment.
-  - {}
+  - title: What will the weather be like?
+    body: >-
+      The Amalfi Coast is one of the sunniest destinations in Europe, and our
+      May, June, September and October departures are all chosen for reliably
+      warm, dry conditions. Daytime temperatures during these months typically
+      range from 20–28°C at trail level, dropping slightly higher up on the
+      coastal paths.
+
+
+      May and October are slightly cooler and less crowded, making for excellent
+      running conditions and quieter trails. June is warmer and the days are
+      long. September is arguably the sweet spot — warm water, golden light, and
+      the summer crowds have thinned out considerably.
+
+
+      Sun protection is essential regardless of the month — the combination of
+      elevation, reflected light off the sea and long hours on exposed trails
+      means sunburn can catch people out quickly. Pack high SPF, a hat and
+      sunglasses.
+  - title: What should I bring?
+    body: >-
+      We will send you a complete packing list in advance of the trip so you are
+      clear on exactly what to bring. If you have any questions in the meantime,
+      just drop us a message at
+      [explore@pure-trails.com](mailto:explore@pure-trails.com).
+
+
+      The essentials: trail shoes with good grip, a running vest or lightweight
+      pack (1.5L minimum capacity), sun protection (high SPF, hat and
+      sunglasses), a lightweight wind or rain layer for the higher sections, and
+      any personal first aid or medication. Trekking poles are optional but some
+      guests find them useful on the steeper descents.
+  - title: What fitness level is required?
+    body: >-
+      This trip is suitable for all abilities of runner, but you should have a
+      base level of fitness to handle three days of back-to-back running. It's
+      worth drawing your attention to the elevation involved — being coastal
+      trails with a variety of mountains, you should expect a reasonable amount
+      of climbing as well as descending as we weave our way along the chain.
+
+
+      Our goal is not to run a race, but for everybody to experience a beautiful
+      journey. As a rough guide, if you're comfortably running 15–20km per week
+      and can manage a couple of hours on your feet without difficulty, you'll
+      be well placed to enjoy every day of the trip.
+
+
+      If you're in any doubt, just get in touch before booking — we're always
+      happy to have an honest conversation about whether the trip is the right
+      fit for you at this point in your training.
+  - title: What if the group has a mixture of running abilities?
+    body: >-
+      Every trip we have ever run has a mixture of people and abilities. These
+      are not training camps but adventures designed for experience — you can
+      expect plenty of stops and a lot of laughter each day.
+
+
+      We also have two running guides on this trip which means we can split the
+      group with zero pressure around how fast or slow you'd like to run.
+  - title: I'm travelling solo - is that normal?
+    body: >-
+      Completely normal — nearly 90% of our guests arrive on their own. Pure
+      Trails is deliberately designed around the solo traveller experience.
+      You'll join a small group of like-minded people who share a love of
+      running and exploring the world on foot. By the end of Day 1, you'll feel
+      like you've known everyone for years.
+
+
+      Groups are capped at a maximum of 10 guests, which keeps the dynamic
+      intimate and genuine rather than coach-tour. There's no awkward mingling
+      required — the shared experience of running one of the world's most
+      beautiful coastal trails together takes care of that on its own.
+
+
+      If you'd like to speak with a previous guest before booking, just ask —
+      we're always happy to connect you.
+  - title: Where will we be staying?
+    body: >-
+      We're based in Sorrento and the village of Bomerano throughout the trip —
+      a lively, beautifully positioned town perched on the cliffs above the Bay
+      of Naples, with the Amalfi Coast stretching away to the east. It's an
+      ideal base: well-connected for transfers, full of excellent restaurants
+      and bars, and with that particular buzz that comes from being somewhere
+      genuinely stunning.
+
+
+      Accommodation is twin or double room, hotel standard, with en-suite
+      bathrooms. Guests travelling solo will share with another guest of the
+      same gender unless a single supplement is requested at the time of
+      booking. Breakfasts are included throughout, along with picnic lunches on
+      all running days.
+  - title: Travel insurance
+    body: >-
+      Travel insurance is mandatory for all Pure Trails guests and must be in
+      place before departure. Your policy must cover trail running activity,
+      medical evacuation and trip cancellation. A standard travel insurance
+      policy will not cover trail running — please check the small print
+      carefully and look for policies that specifically include adventure sports
+      or trail running as a covered activity.
+
+
+      We recommend providers such as Sports Cover Direct, Battleface or World
+      Nomads, all of which offer policies with appropriate trail running cover.
+      If you're unsure whether your existing policy is adequate, it's worth
+      calling your insurer directly to confirm.
+
+
+      You'll be asked to provide your insurance provider, policy number and
+      emergency contact number as part of your booking form.
+  - title: Do I need visa?
+    body: British, European, Australian and US citizens can enter and remain in
+      Italy for a maximum of 90 days without a visa. We recommend checking the
+      latest entry requirements for your nationality before booking.
 ---
 Trail running wonder as we journey along some of the most beautiful coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
