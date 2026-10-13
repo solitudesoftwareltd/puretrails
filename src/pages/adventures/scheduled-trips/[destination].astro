@@ -133,9 +133,9 @@ const allDestinations = (await getCollection('scheduledTrips')).sort(
       <section>
         <h2 class="text-brand-heading">Day by day</h2>
         <ul>
-          {trip.schedule.map((item) => (
+          {trip.schedule.map((item, index) => (
             <li>
-              Day {item.day}: {item.title} · {item.distance} · {item.elevation}
+              {String(index + 1).padStart(2, "0")} {item.activity}: {item.title} · {item.distance} · {item.elevation}
               <MarkdownBody content={item.detail} />
               {item.image && (
                 <img src={item.image.src} alt={item.image.alt} />

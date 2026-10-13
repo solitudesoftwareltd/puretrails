@@ -273,7 +273,7 @@ importantNotes:
       Italy for a maximum of 90 days without a visa. We recommend checking the
       latest entry requirements for your nationality before booking.
 schedule:
-  - day: 1
+  - activity: Arrival
     title: Arrive into Naples. Transfer to Sorrento.
     distance: ~8km
     elevation: Easy shake-out

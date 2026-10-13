@@ -143,8 +143,8 @@
       "items": {
         "type": "object",
         "properties": {
-          "day": {
-            "type": "number"
+          "activity": {
+            "type": "string"
           },
           "title": {
             "type": "string"
@@ -175,7 +175,7 @@
           }
         },
         "required": [
-          "day",
+          "activity",
           "title",
           "distance",
           "elevation",

@@ -272,12 +272,13 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "Day {day}: {title}"
+                summary: "{activity}: {title}"
             fields:
-              - name: day
-                label: Day
-                type: number
+              - name: activity
+                label: Activity
+                type: string
                 required: true
+                description: e.g. Arrival, Trail run, Rest day
               - name: title
                 label: Title
                 type: string
