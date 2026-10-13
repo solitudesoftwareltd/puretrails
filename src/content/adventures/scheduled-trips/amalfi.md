@@ -325,8 +325,6 @@ schedule:
       alt: Canyon Trail to Amalfi
   - activity: Departure
     title: Arrivederci, Amalfi
-    distance: n/a
-    elevation: n/a
     detail: Final Italian breakfast with the group before a group transfer back to
       Naples International Airport (NAP). Say goodbye to the team and your new
       trail running crew — until the next one.
