@@ -275,8 +275,8 @@ importantNotes:
 schedule:
   - day: 1
     title: Arrive into Naples. Transfer to Sorrento.
-    distance: ~8km Easy shake-out
-    elevation: test
+    distance: ~8km
+    elevation: Easy shake-out
     detail: Welcome to Naples! Please aim to arrive late morning or early afternoon
       — a member of our team will be waiting in arrivals. We drive to
       picture-perfect Sorrento (approx. 1.5 hours), check in and relax before
