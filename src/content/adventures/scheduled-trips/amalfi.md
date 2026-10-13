@@ -286,5 +286,52 @@ schedule:
     image:
       src: /uploads/images/image-asset.webp
       alt: Arrive into Naples. Transfer to Sorrento.
+  - activity: Trail run
+    title: Sorrento — Trail Run Across the Peninsula
+    distance: ~16km
+    elevation: 800m+
+    detail: After breakfast we depart through Sorrento's charming backstreets and
+      piazzas, past endless lemon groves and through little villages. We make
+      our way across the peninsula with first glimpses of the Mediterranean,
+      climbing to a ridge with spectacular views of Capri before descending to a
+      secluded beach for a well-earned swim.
+    image:
+      src: /uploads/images/image-asset-1.webp
+      alt: Sorrento — Trail Run Across the Peninsula
+  - activity: Trail run
+    title: Path of the Gods to Bomerano
+    distance: ~22km
+    elevation: 1,400m+
+    detail: The showstopper. We transfer to San Pietro and begin on quiet mountain
+      trails above the Amalfi peninsula. We climb to the summit of Monte Commune
+      before descending via switchbacks above Positano, then connecting the
+      iconic Path of the Gods — a stunning clifftop trail with sweeping views of
+      the Bay of Salerno — all the way to our hotel in Bomerano.
+    image:
+      src: /uploads/images/shutterstock10258596401.webp
+      alt: Path of the Gods to Bomerano
+  - activity: Trail run
+    title: Canyon Trail to Amalfi
+    distance: ~13km
+    elevation: 350m+
+    detail: Starting from the hotel we follow trails through forest before a final
+      climb to the top. From here we descend with first glimpses of Amalfi far
+      below, picking up a waterfall trail with great swimming spots among Roman
+      ruins, following this remarkable route all the way down into the
+      backstreets of Amalfi. Our journey is complete — celebrate on the beach
+      before a final evening together.
+    image:
+      src: /uploads/images/unsplash-image-9uwhmjj4o8k.webp
+      alt: Canyon Trail to Amalfi
+  - activity: Departure
+    title: Arrivederci, Amalfi
+    distance: n/a
+    elevation: n/a
+    detail: Final Italian breakfast with the group before a group transfer back to
+      Naples International Airport (NAP). Say goodbye to the team and your new
+      trail running crew — until the next one.
+    image:
+      src: /uploads/images/image-asset-2.webp
+      alt: Arrivederci, Amalfi
 ---
 Trail running wonder as we journey along some of the most beautiful coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
