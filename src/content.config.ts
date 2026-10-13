@@ -18,7 +18,12 @@ const departureSchema = z.object({
   isNew: z.boolean().default(false),
   isEarlyBird: z.boolean().default(false),
   badge: z.string().optional(),
-  spacesLeft: z.coerce.string().optional(),
+  spacesLeft: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform((value) =>
+      value === undefined || value === "" ? undefined : String(value),
+    ),
   bookingUrl: z.string().optional(),
   note: z.string().optional(),
   priceNote: z.string().optional(),

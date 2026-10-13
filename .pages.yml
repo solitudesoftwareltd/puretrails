@@ -154,7 +154,7 @@ content:
               - name: spacesLeft
                 label: Spaces left
                 type: string
-                description: e.g. Last 5 spaces
+                description: Number or text, e.g. 5 or Last 5 spaces
               - name: bookingUrl
                 label: Booking URL
                 type: string

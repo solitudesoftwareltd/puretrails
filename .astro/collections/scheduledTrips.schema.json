@@ -216,7 +216,14 @@
             "type": "string"
           },
           "spacesLeft": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
           },
           "bookingUrl": {
             "type": "string"
