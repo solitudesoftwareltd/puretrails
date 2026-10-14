@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "intro": {
+      "type": "string"
+    },
+    "paceNote": {
+      "type": "string"
+    },
+    "grades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "Easy",
+              "Moderate",
+              "Adventurous",
+              "Challenging",
+              "Extreme"
+            ]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "timeOnFeet": {
+            "type": "string"
+          },
+          "altitude": {
+            "type": "string"
+          },
+          "terrain": {
+            "type": "string"
+          },
+          "logistics": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "headline",
+          "description",
+          "timeOnFeet",
+          "altitude",
+          "terrain",
+          "logistics"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "grades"
+  ]
+}

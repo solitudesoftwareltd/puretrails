@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Clock, Mountain, Route, Tent } from "@lucide/astro";
+import DifficultyMeter from "./DifficultyMeter.astro";
+
+interface Props {
+  grade: CollectionEntry<"adventureGrades">["data"]["grades"][number];
+  intro?: string;
+  paceNote?: string;
+}
+
+const { grade, intro, paceNote } = Astro.props;
+
+const facts = [
+  { label: "Daily time on feet", value: grade.timeOnFeet, Icon: Clock },
+  { label: "Altitude", value: grade.altitude, Icon: Mountain },
+  { label: "Terrain", value: grade.terrain, Icon: Route },
+  { label: "Logistics", value: grade.logistics, Icon: Tent },
+];
+---
+
+<section class="my-24">
+  <p class="capsule !mb-4 !inline-block bg-brand-accent">This grade</p>
+  <h2 class="text-brand-heading">
+    What <span class="text-brand-sub-heading">{grade.name}</span> means
+  </h2>
+  {intro && <p class="mt-4 max-w-3xl">{intro}</p>}
+
+  <div
+    class="mt-10 overflow-hidden rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone"
+  >
+    <div class="p-6 md:p-10">
+      <DifficultyMeter difficulty={grade.name} />
+      <h3 class="mt-6 text-2xl leading-snug tracking-tight text-brand-heading">
+        {grade.headline}
+      </h3>
+      <p class="mt-4 max-w-3xl">{grade.description}</p>
+    </div>
+
+    <ul
+      class="grid list-none gap-0 border-t border-[#0b1f3318] p-0 sm:grid-cols-2"
+      role="list"
+    >
+      {
+        facts.map(({ label, value, Icon }) => (
+          <li class="border-[#0b1f3318] p-6 sm:border-r sm:odd:border-r sm:even:border-r-0 sm:[&:nth-child(-n+2)]:border-b">
+            <p class="m-0 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+              <Icon class="size-3.5 shrink-0" aria-hidden="true" />
+              {label}
+            </p>
+            <p class="mt-3 mb-0 text-brand-heading">{value}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {paceNote && <p class="mt-6 max-w-3xl">{paceNote}</p>}
+</section>

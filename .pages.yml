@@ -358,6 +358,58 @@ content:
               media: images
               switcher: true
 
+      - name: adventureGrades
+        label: Trail adventure grades
+        type: file
+        path: src/content/adventure-grades/grades.md
+        format: yaml-frontmatter
+        fields:
+          - name: intro
+            label: Intro
+            type: text
+            description: Shown on each trip with the matching grade
+          - name: paceNote
+            label: Pace note
+            type: text
+          - name: grades
+            label: Grades
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Grade
+                type: select
+                required: true
+                options:
+                  values: [Easy, Moderate, Adventurous, Challenging, Extreme]
+              - name: headline
+                label: Headline
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: timeOnFeet
+                label: Daily time on feet
+                type: string
+                required: true
+              - name: altitude
+                label: Altitude
+                type: string
+                required: true
+              - name: terrain
+                label: Terrain
+                type: string
+                required: true
+              - name: logistics
+                label: Logistics
+                type: string
+                required: true
+
       - name: scheduledTripsPage
         label: Scheduled trips listing
         type: file

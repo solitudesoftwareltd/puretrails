@@ -1,6 +1,33 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const difficultyName = z.enum([
+  'Easy',
+  'Moderate',
+  'Adventurous',
+  'Challenging',
+  'Extreme',
+]);
+
+const adventureGrades = defineCollection({
+  loader: glob({ pattern: 'grades.md', base: './src/content/adventure-grades' }),
+  schema: z.object({
+    intro: z.string().optional(),
+    paceNote: z.string().optional(),
+    grades: z.array(
+      z.object({
+        name: difficultyName,
+        headline: z.string(),
+        description: z.string(),
+        timeOnFeet: z.string(),
+        altitude: z.string(),
+        terrain: z.string(),
+        logistics: z.string(),
+      }),
+    ),
+  }),
+});
+
 const scheduledTripsPage = defineCollection({
   loader: glob({ pattern: 'page.md', base: './src/content/adventures/scheduled-trips-page' }),
   schema: z.object({
@@ -41,7 +68,7 @@ const scheduledTrips = defineCollection({
     shortTitle: z.string(),
     region: z.enum(['UK', 'Europe', 'Caucasus', 'Asia']),
     durationDays: z.number(),
-    difficulty: z.enum(['Easy', 'Moderate', 'Adventurous', 'Challenging', 'Extreme']),
+    difficulty: difficultyName,
     summary: z.string(),
     included: z.array(z.string()),
     featured: z.boolean().default(false),
@@ -172,4 +199,13 @@ const stories = defineCollection({
   }),
 });
 
-export const collections = { adventureCards, home, homeListing, scheduledTrips, scheduledTripsPage, stories, testimonials };
+export const collections = {
+  adventureCards,
+  adventureGrades,
+  home,
+  homeListing,
+  scheduledTrips,
+  scheduledTripsPage,
+  stories,
+  testimonials,
+};

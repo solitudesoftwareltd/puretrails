@@ -5,11 +5,12 @@ import MarkdownBody from "../../../components/shared/MarkdownBody.astro";
 import DayByDay from "../../../components/adventures/DayByDay.astro";
 import TripDates from "../../../components/adventures/TripDates.astro";
 import AdventurerQuotes from "../../../components/adventures/AdventurerQuotes.astro";
-import { byFirstDeparture } from "../../../data/scheduledTrips";
 import { ArrowLeft, Check, ChevronDown, Clock, MapPin } from "@lucide/astro";
 import DifficultyMeter from "../../../components/adventures/DifficultyMeter.astro";
 import Button from "../../../components/shared/Button.astro";
 import Stories from "../../../components/home/Stories.astro";
+import AdventureCards from "../../../components/home/AdventureCards.astro";
+import GradeGuide from "../../../components/adventures/GradeGuide.astro";
 
 export async function getStaticPaths() {
   const destinations = await getCollection("scheduledTrips");
@@ -25,10 +26,6 @@ const { destination } = Astro.props as Props;
 const { Content } = await render(destination);
 const trip = destination.data;
 
-const allDestinations = (await getCollection("scheduledTrips")).sort(
-  byFirstDeparture,
-);
-
 const downloadItems =
   trip.download?.description
     ?.split("·")
@@ -36,6 +33,11 @@ const downloadItems =
     .filter(Boolean) ?? [];
 
 const stories = await getCollection("stories");
+const adventureCards = await getCollection("adventureCards");
+const gradesPage = (await getCollection("adventureGrades"))[0];
+const grade = gradesPage?.data.grades.find(
+  (item) => item.name === trip.difficulty,
+);
 ---
 
 <Base title={trip.title} description={trip.summary}>
@@ -74,7 +76,9 @@ const stories = await getCollection("stories");
       trip.longDescription && (
         <section class="my-24">
           <p class="capsule !mb-4 !inline-block bg-brand-accent">The trip</p>
-          <h2 class="text-brand-heading">About this trip</h2>
+          <h2 class="text-brand-heading">
+            About <span class="text-brand-sub-heading">this trip</span>
+          </h2>
 
           <div class="my-10 grid gap-8 rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone p-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#0b1f3318]">
             <div class="flex flex-col gap-3 sm:px-8 sm:first:pl-2 sm:last:pr-2">
@@ -117,6 +121,16 @@ const stories = await getCollection("stories");
       )
     }
 
+    {
+      grade && (
+        <GradeGuide
+          grade={grade}
+          intro={gradesPage?.data.intro}
+          paceNote={gradesPage?.data.paceNote}
+        />
+      )
+    }
+
     <div>
       <Content />
     </div>
@@ -124,7 +138,9 @@ const stories = await getCollection("stories");
     {
       trip.base && (
         <section class="my-24">
-          <h2 class="text-brand-heading">Your base</h2>
+          <h2 class="text-brand-heading">
+            Your <span class="text-brand-sub-heading">base</span>
+          </h2>
 
           <div
             class:list={[
@@ -260,7 +276,9 @@ const stories = await getCollection("stories");
     {
       trip.importantNotes?.length ? (
         <section class="my-24">
-          <h2 class="text-brand-heading">Important notes</h2>
+          <h2 class="text-brand-heading">
+            Important <span class="text-brand-sub-heading">notes</span>
+          </h2>
           <div
             class="mt-10 divide-y divide-[#0b1f3318] overflow-hidden rounded-xl border border-[#0b1f3318] bg-brand-stone"
             data-notes-accordion
@@ -287,26 +305,8 @@ const stories = await getCollection("stories");
         </section>
       ) : null
     }
-
-    <nav>
-      <h2 class="text-brand-heading">Other trips</h2>
-      <ul>
-        {
-          allDestinations
-            .filter((item) => item.id !== destination.id)
-            .map((item) => (
-              <li>
-                <a
-                  href={`/adventures/scheduled-trips/${item.id.split("/").pop()}`}
-                >
-                  {item.data.title}
-                </a>
-              </li>
-            ))
-        }
-      </ul>
-    </nav>
   </article>
+  {adventureCards[0] && <AdventureCards data={adventureCards[0]} />}
   {stories.length > 0 && <Stories data={stories} />}
 </Base>
 
@@ -347,8 +347,7 @@ const stories = await getCollection("stories");
 
         animating = true;
         item.toggleAttribute("data-expanded", opening);
-        panel.style.transition =
-          "height 0.35s ease, opacity 0.3s ease";
+        panel.style.transition = "height 0.35s ease, opacity 0.3s ease";
 
         if (opening) {
           item.open = true;
