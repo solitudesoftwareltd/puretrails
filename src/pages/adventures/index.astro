@@ -1,17 +1,63 @@
 ---
-import Base from '../../layouts/Base.astro';
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const hub = (await getCollection("adventureHub"))[0]?.data;
 ---
 
-<Base title="Adventures" description="Overview of our adventures">
+<Base
+  title={hub?.title ?? "Adventures"}
+  description={hub?.intro}
+>
+  <section class="px-10 pt-40 pb-24 max-w-content mx-auto text-brand-heading">
+    {
+      hub?.kicker && (
+        <p class="capsule !mb-4 !inline-block bg-brand-accent">{hub.kicker}</p>
+      )
+    }
+    <h1 class="text-brand-heading mb-6">{hub?.headline ?? "Adventures"}</h1>
+    {hub?.intro && <p class="max-w-2xl">{hub.intro}</p>}
 
-  <section>
-    <h1>Adventures</h1>
-    <ul>
-      <li><a href="/adventures/scheduled-trips">Scheduled trips</a></li>
-      <li><a href="/adventures/base-camp-weekend-exmoor">Base Camp Weekend: Exmoor</a></li>
-      <li><a href="/adventures/group-adventure">Group Adventure</a></li>
-      <li><a href="/adventures/cotswolds-guided-tours">Cotswolds: Guided Tours</a></li>
-    </ul>
+    {
+      hub?.cards?.length ? (
+        <ul
+          class="mt-16 grid list-none gap-6 p-0 md:grid-cols-2"
+          role="list"
+        >
+          {hub.cards.map((card) => (
+            <li>
+              <a
+                href={card.href}
+                class="group relative flex h-125 flex-col justify-end overflow-hidden rounded-xl bg-black no-underline"
+              >
+                <img
+                  src={card.image.src}
+                  alt={card.image.alt}
+                  class="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-110"
+                />
+                <div class="relative z-10 flex items-end justify-between gap-4 p-6">
+                  <div>
+                    {card.kicker && (
+                      <p class="capsule !mb-3 !inline-block bg-brand-accent">
+                        {card.kicker}
+                      </p>
+                    )}
+                    <h2 class="text-3xl leading-tight text-white normal-case">
+                      {card.title}
+                    </h2>
+                    <p class="mt-3 mb-0 max-w-md text-white/80">
+                      {card.description}
+                    </p>
+                  </div>
+                  <span class="shrink-0 rounded bg-brand-primary px-4 py-2 text-sm text-white">
+                    View
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null
+    }
   </section>
-
 </Base>

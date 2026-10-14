@@ -458,6 +458,235 @@ content:
                 label: Alt text
                 type: string
 
+      - name: adventuresHub
+        label: Adventures landing
+        type: file
+        path: src/content/adventures/hub/page.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: headline
+            label: Headline
+            type: string
+            required: true
+          - name: intro
+            label: Intro
+            type: text
+            required: true
+          - name: cards
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: kicker
+                label: Kicker
+                type: string
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: true
+              - name: image
+                label: Image
+                type: object
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                    options:
+                      media: images
+                  - name: alt
+                    label: Alt text
+                    type: string
+                    required: true
+
+      - name: adventureExperiences
+        label: Adventure experiences
+        type: collection
+        path: src/content/adventures/experiences
+        format: yaml-frontmatter
+        filename:
+          template: "{fields.title}.md"
+          field: create
+        view:
+          fields: [title, headline]
+          primary: title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: Keep the filename matching the URL (group-adventure, cotswolds-guided-tours, base-camp-weekend-exmoor)
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: headline
+            label: Headline
+            type: string
+            required: true
+          - name: subhead
+            label: Subhead
+            type: string
+          - name: summary
+            label: Summary
+            type: text
+          - name: image
+            label: Image
+            type: object
+            fields:
+              - name: src
+                label: Image
+                type: image
+                options:
+                  media: images
+              - name: alt
+                label: Alt text
+                type: string
+          - name: aboutTitle
+            label: About heading
+            type: string
+          - name: aboutBody
+            label: About copy
+            type: rich-text
+            options:
+              format: markdown
+              media: false
+              switcher: true
+          - name: sectionsTitle
+            label: Cards heading
+            type: string
+          - name: cards
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: description
+                label: Description
+                type: text
+                required: true
+          - name: packagesTitle
+            label: Packages heading
+            type: string
+          - name: packages
+            label: Packages
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: duration
+                label: Duration
+                type: string
+              - name: detail
+                label: Detail
+                type: text
+              - name: prices
+                label: Prices
+                type: object
+                list: true
+                fields:
+                  - name: size
+                    label: Group size
+                    type: string
+                    required: true
+                  - name: label
+                    label: Label
+                    type: string
+                    required: true
+                  - name: price
+                    label: Price
+                    type: string
+                    required: true
+                  - name: note
+                    label: Note
+                    type: string
+          - name: includedTitle
+            label: Included heading
+            type: string
+          - name: included
+            label: Included
+            type: string
+            list: true
+          - name: stepsTitle
+            label: Steps heading
+            type: string
+          - name: steps
+            label: Steps
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: body
+                label: Body
+                type: text
+                required: true
+          - name: quote
+            label: Quote
+            type: object
+            fields:
+              - name: text
+                label: Quote
+                type: text
+              - name: attribution
+                label: Attribution
+                type: string
+          - name: ctaTitle
+            label: CTA heading
+            type: string
+          - name: ctaBody
+            label: CTA copy
+            type: text
+          - name: ctaLabel
+            label: CTA button
+            type: string
+          - name: ctaHref
+            label: CTA link
+            type: string
+          - name: ctaSecondaryLabel
+            label: Second button
+            type: string
+          - name: ctaSecondaryHref
+            label: Second button link
+            type: string
+
       - name: scheduledTripsPage
         label: Scheduled trips listing
         type: file

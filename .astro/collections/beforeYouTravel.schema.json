@@ -34,12 +34,12 @@
           "type": "string"
         },
         "alt": {
+          "default": "Packing illustration",
           "type": "string"
         }
       },
       "required": [
-        "src",
-        "alt"
+        "src"
       ]
     },
     "$schema": {

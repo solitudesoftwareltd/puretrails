@@ -1,13 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import {
-  Backpack,
-  CloudRain,
-  Droplet,
-  Footprints,
-  Glasses,
-  Shirt,
-} from "@lucide/astro";
+
 import Button from "../shared/Button.astro";
 
 interface Props {
@@ -16,50 +9,26 @@ interface Props {
 }
 
 const { data, kitListHref } = Astro.props;
-
-const kitIcons = [Backpack, CloudRain, Glasses, Shirt, Footprints, Droplet];
 ---
 
 <section class="my-24">
   <p class="capsule !mb-4 !inline-block bg-brand-accent">Packing</p>
-  <h2 class="text-brand-heading">{data.title}</h2>
+  <h2 class="text-brand-heading">
+    Before <span class="text-brand-sub-heading">you travel</span>
+  </h2>
 
   <div
-    class="mt-10 grid items-center gap-10 overflow-hidden rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone lg:grid-cols-[0.9fr_1.1fr_1fr]"
+    class="mt-10 grid items-center gap-10 overflow-hidden rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-[#EBE3CB] lg:grid-cols-[0.9fr_1.1fr_1fr]"
   >
     <div class="flex items-center justify-center p-8 md:p-10">
       {
-        data.image ? (
+        data.image?.src ? (
           <img
             src={data.image.src}
-            alt={data.image.alt}
-            class="w-full max-w-sm object-contain"
+            alt={data.image.alt || "Packing illustration"}
+            class="w-full max-w-md object-contain"
           />
-        ) : (
-          <div
-            class="grid w-full max-w-xs grid-cols-3 gap-3"
-            aria-hidden="true"
-          >
-            {kitIcons.map((Icon, index) => (
-              <div
-                class:list={[
-                  "flex items-center justify-center rounded-xl bg-white",
-                  index === 0 ? "col-span-2 row-span-2 h-40" : "h-18",
-                ]}
-              >
-                <Icon
-                  class:list={[
-                    "text-brand-heading",
-                    index === 0 ? "size-16 text-brand-primary" : "size-7",
-                    index === 2 && "text-brand-accent",
-                    index === 5 && "text-brand-primary",
-                  ]}
-                  stroke-width={1.25}
-                />
-              </div>
-            ))}
-          </div>
-        )
+        ) : null
       }
     </div>
 
@@ -85,7 +54,9 @@ const kitIcons = [Backpack, CloudRain, Glasses, Shirt, Footprints, Droplet];
 
     <div class="grid gap-8 p-8 sm:grid-cols-2 lg:grid-cols-1 lg:py-10 lg:pr-10">
       <div>
-        <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+        <p
+          class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent"
+        >
           We provide
         </p>
         <ul class="mt-4 list-none space-y-2 p-0" role="list">
@@ -97,13 +68,13 @@ const kitIcons = [Backpack, CloudRain, Glasses, Shirt, Footprints, Droplet];
         </ul>
       </div>
       <div>
-        <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+        <p
+          class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent"
+        >
           You bring
         </p>
         <ul class="mt-4 list-none space-y-2 p-0" role="list">
-          {data.bring.map((item) => (
-            <li class="text-brand-heading">{item}</li>
-          ))}
+          {data.bring.map((item) => <li class="text-brand-heading">{item}</li>)}
         </ul>
       </div>
     </div>

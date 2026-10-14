@@ -17,4 +17,5 @@ bring:
 kitListLabel: Full kit list
 image:
   src: /uploads/images/screenshot-2026-10-14-at-154133.png
+  alt: Packing illustration
 ---

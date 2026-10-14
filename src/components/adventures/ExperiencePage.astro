@@ -1,0 +1,209 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Quote } from "@lucide/astro";
+import Base from "../../layouts/Base.astro";
+import MarkdownBody from "../shared/MarkdownBody.astro";
+import Button from "../shared/Button.astro";
+
+interface Props {
+  page: CollectionEntry<"adventureExperiences">;
+}
+
+const { page } = Astro.props;
+const trip = page.data;
+---
+
+<Base title={trip.title} description={trip.summary}>
+  <article class="px-10 pt-40 pb-24 max-w-content mx-auto text-brand-heading">
+    {
+      trip.kicker && (
+        <p class="capsule !mb-4 !inline-block bg-brand-accent">{trip.kicker}</p>
+      )
+    }
+    <h1 class="text-brand-heading mb-4">{trip.headline}</h1>
+    {trip.subhead && <h3 class="max-w-3xl leading-snug">{trip.subhead}</h3>}
+    {trip.summary && <p class="mt-6 max-w-3xl">{trip.summary}</p>}
+
+    {
+      trip.image && (
+        <img
+          src={trip.image.src}
+          alt={trip.image.alt}
+          class="mt-12 h-[min(28rem,50vh)] w-full rounded-xl object-cover object-center"
+        />
+      )
+    }
+
+    {
+      trip.aboutBody && (
+        <section class="my-24">
+          {trip.aboutTitle && (
+            <h2 class="text-brand-heading">{trip.aboutTitle}</h2>
+          )}
+          <MarkdownBody class="mt-8 max-w-3xl" content={trip.aboutBody} />
+        </section>
+      )
+    }
+
+    {
+      trip.cards?.length ? (
+        <section class="my-24">
+          {trip.sectionsTitle && (
+            <h2 class="text-brand-heading">{trip.sectionsTitle}</h2>
+          )}
+          <ul
+            class="mt-10 grid list-none gap-4 p-0 md:grid-cols-2"
+            role="list"
+          >
+            {trip.cards.map((card) => (
+              <li class="rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone p-6">
+                <h3 class="text-brand-heading">{card.title}</h3>
+                {card.subtitle && (
+                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+                    {card.subtitle}
+                  </p>
+                )}
+                <p class="mt-3 mb-0">{card.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
+
+    {
+      trip.packages?.length ? (
+        <section class="my-24">
+          {trip.packagesTitle && (
+            <h2 class="text-brand-heading">{trip.packagesTitle}</h2>
+          )}
+          <div class="mt-10 grid gap-8 lg:grid-cols-2">
+            {trip.packages.map((pack) => (
+              <div class="overflow-hidden rounded-xl border border-[#0b1f3318] bg-brand-stone">
+                <div class="border-b border-[#0b1f3318] p-6">
+                  <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+                    {pack.duration}
+                  </p>
+                  <h3 class="mt-2 text-brand-heading">{pack.name}</h3>
+                  {pack.detail && <p class="mt-3 mb-0">{pack.detail}</p>}
+                </div>
+                <ul class="list-none divide-y divide-[#0b1f3318] p-0" role="list">
+                  {pack.prices.map((price) => (
+                    <li class="flex items-start justify-between gap-4 p-6">
+                      <div>
+                        <p class="m-0 text-brand-heading">{price.size}</p>
+                        <p class="mt-1 mb-0 font-mono text-[10px] uppercase tracking-[0.16em] text-brand-sub-heading">
+                          {price.label}
+                        </p>
+                        {price.note && (
+                          <p class="mt-2 mb-0 text-sm">{price.note}</p>
+                        )}
+                      </div>
+                      <p class="m-0 shrink-0 text-lg text-brand-primary">
+                        {price.price}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null
+    }
+
+    {
+      trip.included?.length ? (
+        <section class="my-24">
+          {trip.includedTitle && (
+            <h2 class="text-brand-heading">{trip.includedTitle}</h2>
+          )}
+          <ul
+            class="mt-10 grid list-none gap-3 p-0 sm:grid-cols-2"
+            role="list"
+          >
+            {trip.included.map((item) => (
+              <li class="rounded-xl bg-brand-stone px-5 py-4 text-brand-heading">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
+
+    {
+      trip.steps?.length ? (
+        <section class="my-24">
+          {trip.stepsTitle && (
+            <h2 class="text-brand-heading">{trip.stepsTitle}</h2>
+          )}
+          <ol class="mt-10 grid list-none gap-4 p-0 md:grid-cols-2" role="list">
+            {trip.steps.map((step, index) => (
+              <li class="rounded-xl border border-[#0b1f3318] bg-brand-stone p-6">
+                <p class="m-0 font-mono text-sm text-brand-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 class="mt-3 text-brand-heading">{step.title}</h3>
+                <p class="mt-3 mb-0">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null
+    }
+
+    {
+      trip.quote && (
+        <section class="relative my-24 overflow-hidden rounded-xl bg-brand-accent p-8 text-white md:p-14">
+          <Quote
+            class="mb-6 size-12 text-white/40"
+            stroke-width={1.5}
+            aria-hidden="true"
+          />
+          <blockquote class="m-0 max-w-3xl text-2xl leading-snug">
+            {trip.quote.text}
+          </blockquote>
+          <p class="mt-8 mb-0 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+            {trip.quote.attribution}
+          </p>
+        </section>
+      )
+    }
+
+    {
+      (trip.ctaLabel || trip.ctaTitle) && (
+        <section class="my-24 rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone p-8 md:p-12">
+          {trip.ctaTitle && (
+            <h2 class="text-brand-heading">{trip.ctaTitle}</h2>
+          )}
+          {trip.ctaBody && <p class="mt-4 max-w-2xl">{trip.ctaBody}</p>}
+          <div class="mt-8 flex flex-wrap gap-3">
+            {trip.ctaLabel && trip.ctaHref && (
+              <Button
+                href={trip.ctaHref}
+                label={trip.ctaLabel}
+                size="sm"
+                bgColor="bg-brand-primary"
+                bgHoverColor="bg-brand-secondary"
+                textColor="text-white"
+                textHoverColor="text-white"
+              />
+            )}
+            {trip.ctaSecondaryLabel && trip.ctaSecondaryHref && (
+              <Button
+                href={trip.ctaSecondaryHref}
+                label={trip.ctaSecondaryLabel}
+                size="sm"
+                bgColor="bg-brand-heading"
+                bgHoverColor="bg-brand-accent"
+                textColor="text-white"
+                textHoverColor="text-white"
+              />
+            )}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Base>

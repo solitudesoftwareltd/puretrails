@@ -40,7 +40,7 @@ const beforeYouTravel = defineCollection({
     image: z
       .object({
         src: z.string(),
-        alt: z.string(),
+        alt: z.string().optional().default("Packing illustration"),
       })
       .optional(),
   }),
@@ -151,6 +151,101 @@ const scheduledTrips = defineCollection({
   }),
 });
 
+const adventureHub = defineCollection({
+  loader: glob({ pattern: 'page.md', base: './src/content/adventures/hub' }),
+  schema: z.object({
+    title: z.string(),
+    kicker: z.string().optional(),
+    headline: z.string(),
+    intro: z.string(),
+    cards: z.array(
+      z.object({
+        title: z.string(),
+        kicker: z.string().optional(),
+        description: z.string(),
+        href: z.string(),
+        image: z.object({
+          src: z.string(),
+          alt: z.string(),
+        }),
+      }),
+    ),
+  }),
+});
+
+const adventureExperiences = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: './src/content/adventures/experiences',
+  }),
+  schema: z.object({
+    title: z.string(),
+    kicker: z.string().optional(),
+    headline: z.string(),
+    subhead: z.string().optional(),
+    summary: z.string().optional(),
+    image: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+      })
+      .optional(),
+    aboutTitle: z.string().optional(),
+    aboutBody: z.string().optional(),
+    sectionsTitle: z.string().optional(),
+    cards: z
+      .array(
+        z.object({
+          title: z.string(),
+          subtitle: z.string().optional(),
+          description: z.string(),
+        }),
+      )
+      .optional(),
+    includedTitle: z.string().optional(),
+    included: z.array(z.string()).optional(),
+    stepsTitle: z.string().optional(),
+    steps: z
+      .array(
+        z.object({
+          title: z.string(),
+          body: z.string(),
+        }),
+      )
+      .optional(),
+    packagesTitle: z.string().optional(),
+    packages: z
+      .array(
+        z.object({
+          name: z.string(),
+          duration: z.string().optional(),
+          detail: z.string().optional(),
+          prices: z.array(
+            z.object({
+              size: z.string(),
+              label: z.string(),
+              price: z.string(),
+              note: z.string().optional(),
+            }),
+          ),
+        }),
+      )
+      .optional(),
+    quote: z
+      .object({
+        text: z.string(),
+        attribution: z.string(),
+      })
+      .optional(),
+    ctaTitle: z.string().optional(),
+    ctaBody: z.string().optional(),
+    ctaLabel: z.string().optional(),
+    ctaHref: z.string().optional(),
+    ctaSecondaryLabel: z.string().optional(),
+    ctaSecondaryHref: z.string().optional(),
+  }),
+});
+
 const home = defineCollection({
   loader: glob({ pattern: '{introduction,highlighted-adventure}.md', base: './src/content/home' }),
   schema: z.object({
@@ -219,7 +314,9 @@ const stories = defineCollection({
 
 export const collections = {
   adventureCards,
+  adventureExperiences,
   adventureGrades,
+  adventureHub,
   beforeYouTravel,
   home,
   homeListing,

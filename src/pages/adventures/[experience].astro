@@ -1,0 +1,18 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import ExperiencePage from "../../components/adventures/ExperiencePage.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("adventureExperiences");
+  return pages.map((page) => ({
+    params: { experience: page.id },
+    props: { page },
+  }));
+}
+
+type Props = { page: CollectionEntry<"adventureExperiences"> };
+
+const { page } = Astro.props as Props;
+---
+
+<ExperiencePage page={page} />
