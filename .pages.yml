@@ -410,6 +410,54 @@ content:
                 type: string
                 required: true
 
+      - name: beforeYouTravel
+        label: Before you travel
+        type: file
+        path: src/content/before-you-travel/page.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: intro
+            label: Intro
+            type: text
+            required: true
+          - name: provided
+            label: We provide
+            type: string
+            list: true
+            required: true
+          - name: bring
+            label: You bring
+            type: string
+            list: true
+            required: true
+          - name: kitListLabel
+            label: Kit list button
+            type: string
+            default: Full kit list
+          - name: kitListFile
+            label: Global kit list PDF
+            type: file
+            description: Used when a trip does not have its own PDF
+            options:
+              media: documents
+              extensions: [pdf]
+          - name: image
+            label: Illustration
+            type: object
+            fields:
+              - name: src
+                label: Image
+                type: image
+                options:
+                  media: images
+              - name: alt
+                label: Alt text
+                type: string
+
       - name: scheduledTripsPage
         label: Scheduled trips listing
         type: file

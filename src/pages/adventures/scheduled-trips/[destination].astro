@@ -11,6 +11,7 @@ import Button from "../../../components/shared/Button.astro";
 import Stories from "../../../components/home/Stories.astro";
 import AdventureCards from "../../../components/home/AdventureCards.astro";
 import GradeGuide from "../../../components/adventures/GradeGuide.astro";
+import BeforeYouTravel from "../../../components/adventures/BeforeYouTravel.astro";
 
 export async function getStaticPaths() {
   const destinations = await getCollection("scheduledTrips");
@@ -23,7 +24,7 @@ export async function getStaticPaths() {
 type Props = { destination: CollectionEntry<"scheduledTrips"> };
 
 const { destination } = Astro.props as Props;
-const { Content } = await render(destination);
+
 const trip = destination.data;
 
 const downloadItems =
@@ -38,6 +39,7 @@ const gradesPage = (await getCollection("adventureGrades"))[0];
 const grade = gradesPage?.data.grades.find(
   (item) => item.name === trip.difficulty,
 );
+const beforeYouTravel = (await getCollection("beforeYouTravel"))[0]?.data;
 ---
 
 <Base title={trip.title} description={trip.summary}>
@@ -131,10 +133,6 @@ const grade = gradesPage?.data.grades.find(
       )
     }
 
-    <div>
-      <Content />
-    </div>
-
     {
       trip.base && (
         <section class="my-24">
@@ -189,6 +187,15 @@ const grade = gradesPage?.data.grades.find(
     }
 
     <DayByDay items={trip.schedule} />
+
+    {
+      beforeYouTravel && (
+        <BeforeYouTravel
+          data={beforeYouTravel}
+          kitListHref={trip.download?.file || beforeYouTravel.kitListFile}
+        />
+      )
+    }
 
     {
       trip.download && (

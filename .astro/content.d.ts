@@ -142,6 +142,15 @@ declare module 'astro:content' {
   filePath?: string;
   digest?: string | number;
 }>;
+"beforeYouTravel": Record<string, {
+  id: string;
+  body?: string;
+  collection: "beforeYouTravel";
+  data: InferEntrySchema<"beforeYouTravel">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
 "home": Record<string, {
   id: string;
   body?: string;

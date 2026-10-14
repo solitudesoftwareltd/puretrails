@@ -28,6 +28,24 @@ const adventureGrades = defineCollection({
   }),
 });
 
+const beforeYouTravel = defineCollection({
+  loader: glob({ pattern: 'page.md', base: './src/content/before-you-travel' }),
+  schema: z.object({
+    title: z.string(),
+    intro: z.string(),
+    provided: z.array(z.string()),
+    bring: z.array(z.string()),
+    kitListLabel: z.string().default('Full kit list'),
+    kitListFile: z.string().optional(),
+    image: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+      })
+      .optional(),
+  }),
+});
+
 const scheduledTripsPage = defineCollection({
   loader: glob({ pattern: 'page.md', base: './src/content/adventures/scheduled-trips-page' }),
   schema: z.object({
@@ -202,6 +220,7 @@ const stories = defineCollection({
 export const collections = {
   adventureCards,
   adventureGrades,
+  beforeYouTravel,
   home,
   homeListing,
   scheduledTrips,

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "string"
+    },
+    "provided": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bring": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kitListLabel": {
+      "default": "Full kit list",
+      "type": "string"
+    },
+    "kitListFile": {
+      "type": "string"
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ]
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "intro",
+    "provided",
+    "bring"
+  ]
+}
