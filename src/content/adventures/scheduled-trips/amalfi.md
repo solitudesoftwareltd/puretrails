@@ -45,6 +45,40 @@ highlights:
   - Breakfast every day · Picnic lunches on running days
   - Support vehicle fully stocked with nutrition & snacks
   - Trails & Trees — we plant a tree per booking
+adventurerQuotes:
+  - name: Sarah M
+    quote: The Path of the Gods was every bit as special as we hoped — expert
+      guiding, a brilliant group, and views I still think about. This is the
+      trip that got me hooked on trail running abroad.
+    highlighted: true
+    images:
+      - src: /uploads/images/cinqueterretrekking.webp
+        alt: Coastal trail running
+      - src: /uploads/images/mamaralpuretrails.webp
+        alt: Stay at Mamaral
+      - src: /uploads/images/unsplash-image-9uwhmjj4o8k.webp
+        alt: Trail landscape
+      - src: /uploads/images/image-asset.webp
+        alt: Running on the trail
+      - src: /uploads/images/shutterstock10258596401.webp
+        alt: Group on the coast
+  - name: James P
+    quote: Fully supported from start to finish. The picnic lunches, the transfers,
+      the pace — everything was thought through so we could just run and enjoy it.
+    highlighted: false
+  - name: Priya K
+    quote: I was nervous about the climbs but the guides made it feel achievable.
+      Finishing on the beach at Amalfi with the group was a moment I’ll never forget.
+    highlighted: false
+  - name: Tom H
+    quote: Small group, big landscapes. We covered proper trail but still had time
+      for a swim and a long lunch. Perfectly balanced.
+    highlighted: false
+  - name: Elena R
+    quote: The B&B in Bomerano felt like a secret. Waking up to that view and
+      stepping straight onto the trail is something I’ll be telling people about
+      for years.
+    highlighted: false
 departures:
   - startDate: 2026-10-17
     endDate: 2026-10-21

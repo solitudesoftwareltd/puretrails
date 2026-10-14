@@ -1,189 +1,379 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import MarkdownBody from '../../../components/shared/MarkdownBody.astro';
-import { byFirstDeparture } from '../../../data/scheduledTrips';
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import MarkdownBody from "../../../components/shared/MarkdownBody.astro";
+import DayByDay from "../../../components/adventures/DayByDay.astro";
+import TripDates from "../../../components/adventures/TripDates.astro";
+import AdventurerQuotes from "../../../components/adventures/AdventurerQuotes.astro";
+import { byFirstDeparture } from "../../../data/scheduledTrips";
+import { ArrowLeft, Check, ChevronDown, Clock, MapPin } from "@lucide/astro";
+import DifficultyMeter from "../../../components/adventures/DifficultyMeter.astro";
+import Button from "../../../components/shared/Button.astro";
+import Stories from "../../../components/home/Stories.astro";
 
 export async function getStaticPaths() {
-  const destinations = await getCollection('scheduledTrips');
+  const destinations = await getCollection("scheduledTrips");
   return destinations.map((destination) => ({
-    params: { destination: destination.id.split('/').pop() },
+    params: { destination: destination.id.split("/").pop() },
     props: { destination },
   }));
 }
 
-type Props = { destination: CollectionEntry<'scheduledTrips'> };
+type Props = { destination: CollectionEntry<"scheduledTrips"> };
 
 const { destination } = Astro.props as Props;
 const { Content } = await render(destination);
 const trip = destination.data;
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-
-const formatPrice = (value: number) =>
-  new Intl.NumberFormat('en-GB', {
-    style: 'currency',
-    currency: 'GBP',
-    maximumFractionDigits: 0,
-  }).format(value);
-
-const allDestinations = (await getCollection('scheduledTrips')).sort(
+const allDestinations = (await getCollection("scheduledTrips")).sort(
   byFirstDeparture,
 );
+
+const downloadItems =
+  trip.download?.description
+    ?.split("·")
+    .map((item) => item.trim())
+    .filter(Boolean) ?? [];
+
+const stories = await getCollection("stories");
 ---
 
 <Base title={trip.title} description={trip.summary}>
   <article class="px-10 pt-40 pb-24 max-w-content mx-auto text-brand-heading">
-    <p>
-      <a href="/adventures/scheduled-trips">← Scheduled trips</a>
-    </p>
+    <a
+      href="/adventures/scheduled-trips"
+      class="group mb-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-sub-heading no-underline transition-colors duration-300 hover:text-brand-primary"
+    >
+      <ArrowLeft
+        class="size-3.5 transition-transform duration-300 group-hover:-translate-x-1"
+        aria-hidden="true"
+      />
+      All scheduled trips
+    </a>
 
-    {trip.image && (
-      <img src={trip.image.src} alt={trip.image.alt} />
-    )}
+    {
+      trip.image && (
+        <img
+          src={trip.image.src}
+          alt={trip.image.alt}
+          class="mb-8 h-[min(28rem,50vh)] w-full rounded-xl object-cover object-center"
+        />
+      )
+    }
+    <div class="flex flex-col gap-4 text-center py-8">
+      <h1 class="text-brand-heading mb-3.5">{trip.title}</h1>
+      <h3 class="inline-block max-w-4xl mx-auto leading-snug">
+        {trip.summary}
+      </h3>
+      <p class="text-brand-primary">Included: {trip.included.join(" · ")}</p>
+    </div>
 
-    <p>{trip.shortTitle}</p>
-    <p>{trip.region}</p>
-    <p>{trip.difficulty}</p>
-    <p>{trip.durationDays} Days</p>
+    <TripDates departures={trip.departures} />
 
-    <h1 class="text-brand-heading">{trip.title}</h1>
-    <p>{trip.summary}</p>
-    <p>Included: {trip.included.join(' · ')}</p>
+    {
+      trip.longDescription && (
+        <section class="my-24">
+          <p class="capsule !mb-4 !inline-block bg-brand-accent">The trip</p>
+          <h2 class="text-brand-heading">About this trip</h2>
 
-    <section>
-      <h2 class="text-brand-heading">Dates</h2>
-      <ul>
-        {trip.departures.map((departure) => (
-          <li>
-            <p>
-              {formatDate(departure.startDate)}–{formatDate(departure.endDate)}
-              {' · '}
-              Season {departure.season}
-            </p>
-            {departure.badge && <p>{departure.badge}</p>}
-            <p>
-              {formatPrice(departure.price)}
-              {departure.priceAfter && ` (then ${formatPrice(departure.priceAfter)})`}
-            </p>
-            <p>{departure.priceLabel}</p>
-            {departure.priceNote && <p>{departure.priceNote}</p>}
-            {departure.priceDeadline && (
-              <p>Price deadline: {formatDate(departure.priceDeadline)}</p>
-            )}
-            <p>{departure.maxGuests} max guests</p>
-            {departure.spacesLeft && <p>{departure.spacesLeft}</p>}
-            {departure.soldOut && <p>Sold out</p>}
-            {departure.isNew && <p>New</p>}
-            {departure.isEarlyBird && <p>Early bird</p>}
-            {departure.note && <p>{departure.note}</p>}
-            {departure.bookingUrl && (
-              <p>
-                <a href={departure.bookingUrl} target="_blank" rel="noopener noreferrer">
-                  Book this date
-                </a>
+          <div class="my-10 grid gap-8 rounded-xl border border-brand-accent/20 border-l-4 border-l-brand-accent bg-brand-stone p-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#0b1f3318]">
+            <div class="flex flex-col gap-3 sm:px-8 sm:first:pl-2 sm:last:pr-2">
+              <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+                Location
               </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
+              <p class="m-0 flex items-center gap-2 text-lg text-brand-heading">
+                <MapPin
+                  class="size-4 shrink-0 text-brand-accent"
+                  aria-hidden="true"
+                />
+                {trip.shortTitle}
+              </p>
+              <p class="m-0 text-sm text-brand-sub-heading">{trip.region}</p>
+            </div>
 
-    {trip.longDescription && (
-      <section>
-        <h2 class="text-brand-heading">About this trip</h2>
-        <MarkdownBody content={trip.longDescription} />
-      </section>
-    )}
+            <div class="flex flex-col gap-3 sm:px-8">
+              <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+                Duration
+              </p>
+              <p class="m-0 flex items-center gap-2 text-lg text-brand-heading">
+                <Clock
+                  class="size-4 shrink-0 text-brand-accent"
+                  aria-hidden="true"
+                />
+                {trip.durationDays} days
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:px-8">
+              <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+                Difficulty
+              </p>
+              <DifficultyMeter difficulty={trip.difficulty} />
+            </div>
+          </div>
+
+          <MarkdownBody content={trip.longDescription} />
+        </section>
+      )
+    }
 
     <div>
       <Content />
     </div>
 
-    {trip.base && (
-      <section>
-        <h2 class="text-brand-heading">Your base</h2>
-        {trip.base.image && (
-          <img src={trip.base.image.src} alt={trip.base.image.alt} />
-        )}
-        <h3 class="text-brand-heading">{trip.base.title}</h3>
-        <p>{trip.base.location}</p>
-        <MarkdownBody content={trip.base.description} />
-      </section>
-    )}
+    {
+      trip.base && (
+        <section class="my-24">
+          <h2 class="text-brand-heading">Your base</h2>
 
-    {trip.download && (
-      <section>
-        <h2 class="text-brand-heading">{trip.download.title}</h2>
-        <p>{trip.download.description}</p>
-        <p>
-          <a href={trip.download.file} download>
-            Download PDF
-          </a>
-        </p>
-      </section>
-    )}
+          <div
+            class:list={[
+              "mt-10 grid overflow-hidden rounded-xl border border-[#0b1f3318] bg-brand-stone",
+              trip.base.image && "lg:grid-cols-2",
+            ]}
+          >
+            {trip.base.image && (
+              <img
+                src={trip.base.image.src}
+                alt={trip.base.image.alt}
+                class="h-80 w-full object-cover object-center lg:h-full lg:min-h-125"
+              />
+            )}
 
-    {trip.schedule?.length ? (
-      <section>
-        <h2 class="text-brand-heading">Day by day</h2>
-        <ul>
-          {trip.schedule.map((item, index) => (
-            <li>
-              {String(index + 1).padStart(2, "0")} {item.activity}: {item.title}
-              {item.distance && ` · ${item.distance}`}
-              {item.elevation && ` · ${item.elevation}`}
-              <MarkdownBody content={item.detail} />
-              {item.image && (
-                <img src={item.image.src} alt={item.image.alt} />
+            <div class="relative flex flex-col justify-center overflow-hidden p-8 md:p-12">
+              <img
+                src="/world-map.jpg"
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none absolute -right-10 top-1/2 w-[170%] max-w-none -translate-y-1/2 object-contain opacity-[0.4]"
+              />
+              <div class="relative z-10">
+                <p class="m-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-sub-heading">
+                  Where you stay
+                </p>
+                <h3 class="mt-3 text-3xl leading-tight tracking-tighter text-brand-heading">
+                  {trip.base.title}
+                </h3>
+                <p class="mt-3 mb-0 flex items-center gap-2 text-brand-heading">
+                  <MapPin
+                    class="size-4 shrink-0 text-brand-primary"
+                    aria-hidden="true"
+                  />
+                  {trip.base.location}
+                </p>
+                <MarkdownBody
+                  class="mt-6 max-w-xl"
+                  content={trip.base.description}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <DayByDay items={trip.schedule} />
+
+    {
+      trip.download && (
+        <section class="relative my-24 overflow-hidden rounded-xl bg-brand-heading text-white">
+          <img
+            src="/body-logo.svg"
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-16 -bottom-20 w-80 rotate-12 opacity-10 md:w-125"
+          />
+
+          <div class="relative z-10 grid gap-10 p-8 md:p-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+              <p class="capsule !mb-6 !inline-block bg-brand-primary">
+                Trail guide
+              </p>
+              <h2 class="normal-case text-white">{trip.download.title}</h2>
+            </div>
+
+            <div>
+              {downloadItems.length > 0 && (
+                <ul class="mb-8 list-none space-y-3 p-0" role="list">
+                  {downloadItems.map((item) => (
+                    <li class="flex items-start gap-3 text-white">
+                      <Check
+                        class="mt-0.5 size-4 shrink-0 text-brand-primary"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : null}
+              <Button
+                href={trip.download.file}
+                download
+                label="Download PDF"
+                size="sm"
+                bgColor="bg-brand-primary"
+                bgHoverColor="bg-white"
+                textColor="text-white"
+                textHoverColor="text-brand-heading"
+              />
+            </div>
+          </div>
+        </section>
+      )
+    }
 
-    {trip.highlights?.length ? (
-      <section>
-        <h2 class="text-brand-heading">Highlights</h2>
-        <ul>
-          {trip.highlights.map((point) => (
-            <li>{point}</li>
-          ))}
-        </ul>
-      </section>
-    ) : null}
+    {
+      trip.highlights?.length ? (
+        <section class="my-24">
+          <h2 class="text-brand-heading">Highlights</h2>
+          <ul class="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2" role="list">
+            {trip.highlights.map((point, index) => {
+              const number = String(index + 1).padStart(2, "0");
+              return (
+                <li class="group relative flex items-start gap-4 overflow-hidden rounded-xl border border-[#0b1f3318] bg-brand-stone p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-primary/40">
+                  <span class="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-primary/10 font-mono text-sm text-brand-primary">
+                    {number}
+                  </span>
+                  <p class="relative z-10 m-0 pt-2 text-brand-heading">
+                    {point}
+                  </p>
+                  <span
+                    class="pointer-events-none absolute right-3 -bottom-4 font-mono text-7xl leading-none text-brand-heading/6 transition-transform duration-300 group-hover:-translate-y-1"
+                    aria-hidden="true"
+                  >
+                    {number}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null
+    }
 
-    {trip.importantNotes?.length ? (
-      <section>
-        <h2 class="text-brand-heading">Important notes</h2>
-        {trip.importantNotes.map((note) => (
-          <details>
-            <summary>{note.title}</summary>
-            <MarkdownBody content={note.body} />
-          </details>
-        ))}
-      </section>
-    ) : null}
+    {
+      trip.adventurerQuotes?.length ? (
+        <AdventurerQuotes quotes={trip.adventurerQuotes} />
+      ) : null
+    }
+
+    {
+      trip.importantNotes?.length ? (
+        <section class="my-24">
+          <h2 class="text-brand-heading">Important notes</h2>
+          <div
+            class="mt-10 divide-y divide-[#0b1f3318] overflow-hidden rounded-xl border border-[#0b1f3318] bg-brand-stone"
+            data-notes-accordion
+          >
+            {trip.importantNotes.map((note) => (
+              <details class="group px-6">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 marker:hidden [&::-webkit-details-marker]:hidden">
+                  <span class="text-lg text-brand-heading">{note.title}</span>
+                  <ChevronDown
+                    class="size-4 shrink-0 text-brand-primary transition-transform duration-300 group-data-expanded:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div
+                  class="overflow-hidden"
+                  data-note-panel
+                  style="height: 0px; opacity: 0;"
+                >
+                  <MarkdownBody class="max-w-3xl pb-6" content={note.body} />
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null
+    }
 
     <nav>
       <h2 class="text-brand-heading">Other trips</h2>
       <ul>
-        {allDestinations
-          .filter((item) => item.id !== destination.id)
-          .map((item) => (
-            <li>
-              <a href={`/adventures/scheduled-trips/${item.id.split('/').pop()}`}>
-                {item.data.title}
-              </a>
-            </li>
-          ))}
+        {
+          allDestinations
+            .filter((item) => item.id !== destination.id)
+            .map((item) => (
+              <li>
+                <a
+                  href={`/adventures/scheduled-trips/${item.id.split("/").pop()}`}
+                >
+                  {item.data.title}
+                </a>
+              </li>
+            ))
+        }
       </ul>
     </nav>
   </article>
+  {stories.length > 0 && <Stories data={stories} />}
 </Base>
+
+<script>
+  const accordion = document.querySelector("[data-notes-accordion]");
+  if (accordion) {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    accordion.querySelectorAll("details").forEach((item) => {
+      const summary = item.querySelector("summary");
+      const panel = item.querySelector<HTMLElement>("[data-note-panel]");
+      if (!summary || !panel) return;
+
+      let animating = false;
+
+      const finish = (expanded: boolean) => {
+        animating = false;
+        item.open = expanded;
+        panel.style.height = expanded ? "auto" : "0px";
+        panel.style.opacity = expanded ? "1" : "0";
+      };
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (animating) return;
+
+        const opening = !item.open;
+
+        if (reduceMotion) {
+          item.open = opening;
+          item.toggleAttribute("data-expanded", opening);
+          panel.style.height = opening ? "auto" : "0px";
+          panel.style.opacity = opening ? "1" : "0";
+          return;
+        }
+
+        animating = true;
+        item.toggleAttribute("data-expanded", opening);
+        panel.style.transition =
+          "height 0.35s ease, opacity 0.3s ease";
+
+        if (opening) {
+          item.open = true;
+          panel.style.height = "0px";
+          panel.style.opacity = "0";
+          panel.offsetHeight;
+          panel.style.height = `${panel.scrollHeight}px`;
+          panel.style.opacity = "1";
+        } else {
+          panel.style.height = `${panel.scrollHeight}px`;
+          panel.style.opacity = "1";
+          panel.offsetHeight;
+          panel.style.height = "0px";
+          panel.style.opacity = "0";
+        }
+
+        panel.addEventListener(
+          "transitionend",
+          (end) => {
+            if (end.propertyName !== "height") return;
+            finish(opening);
+          },
+          { once: true },
+        );
+      });
+    });
+  }
+</script>

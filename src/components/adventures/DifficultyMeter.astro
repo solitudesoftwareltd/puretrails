@@ -1,0 +1,49 @@
+---
+interface Props {
+  difficulty: string;
+  onDark?: boolean;
+}
+
+const difficultyMeta = {
+  Easy: { level: 1, color: "#3cb371" },
+  Moderate: { level: 2, color: "#c4d431" },
+  Adventurous: { level: 3, color: "#e6b325" },
+  Challenging: { level: 4, color: "#e07a2f" },
+  Extreme: { level: 5, color: "#d4453a" },
+} as const;
+
+const { difficulty, onDark = false } = Astro.props;
+const meta =
+  difficultyMeta[difficulty as keyof typeof difficultyMeta] ??
+  difficultyMeta.Moderate;
+---
+
+<div
+  class="flex max-w-44 flex-col gap-1.5"
+  style={`--difficulty-color: ${meta.color}; --difficulty-fill: ${meta.level / 5};`}
+>
+  <p
+    class="m-0 text-xs uppercase tracking-[0.08em]"
+    style="color: var(--difficulty-color)"
+  >
+    <strong class={onDark ? "text-white" : "text-brand-heading"}>
+      {difficulty}
+    </strong>
+  </p>
+  <div
+    class:list={[
+      "relative h-[0.45rem] overflow-hidden rounded-full",
+      onDark ? "bg-white/35" : "bg-[#0b1f3318]",
+    ]}
+    role="meter"
+    aria-label={`${difficulty} difficulty`}
+    aria-valuemin={1}
+    aria-valuemax={5}
+    aria-valuenow={meta.level}
+    aria-valuetext={difficulty}
+  >
+    <span
+      class="block h-full w-[calc(var(--difficulty-fill)*100%)] rounded-[inherit] bg-[var(--difficulty-color)]"
+    ></span>
+  </div>
+</div>

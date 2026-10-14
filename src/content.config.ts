@@ -71,6 +71,24 @@ const scheduledTrips = defineCollection({
       })
     ).optional(),
     highlights: z.array(z.string()).optional(),
+    adventurerQuotes: z
+      .array(
+        z.object({
+          quote: z.string(),
+          name: z.string(),
+          highlighted: z.boolean().default(false),
+          images: z
+            .array(
+              z.object({
+                src: z.string(),
+                alt: z.string(),
+              }),
+            )
+            .max(5)
+            .optional(),
+        }),
+      )
+      .optional(),
     schedule: z.array(
       z.object({
         activity: z.string(),

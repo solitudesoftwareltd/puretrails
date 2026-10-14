@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Quote } from "@lucide/astro";
+
+interface Props {
+  quotes: NonNullable<
+    CollectionEntry<"scheduledTrips">["data"]["adventurerQuotes"]
+  >;
+}
+
+const { quotes } = Astro.props;
+const highlighted = quotes.find((quote) => quote.highlighted) ?? quotes[0];
+const others = quotes.filter((quote) => quote !== highlighted);
+const photos = highlighted?.images?.slice(0, 5) ?? [];
+---
+
+{
+  quotes.length > 0 && highlighted && (
+    <section class="my-24">
+      <p class="capsule inline-block!">From the trail</p>
+      <h2 class="mt-4 text-brand-heading">What previous adventurers said</h2>
+
+      <article class="mt-10 overflow-hidden rounded-xl lg:grid lg:grid-cols-2">
+        <div class="relative flex flex-col justify-center overflow-hidden bg-brand-accent p-8 text-white md:p-12">
+          <img
+            src="/body-logo.svg"
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute -left-16 -top-80 w-180 rotate-12 opacity-10 md:w-225"
+          />
+          <div class="relative z-10">
+            <Quote
+              class="mb-6 size-12 text-brand-primary"
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+            <blockquote class="m-0 text-2xl leading-snug tracking-tight md:text-3xl md:leading-snug">
+              {highlighted.quote}
+            </blockquote>
+            <p class="mt-8 mb-0 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+              {highlighted.name}
+            </p>
+          </div>
+        </div>
+
+        {photos.length > 0 && (
+          <div class="grid min-h-80 grid-cols-3 grid-rows-3 gap-1 lg:min-h-125">
+            {photos.map((photo, index) => (
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                class:list={[
+                  "h-full w-full object-cover",
+                  index === 0 && "col-span-2 row-span-2",
+                  index === 4 && "col-span-2",
+                ]}
+              />
+            ))}
+          </div>
+        )}
+      </article>
+
+      {others.length > 0 && (
+        <ul class="mt-6 grid list-none gap-4 p-0 md:grid-cols-2" role="list">
+          {others.map((quote) => (
+            <li class="rounded-xl border border-[#0b1f3318] bg-brand-stone p-6">
+              <Quote
+                class="mb-4 size-6 text-brand-primary"
+                stroke-width={1.5}
+                aria-hidden="true"
+              />
+              <blockquote class="m-0 text-lg leading-relaxed text-brand-heading">
+                {quote.quote}
+              </blockquote>
+              <p class="mt-6 mb-0 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-sub-heading">
+                {quote.name}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}

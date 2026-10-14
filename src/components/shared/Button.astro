@@ -8,6 +8,9 @@ interface Props {
   textColor?: string;
   textHoverColor?: string;
   size?: "sm" | "lg";
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
 }
 
 const {
@@ -19,6 +22,9 @@ const {
   textColor = "text-white",
   textHoverColor = "text-black",
   size = "lg",
+  target,
+  rel,
+  download,
 } = Astro.props;
 
 const sizeClasses = {
@@ -45,6 +51,9 @@ const sizeConfig = sizeClasses[size];
   href ? (
     <a
       href={href}
+      target={target}
+      rel={rel}
+      download={download}
       class={`group relative inline-flex items-center justify-start overflow-hidden rounded ${bgColor} ${sizeConfig.padding} font-medium transition-all duration-300 hover:${bgColor}`}
     >
       <span

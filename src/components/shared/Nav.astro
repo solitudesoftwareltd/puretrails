@@ -1,7 +1,5 @@
 ---
-import logo from "../../assets/small-logo.webp";
 import HeroButton from "./Button.astro";
-import { Image } from "astro:assets";
 import { ChevronDown } from "@lucide/astro";
 
 const linkClass =
@@ -69,7 +67,7 @@ const linkClass =
     </nav>
 
     <a href="/" aria-label="Home">
-      <Image src={logo} alt="Company Logo" width={57} height={50} />
+      <img src="/small-logo.webp" alt="Company Logo" width="57" height="50" />
     </a>
 
     <div class="flex items-center justify-end gap-4">

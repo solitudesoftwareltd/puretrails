@@ -6,6 +6,7 @@ import bodyBackground from "../../../assets/body-logo.svg";
 import { Image } from "astro:assets";
 import { Calendar } from "@lucide/astro";
 import { byFirstDeparture } from "../../../data/scheduledTrips";
+import DifficultyMeter from "../../../components/adventures/DifficultyMeter.astro";
 
 const destinations = (await getCollection("scheduledTrips")).sort(
   byFirstDeparture,
@@ -26,18 +27,6 @@ const difficulties = [
   "Challenging",
   "Extreme",
 ] as const;
-
-const difficultyMeta = {
-  Easy: { level: 1, color: "#3cb371" },
-  Moderate: { level: 2, color: "#c4d431" },
-  Adventurous: { level: 3, color: "#e6b325" },
-  Challenging: { level: 4, color: "#e07a2f" },
-  Extreme: { level: 5, color: "#d4453a" },
-} as const;
-
-const getDifficulty = (name: string) =>
-  difficultyMeta[name as keyof typeof difficultyMeta] ??
-  difficultyMeta.Moderate;
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-GB", {
@@ -95,29 +84,10 @@ const tripHref = (id: string) =>
 
           <div class="absolute top-0 left-0 w-full h-full p-6 flex flex-col justify-between">
             <div>
-              <div
-                class="difficulty-meter"
-                style={`--difficulty-color: ${getDifficulty(highlightedTrip.data.difficulty).color}; --difficulty-fill: ${getDifficulty(highlightedTrip.data.difficulty).level / 5};`}
-              >
-                <p class="difficulty-label">
-                  <strong class="text-white">
-                    {highlightedTrip.data.difficulty}
-                  </strong>
-                </p>
-                <div
-                  class="difficulty-track"
-                  role="meter"
-                  aria-label={`${highlightedTrip.data.difficulty} difficulty`}
-                  aria-valuemin={1}
-                  aria-valuemax={5}
-                  aria-valuenow={
-                    getDifficulty(highlightedTrip.data.difficulty).level
-                  }
-                  aria-valuetext={highlightedTrip.data.difficulty}
-                >
-                  <span class="difficulty-fill" />
-                </div>
-              </div>
+              <DifficultyMeter
+                difficulty={highlightedTrip.data.difficulty}
+                onDark
+              />
 
               <h3 class="text-white text-3xl leading-8 my-3.5">
                 {highlightedTrip.data.title}
@@ -179,7 +149,7 @@ const tripHref = (id: string) =>
     <div class="flex gap-4 mb-12 relative z-10">
       <nav
         aria-label="Filter trips by region"
-        class="bg-[#F6F6F7] border-[#0b1f3318] border p-1 rounded flex gap-1"
+        class="bg-brand-stone border-[#0b1f3318] border p-1 rounded flex gap-1"
       >
         <button
           type="button"
@@ -203,7 +173,7 @@ const tripHref = (id: string) =>
 
       <nav
         aria-label="Filter trips by difficulty"
-        class="bg-[#F6F6F7] border-[#0b1f3318] border p-1 rounded flex gap-1"
+        class="bg-brand-stone border-[#0b1f3318] border p-1 rounded flex gap-1"
       >
         <button
           type="button"
@@ -246,29 +216,10 @@ const tripHref = (id: string) =>
 
                   <div class="absolute top-0 left-0 w-full h-full p-6 flex flex-col justify-between">
                     <div>
-                      <div
-                        class="difficulty-meter"
-                        style={`--difficulty-color: ${getDifficulty(destination.data.difficulty).color}; --difficulty-fill: ${getDifficulty(destination.data.difficulty).level / 5};`}
-                      >
-                        <p class="difficulty-label">
-                          <strong class="text-white">
-                            {destination.data.difficulty}
-                          </strong>
-                        </p>
-                        <div
-                          class="difficulty-track"
-                          role="meter"
-                          aria-label={`${destination.data.difficulty} difficulty`}
-                          aria-valuemin={1}
-                          aria-valuemax={5}
-                          aria-valuenow={
-                            getDifficulty(destination.data.difficulty).level
-                          }
-                          aria-valuetext={destination.data.difficulty}
-                        >
-                          <span class="difficulty-fill" />
-                        </div>
-                      </div>
+                      <DifficultyMeter
+                        difficulty={destination.data.difficulty}
+                        onDark
+                      />
 
                       <h3 class="text-white text-3xl leading-8 my-3.5">
                         {destination.data.title}
@@ -335,36 +286,6 @@ const tripHref = (id: string) =>
       transition: opacity 0.35s ease;
     }
 
-    .difficulty-meter {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      max-width: 11rem;
-    }
-
-    .difficulty-label {
-      margin: 0;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--difficulty-color);
-    }
-
-    .difficulty-track {
-      position: relative;
-      height: 0.45rem;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .difficulty-fill {
-      display: block;
-      height: 100%;
-      width: calc(var(--difficulty-fill) * 100%);
-      border-radius: inherit;
-      background: var(--difficulty-color);
-    }
   </style>
 
   <script>

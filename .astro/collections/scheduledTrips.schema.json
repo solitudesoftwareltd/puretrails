@@ -138,6 +138,47 @@
         "type": "string"
       }
     },
+    "adventurerQuotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "highlighted": {
+            "default": false,
+            "type": "boolean"
+          },
+          "images": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "src",
+                "alt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "quote",
+          "name"
+        ]
+      }
+    },
     "schedule": {
       "type": "array",
       "items": {

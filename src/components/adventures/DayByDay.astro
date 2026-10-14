@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from "astro:content";
+import MarkdownBody from "../shared/MarkdownBody.astro";
+
+interface Props {
+  items?: CollectionEntry<"scheduledTrips">["data"]["schedule"];
+}
+
+const { items } = Astro.props;
+
+const waveHeight = 1200;
+const wavePath = (() => {
+  const amplitude = 16;
+  const period = 96;
+  let d = "M 24 0";
+
+  for (let y = 0; y < waveHeight; y += period / 2) {
+    const next = Math.min(y + period / 2, waveHeight);
+    const swing =
+      (y / (period / 2)) % 2 === 0 ? 24 - amplitude : 24 + amplitude;
+    d += ` Q ${swing} ${y + period / 4} 24 ${next}`;
+  }
+
+  return d;
+})();
+---
+
+{
+  items?.length ? (
+    <section>
+      <h2 class="text-brand-heading text-center">Day by day</h2>
+
+      <div class="relative mt-12">
+        <svg
+          class="pointer-events-none absolute top-6 bottom-6 left-6 z-0 h-[calc(100%-3rem)] w-12 overflow-visible text-brand-primary/55 md:left-1/2 md:-translate-x-1/2"
+          viewBox={`0 0 48 ${waveHeight}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d={wavePath}
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="5 9"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+
+        <ol class="m-0 list-none p-0">
+          {items.map((item, index) => {
+            const isEven = index % 2 === 1;
+
+            return (
+              <li
+                data-day-stop
+                class="relative grid grid-cols-[3rem_1fr] items-start gap-5 pb-14 last:pb-0 opacity-0 translate-y-6 transition duration-1700 ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none data-visible:opacity-100 data-visible:translate-y-0 md:grid-cols-[1fr_3rem_1fr] md:gap-8"
+              >
+                <div
+                  class="relative z-10 flex size-12 items-center justify-center rounded-full bg-brand-primary font-mono text-xs tracking-wider text-white md:col-start-2 md:row-start-1"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+
+                <article
+                  class:list={[
+                    "min-w-0 pt-1.5 md:row-start-1",
+                    isEven
+                      ? "md:col-start-1 md:text-right md:[&_ol]:ml-auto md:[&_ol]:w-fit md:[&_ul]:ml-auto md:[&_ul]:w-fit"
+                      : "md:col-start-3",
+                  ]}
+                >
+                  <p class="capsule inline-block!">{item.activity}</p>
+                  <h3 class="text-brand-heading">{item.title}</h3>
+                  {(item.distance || item.elevation) && (
+                    <p>
+                      {item.distance}
+                      {item.distance && item.elevation && " · "}
+                      {item.elevation}
+                    </p>
+                  )}
+                  {item.image && (
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      class="mt-4 max-h-90 w-full rounded-xl object-cover"
+                    />
+                  )}
+                  <MarkdownBody content={item.detail} class="mt-4" />
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  ) : null
+}
+
+<script>
+  const stops = document.querySelectorAll("[data-day-stop]");
+
+  if (stops.length) {
+    const reveal = (stop: Element) => stop.setAttribute("data-visible", "");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stops.forEach(reveal);
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.25, rootMargin: "0px 0px -8% 0px" },
+      );
+
+      stops.forEach((stop) => observer.observe(stop));
+    }
+  }
+</script>
