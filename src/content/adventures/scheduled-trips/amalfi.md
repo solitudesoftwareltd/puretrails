@@ -4,8 +4,9 @@ shortTitle: Amalfi
 region: Europe
 durationDays: 5
 difficulty: Adventurous
-summary: Trail running wonder as we journey along some of the most beautiful
-  coastal paths in the world. The Amalfi Coast is unlike anything else we visit.
+summary: >-
+  Trail running wonder as we journey along some of the most beautiful coastal
+  paths in the world. The Amalfi Coast is unlike anything else we visit.
 longDescription: >+
   ## **From Sorrento to Amalfi — one of the world's great coastal trail
   journeys.**
@@ -47,7 +48,8 @@ highlights:
   - Trails & Trees — we plant a tree per booking
 adventurerQuotes:
   - name: Sarah M
-    quote: The Path of the Gods was every bit as special as we hoped — expert
+    quote: >-
+      The Path of the Gods was every bit as special as we hoped — expert
       guiding, a brilliant group, and views I still think about. This is the
       trip that got me hooked on trail running abroad.
     highlighted: true
@@ -63,46 +65,44 @@ adventurerQuotes:
       - src: /uploads/images/shutterstock10258596401.webp
         alt: Group on the coast
   - name: James P
-    quote: Fully supported from start to finish. The picnic lunches, the transfers,
-      the pace — everything was thought through so we could just run and enjoy it.
+    quote: >-
+      Fully supported from start to finish. The picnic lunches, the transfers,
+      the pace — everything was thought through so we could just run and enjoy
+      it.
     highlighted: false
   - name: Priya K
-    quote: I was nervous about the climbs but the guides made it feel achievable.
-      Finishing on the beach at Amalfi with the group was a moment I’ll never forget.
+    quote: >-
+      I was nervous about the climbs but the guides made it feel achievable.
+      Finishing on the beach at Amalfi with the group was a moment I’ll never
+      forget.
     highlighted: false
   - name: Tom H
-    quote: Small group, big landscapes. We covered proper trail but still had time
+    quote: >-
+      Small group, big landscapes. We covered proper trail but still had time
       for a swim and a long lunch. Perfectly balanced.
     highlighted: false
   - name: Elena R
-    quote: The B&B in Bomerano felt like a secret. Waking up to that view and
+    quote: >-
+      The B&B in Bomerano felt like a secret. Waking up to that view and
       stepping straight onto the trail is something I’ll be telling people about
       for years.
     highlighted: false
 departures:
-  - startDate: 2026-10-17
-    endDate: 2026-10-21
-    season: 2026
-    soldOut: true
-    isNew: false
-    isEarlyBird: false
-    badge: Sold Out
-    price: 1395
-    priceLabel: per person
-    maxGuests: 10
-  - startDate: 2027-05-22
-    endDate: 2027-05-26
+  - startDate: 2027-05-01
+    endDate: 2027-05-05
     season: 2027
     soldOut: false
     isNew: true
     isEarlyBird: false
     badge: New · 2027
-    note: 2027 date just released — book now to secure your place. Same iconic
+    spacesLeft: "6"
+    note: >-
+      2027 date just released — book now to secure your place. Same iconic
       route, same expert guides, same unforgettable finish on the beach at
       Amalfi.
     price: 1395
     priceLabel: per person
-    maxGuests: 10
+    maxGuests: 12
   - startDate: 2027-10-16
     endDate: 2027-10-20
     season: 2027
@@ -110,7 +110,8 @@ departures:
     isNew: true
     isEarlyBird: false
     badge: New · 2027
-    note: 2027 autumn date just released. October on the Amalfi Coast is magical —
+    note: >-
+      2027 autumn date just released. October on the Amalfi Coast is magical —
       quieter towns, perfect trail temperatures, unforgettable light over the
       Tyrrhenian Sea.
     price: 1395
@@ -119,18 +120,20 @@ departures:
 base:
   title: Mamaral
   location: Bomerano, Amalfi Coast
-  description: A classic family-run B&B in the heart of the Amalfi Coast —
-    surrounded by vines and farmland, a slice of paradise among the bustle of
-    the tourist towns. We love it for the amazing panoramic views, the warmth of
-    the welcome, and the fact that the Path of the Gods trailhead starts just
-    metres from the front door.
+  description: >-
+    A classic family-run B&B in the heart of the Amalfi Coast — surrounded by
+    vines and farmland, a slice of paradise among the bustle of the tourist
+    towns. We love it for the amazing panoramic views, the warmth of the
+    welcome, and the fact that the Path of the Gods trailhead starts just metres
+    from the front door.
   image:
     src: /uploads/images/mamaralpuretrails.webp
     alt: Mamaral
 download:
   title: Get the Ultimate Amalfi Trail Guide
-  description: Full itinerary · Kit list & packing tips · Distances, elevation &
-    terrain guide · FAQs
+  description: >-
+    Full itinerary · Kit list & packing tips · Distances, elevation & terrain
+    guide · FAQs
   file: /uploads/documents/pdf-sample0.pdf
 importantNotes:
   - title: Where do i meet you?
@@ -303,7 +306,8 @@ importantNotes:
       You'll be asked to provide your insurance provider, policy number and
       emergency contact number as part of your booking form.
   - title: Do I need visa?
-    body: British, European, Australian and US citizens can enter and remain in
+    body: >-
+      British, European, Australian and US citizens can enter and remain in
       Italy for a maximum of 90 days without a visa. We recommend checking the
       latest entry requirements for your nationality before booking.
 schedule:
@@ -311,8 +315,9 @@ schedule:
     title: Arrive into Naples. Transfer to Sorrento.
     distance: ~8km
     elevation: Easy shake-out
-    detail: Welcome to Naples! Please aim to arrive late morning or early afternoon
-      — a member of our team will be waiting in arrivals. We drive to
+    detail: >-
+      Welcome to Naples! Please aim to arrive late morning or early afternoon —
+      a member of our team will be waiting in arrivals. We drive to
       picture-perfect Sorrento (approx. 1.5 hours), check in and relax before
       meeting the group for introductions and briefing. In the afternoon we head
       out for a scenic shake-out run on the trails above Sorrento before dinner
@@ -324,7 +329,8 @@ schedule:
     title: Sorrento — Trail Run Across the Peninsula
     distance: ~16km
     elevation: 800m+
-    detail: After breakfast we depart through Sorrento's charming backstreets and
+    detail: >-
+      After breakfast we depart through Sorrento's charming backstreets and
       piazzas, past endless lemon groves and through little villages. We make
       our way across the peninsula with first glimpses of the Mediterranean,
       climbing to a ridge with spectacular views of Capri before descending to a
@@ -336,7 +342,8 @@ schedule:
     title: Path of the Gods to Bomerano
     distance: ~22km
     elevation: 1,400m+
-    detail: The showstopper. We transfer to San Pietro and begin on quiet mountain
+    detail: >-
+      The showstopper. We transfer to San Pietro and begin on quiet mountain
       trails above the Amalfi peninsula. We climb to the summit of Monte Commune
       before descending via switchbacks above Positano, then connecting the
       iconic Path of the Gods — a stunning clifftop trail with sweeping views of
@@ -348,7 +355,8 @@ schedule:
     title: Canyon Trail to Amalfi
     distance: ~13km
     elevation: 350m+
-    detail: Starting from the hotel we follow trails through forest before a final
+    detail: >-
+      Starting from the hotel we follow trails through forest before a final
       climb to the top. From here we descend with first glimpses of Amalfi far
       below, picking up a waterfall trail with great swimming spots among Roman
       ruins, following this remarkable route all the way down into the
@@ -359,7 +367,8 @@ schedule:
       alt: Canyon Trail to Amalfi
   - activity: Departure
     title: Arrivederci, Amalfi
-    detail: Final Italian breakfast with the group before a group transfer back to
+    detail: >-
+      Final Italian breakfast with the group before a group transfer back to
       Naples International Airport (NAP). Say goodbye to the team and your new
       trail running crew — until the next one.
     image:
