@@ -103,8 +103,8 @@ departures:
     price: 1395
     priceLabel: per person
     maxGuests: 12
-  - startDate: 2027-10-16
-    endDate: 2027-10-20
+  - startDate: 2027-10-18
+    endDate: 2027-10-22
     season: 2027
     soldOut: false
     isNew: true
