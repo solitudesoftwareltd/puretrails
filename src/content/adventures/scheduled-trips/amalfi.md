@@ -117,6 +117,19 @@ departures:
     price: 1395
     priceLabel: per person
     maxGuests: 10
+  - startDate: 2027-10-16
+    endDate: 2027-10-20
+    season: 2027
+    soldOut: false
+    isNew: true
+    isEarlyBird: false
+    note: >-
+      2027 autumn date just released. October on the Amalfi Coast is magical —
+      quieter towns, perfect trail temperatures, unforgettable light over the
+      Tyrrhenian Sea.
+    price: 1395
+    priceLabel: "1395"
+    maxGuests: 50
 base:
   title: Mamaral
   location: Bomerano, Amalfi Coast
